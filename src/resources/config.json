@@ -1,8 +1,8 @@
 {
     "sources": [ 
         {
-            "path": [""],
-            "id": ""
+            "path": "pathdt1",
+            "id": ["dt1","dt2"]
         }
     ],
     "targets": [ 
@@ -15,12 +15,11 @@
     "tables": [ 
         {
             "id": "", 
-            "name": "", 
-            "columns": [ 
+            "columns": [
                 {
                     "name": "", 
                     "id": "", 
-                    "value": "", 
+                    "value": "params.ccp_alpha",
                     "default_": ""
                 }
             ],
@@ -35,19 +34,12 @@
     ],
     "actions": [
         {
-            "actor_1": "",
-            "actor_2": "", 
-            "action_type": {
-                "type": "", 
-                "value": "" 
+            "type": "join",
+            "parameters": {
+                "targets": [],
+                "value": ""
             },
-            "result": {
-                "overwrite": false, 
-                "table": { 
-                    "id": "", 
-                    "name": "" 
-                }
-            }
+            "result_id": ""
         }
     ]
 }

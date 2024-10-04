@@ -27,7 +27,7 @@
    "n_features_":16,
    "n_outputs_":1,
    "params":{
-      "ccp_alpha":0.0,
+      "ccp_alpha":[0.0, 1.0],
       "class_weight":null,
       "criterion":"gini",
       "max_depth":null,

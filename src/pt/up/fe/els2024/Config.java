@@ -1,26 +1,26 @@
 package pt.up.fe.els2024;
 
 import java.util.List;
+import java.util.Map;
 
 
 class Source {
-    private List<String> path;
-    private String id;
+    private String path;
+    private List<String> id;
 
-
-    public List<String> getPath() {
+    public String getPath() {
         return path;
     }
 
-    public void setPath(List<String> path) {
+    public void setPath(String path) {
         this.path = path;
     }
 
-    public String getId() {
+    public List<String> getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(List<String> id) {
         this.id = id;
     }
 }
@@ -86,11 +86,11 @@ class Column {
         this.value = value;
     }
 
-    public String getDefault() {
+    public String getDefault_() {
         return default_;
     }
 
-    public void setDefault(String default_) {
+    public void setDefault_(String default_) {
         this.default_ = default_;
     }
 }
@@ -165,98 +165,37 @@ class ConfigTable {
 }
 
 
-class ActionType {
+class ConfigAction {
     private String type;
-    private String value;
+    private Object parameters;
+    private String result_id;
 
-
-    public String getType() {
-        return type;
+    public String getResult_id() {
+        return result_id;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setResult_id(String result) {
+        this.result_id = result;
     }
 
-    public String getValue() {
-        return value;
+    public String getType() { return type; }
+
+    public void setType(String type) { this.type = type; }
+
+    public Object getParameters() {
+        return parameters;
     }
 
-    public void setValue(String value) {
-        this.value = value;
-    }
-}
-
-
-class Result {
-    private boolean overwrite;
-    private ConfigTable configTable;
-
-
-    public boolean isOverwrite() {
-        return overwrite;
-    }
-
-    public void setOverwrite(boolean overwrite) {
-        this.overwrite = overwrite;
-    }
-
-    public ConfigTable getConfigTable() {
-        return configTable;
-    }
-
-    public void setConfigTable(ConfigTable configTable) {
-        this.configTable = configTable;
-    }
-}
-
-
-class Action {
-    private String actor_1;
-    private String actor_2;
-    private ActionType action_type;
-    private Result result;
-
-
-    public String getActor_1() {
-        return actor_1;
-    }
-
-    public void setActor_1(String actor_1) {
-        this.actor_1 = actor_1;
-    }
-
-    public String getActor_2() {
-        return actor_2;
-    }
-
-    public void setActor_2(String actor_2) {
-        this.actor_2 = actor_2;
-    }
-
-    public ActionType getAction_type() {
-        return action_type;
-    }
-
-    public void setAction_type(ActionType action_type) {
-        this.action_type = action_type;
-    }
-
-    public Result getResult() {
-        return result;
-    }
-
-    public void setResult(Result result) {
-        this.result = result;
+    public void setParameters(Object parameters) {
+        this.parameters = parameters;
     }
 }
 
 public class Config {
     private List<Source> sources;
     private List<Target> targets;
-    private List<ConfigTable> configTables;
-    private List<Action> actions;
-
+    private List<ConfigTable> tables;
+    private List<ConfigAction> actions;
 
     public List<Source> getSources() {
         return sources;
@@ -274,19 +213,19 @@ public class Config {
         this.targets = targets;
     }
 
-    public List<ConfigTable> getConfigTables() {
-        return configTables;
+    public List<ConfigTable> getTables() {
+        return tables;
     }
 
-    public void setConfigTables(List<ConfigTable> configTables) {
-        this.configTables = configTables;
+    public void setTables(List<ConfigTable> tables) {
+        this.tables = tables;
     }
 
-    public List<Action> getActions() {
+    public List<ConfigAction> getActions() {
         return actions;
     }
 
-    public void setActions(List<Action> actions) {
+    public void setActions(List<ConfigAction> actions) {
         this.actions = actions;
     }
 }

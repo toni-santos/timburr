@@ -5,6 +5,8 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ConfigLoader implements FileLoader {
     public Config config;
@@ -30,6 +32,11 @@ public class ConfigLoader implements FileLoader {
         }
 
         config = mapper.readValue(new File(this.configPath), Config.class);
+//        Map<String, ActionParaneter> map = new HashMap<>();
+//
+//        for (ConfigAction configAction : config.getActions()) {
+//            map.get(ConfigAction.TYPE)::par
+//        }
 
         return config;
     }

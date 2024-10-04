@@ -1,4 +1,4 @@
 File Name,Criterion,Ccp Alpha,Min Impurity Split,Max Depth,Min Samples Split,Min Impurity Decrease,Min Weight Fraction Leaf,Random State,Splitter,Min Samples Leaf,Max Features,Max Leaf Nodes,Class Weight
+decision_tree_1.json,gini,[0,1],null,null,2,0.0,0.0,null,best,1,null,null,null
 decision_tree_2.json,entropy,0.015,null,null,3,0.0,0.0,null,random,1,null,null,null
 decision_tree_3.json,best,0.030,null,null,4,0.0,0.0,null,best,1,null,null,null
-decision_tree_1.json,gini,0.0,null,null,2,0.0,0.0,null,best,1,null,null,null
