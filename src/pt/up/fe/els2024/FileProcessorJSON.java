@@ -65,10 +65,13 @@ public class FileProcessorJSON implements FileProcessor {
     private Map<String, Object> jsonToMap(JSONObject jsonObject) {
         Map<String, Object> map = new HashMap<>();
         for (String key : jsonObject.keySet()) {
-            map.put(key, jsonObject.get(key));
+            Object value = jsonObject.get(key);
+            value = escapeSpecialCharacters(value.toString());
+            map.put(key, value);
         }
         return map;
     }
+
 
     @Override
     public List<RowProcessor> getRowProcessors() {

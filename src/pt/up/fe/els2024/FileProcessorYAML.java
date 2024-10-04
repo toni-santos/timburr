@@ -62,7 +62,11 @@ public class FileProcessorYAML implements FileProcessor {
     private Map<String, Object> flattenMap(String prefix, Map<String, Object> map, Map<String, Object> flatMap) {
         for (Map.Entry<String, Object> entry : map.entrySet()) {
             String key = prefix.isEmpty() ? entry.getKey() : prefix + "." + entry.getKey();
+            if (entry.getValue() instanceof List<?>) {
 
+                String listAsString = escapeSpecialCharacters(entry.getValue().toString());
+                map.put(entry.getKey(), listAsString);
+            }
             if (entry.getValue() instanceof Map) flattenMap(key, (Map<String, Object>) entry.getValue(), flatMap);
             else flatMap.put(key, entry.getValue());
         }
