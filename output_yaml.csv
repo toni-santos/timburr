@@ -1,0 +1,4 @@
+File Name,Ccp Alpha,Class Weight,Criterion,Max Depth,Max Features,Max Leaf Nodes,Min Impurity Decrease,Min Impurity Split,Min Samples Leaf,Min Samples Split,Min Weight Fraction Leaf,Random State,Splitter
+decision_tree_3.yaml,0.03,null,best,null,null,null,0,null,1,4,0,null,best
+decision_tree_2.yaml,0.015,null,entropy,null,null,null,0,null,1,3,0,null,random
+decision_tree_1.yaml,0,null,gini,null,null,null,0,null,1,2,0,null,best

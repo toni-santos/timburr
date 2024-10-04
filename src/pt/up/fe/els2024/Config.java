@@ -1,4 +1,5 @@
 package pt.up.fe.els2024;
+
 import java.util.List;
 
 
@@ -6,7 +7,7 @@ class Source {
     private List<String> path;
     private String id;
 
-    
+
     public List<String> getPath() {
         return path;
     }
@@ -124,7 +125,7 @@ class Custom {
     }
 }
 
-class Table {
+class ConfigTable {
     private String id;
     private String name;
     private List<Column> columns;
@@ -168,7 +169,7 @@ class ActionType {
     private String type;
     private String value;
 
-    
+
     public String getType() {
         return type;
     }
@@ -189,9 +190,9 @@ class ActionType {
 
 class Result {
     private boolean overwrite;
-    private Table table;
+    private ConfigTable configTable;
 
-    
+
     public boolean isOverwrite() {
         return overwrite;
     }
@@ -200,12 +201,12 @@ class Result {
         this.overwrite = overwrite;
     }
 
-    public Table getTable() {
-        return table;
+    public ConfigTable getConfigTable() {
+        return configTable;
     }
 
-    public void setTable(Table table) {
-        this.table = table;
+    public void setConfigTable(ConfigTable configTable) {
+        this.configTable = configTable;
     }
 }
 
@@ -216,7 +217,7 @@ class Action {
     private ActionType action_type;
     private Result result;
 
-    
+
     public String getActor_1() {
         return actor_1;
     }
@@ -253,10 +254,10 @@ class Action {
 public class Config {
     private List<Source> sources;
     private List<Target> targets;
-    private List<Table> tables;
+    private List<ConfigTable> configTables;
     private List<Action> actions;
 
-    
+
     public List<Source> getSources() {
         return sources;
     }
@@ -273,12 +274,12 @@ public class Config {
         this.targets = targets;
     }
 
-    public List<Table> getTables() {
-        return tables;
+    public List<ConfigTable> getConfigTables() {
+        return configTables;
     }
 
-    public void setTables(List<Table> tables) {
-        this.tables = tables;
+    public void setConfigTables(List<ConfigTable> configTables) {
+        this.configTables = configTables;
     }
 
     public List<Action> getActions() {

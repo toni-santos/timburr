@@ -1,18 +1,27 @@
 package pt.up.fe.els2024;
 
-
-import org.json.simple.parser.ParseException;
-
-import java.io.IOException;
+import java.util.List;
 
 public class Main {
-	
-	public static void main(String[] args) throws IOException {
-		String configPath = "src/resources/config.yaml";
+    public static void main(String[] args) throws Exception {
+        String directory = "./src/resources/source_files";
+        String key = "params";
 
-		// Load config
-		Config config = new ConfigLoader(configPath).load();
+        FileProcessorJSON jsonProcessor = new FileProcessorJSON(directory, key);
+        List<RowProcessor> jsonRowProcessors = jsonProcessor.getRowProcessors();
+        Table jsonTable = new Table(jsonProcessor.getHeader(), jsonRowProcessors);
+        jsonTable.printTable();
+        jsonTable.saveToCSV("output_json.csv");
 
-		// TODO: rest of the logic :P
-	}
+        FileProcessorYAML yamlProcessor = new FileProcessorYAML(directory, key);
+        List<RowProcessor> yamlRowProcessors = yamlProcessor.getRowProcessors();
+        Table yamlTable = new Table(yamlProcessor.getHeader(), yamlRowProcessors);
+        yamlTable.saveToCSV("output_yaml.csv");
+
+        System.out.println(jsonTable.getColumn("Ccp Alpha"));
+        System.out.println(yamlTable.getRow(1));
+        System.out.println("Average of column Ccp Alpha (JSON): " + jsonTable.columnAvg(jsonTable.getColumn("Ccp Alpha")));
+        System.out.println("Average of column Ccp Alpha (YAML): " + yamlTable.columnAvg(yamlTable.getColumn("Ccp Alpha")));
+        System.out.println(jsonTable.getRow("decision_tree_3.json"));
+    }
 }
