@@ -1,46 +1,40 @@
 package pt.up.fe.els2024.frontend;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import pt.up.fe.els2024.semanticModel.Config;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Map;
 
-public class ConfigLoader implements FileLoader {
-    public Config config;
-    private final String configPath;
+public class ConfigLoader {
+    private final Map<String,ConfigParser> map;
+    public ConfigLoader(Map<String,ConfigParser> map) {
+        this.map = map;
 
-    public ConfigLoader(String configPath) {
-        this.configPath = configPath;
     }
 
-    public Config load() throws IOException {
-        Config config;
-        ObjectMapper mapper = new ObjectMapper();
-
-        switch (getFileExtension(this.configPath)) {
-            case "json":
-                mapper = new ObjectMapper();
-                break;
-            case "yaml":
-                mapper = new ObjectMapper(new YAMLFactory());
-                break;
-            default:
-                break;
+    private ConfigParser getCorrectParser(String extension){
+        if (this.map.containsKey(extension)) {
+            return this.map.get(extension);
         }
-
-        config = mapper.readValue(new File(this.configPath), Config.class);
-//        Map<String, ActionParaneter> map = new HashMap<>();
-//
-//        for (ConfigAction configAction : config.getActions()) {
-//            map.get(ConfigAction.TYPE)::par
-//        }
-
-        return config;
+        return null;
     }
+    private String getFileExtension(String path) {
+        int i = path.lastIndexOf('.');
 
-    public Config getConfig() {
-        return config;
+        if (i != -1)
+            return path.substring(i+1);
+
+        return "";
+    };
+
+    public Config load(String path) {
+        String extension = getFileExtension(path);
+        ConfigParser parser = getCorrectParser(extension);
+        if (parser == null) {
+            return null;
+        }
+        return parser.parse(path);
     }
 }
