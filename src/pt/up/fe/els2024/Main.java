@@ -1,6 +1,10 @@
 package pt.up.fe.els2024;
 
 import pt.up.fe.els2024.frontend.ConfigLoader;
+import pt.up.fe.els2024.semanticModel.actions.Action;
+import pt.up.fe.els2024.semanticModel.actions.ActionAverage;
+import pt.up.fe.els2024.semanticModel.actions.ActionAverageParams;
+import pt.up.fe.els2024.semanticModel.actions.ActionParams;
 import pt.up.fe.els2024.semanticModel.readers.FileProcessorJSON;
 import pt.up.fe.els2024.semanticModel.readers.FileProcessorYAML;
 import pt.up.fe.els2024.frontend.RowProcessor;
@@ -14,6 +18,13 @@ import java.util.function.BiConsumer;
 public class Main {
     public static void main(String[] args) throws Exception {
         BiConsumer<Table,String> saveToCSV = (table, filePath) ->  new WriterCSV().write(table, filePath);
+        BiConsumer<Table,String> avgColumn = (table,column) ->  {
+            var params = new ActionAverageParams(table,column);
+            Action action = new ActionAverage(params);
+            action.run();
+
+        };
+
         String directory = "./src/resources/source_files";
         String configPath = "./src/resources/config.json";
         String key = "params";
@@ -34,6 +45,9 @@ public class Main {
 
         saveToCSV.accept(yamlTable,"output_yaml.csv");
 
+        var column = "Ccp Alpha";
+        avgColumn.accept(yamlTable,column);
+        avgColumn.accept(jsonTable,column);
 
 //        System.out.println(jsonTable.getColumn("Ccp Alpha"));
 //        System.out.println(yamlTable.getRow(1));
