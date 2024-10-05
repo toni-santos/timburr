@@ -1,7 +1,8 @@
-package pt.up.fe.els2024.frontend;
+package pt.up.fe.els2024.semanticModel;
 
 import org.yaml.snakeyaml.Yaml;
 import pt.up.fe.els2024.RowProcessor;
+import pt.up.fe.els2024.frontend.RowProcessor;
 
 import java.io.BufferedReader;
 import java.io.File;

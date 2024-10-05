@@ -1,4 +1,4 @@
-package pt.up.fe.els2024.frontend;
+package pt.up.fe.els2024.semanticModel;
 
 public interface FileLoader {
     default String getFileExtension(String path) {
