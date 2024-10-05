@@ -5,6 +5,9 @@ import pt.up.fe.els2024.semanticModel.Config;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Map;
 
 public class ConfigLoader {
@@ -29,12 +32,13 @@ public class ConfigLoader {
         return "";
     };
 
-    public Config load(String path) {
+    public Config load(String path) throws IOException {
         String extension = getFileExtension(path);
         ConfigParser parser = getCorrectParser(extension);
         if (parser == null) {
             return null;
         }
-        return parser.parse(path);
+        String content = Files.readString(Paths.get(path), StandardCharsets.UTF_8);
+        return parser.parse(content);
     }
 }

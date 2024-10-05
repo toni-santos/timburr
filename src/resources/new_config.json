@@ -1,0 +1,17 @@
+{
+    "sources": [ 
+        {
+            "path": "pathdt1",
+            "id": ""
+        }
+    ],
+    "actions": [
+        {
+            "type": "join",
+            "parameters": {
+                "targets": [],
+                "value": ""
+            }
+        }
+    ]
+}

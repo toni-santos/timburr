@@ -1,0 +1,31 @@
+---
+sources:
+  - path: []
+    id: ''
+targets:
+  - path: ''
+    extensions: []
+    id: ''
+tables:
+  - id: ''
+    name: ''
+    columns:
+      - name: ''
+        id: ''
+        value: ''
+        default_: ''
+    customs:
+      - name: ''
+        id: ''
+        value: ''
+actions:
+  - actor_1: ''
+    actor_2: ''
+    action_type:
+      type: ''
+      value: ''
+    result:
+      overwrite: false
+      table:
+        id: ''
+        name: ''
