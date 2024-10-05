@@ -1,4 +1,4 @@
-package pt.up.fe.els2024;
+package pt.up.fe.els2024.frontend;
 
 public interface FileLoader {
     default String getFileExtension(String path) {

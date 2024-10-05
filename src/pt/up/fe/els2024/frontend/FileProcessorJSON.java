@@ -1,7 +1,8 @@
-package pt.up.fe.els2024;
+package pt.up.fe.els2024.frontend;
 
 import org.json.JSONObject;
 import org.json.JSONTokener;
+import pt.up.fe.els2024.RowProcessor;
 
 import java.io.BufferedReader;
 import java.io.File;

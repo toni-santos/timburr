@@ -1,4 +1,4 @@
-package pt.up.fe.els2024;
+package pt.up.fe.els2024.frontend;
 
 import java.util.Map;
 

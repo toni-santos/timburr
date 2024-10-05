@@ -1,7 +1,6 @@
-package pt.up.fe.els2024;
+package pt.up.fe.els2024.semanticModel;
 
 import java.util.List;
-import java.util.Map;
 
 
 class Source {

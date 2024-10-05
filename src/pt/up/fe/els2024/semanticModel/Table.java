@@ -1,4 +1,6 @@
-package pt.up.fe.els2024;
+package pt.up.fe.els2024.semanticModel;
+
+import pt.up.fe.els2024.frontend.RowProcessor;
 
 import java.io.FileWriter;
 import java.io.IOException;

@@ -1,12 +1,11 @@
-package pt.up.fe.els2024;
+package pt.up.fe.els2024.frontend;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+import pt.up.fe.els2024.semanticModel.Config;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
 
 public class ConfigLoader implements FileLoader {
     public Config config;

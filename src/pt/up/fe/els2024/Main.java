@@ -1,5 +1,12 @@
 package pt.up.fe.els2024;
 
+import pt.up.fe.els2024.frontend.ConfigLoader;
+import pt.up.fe.els2024.frontend.FileProcessorJSON;
+import pt.up.fe.els2024.frontend.FileProcessorYAML;
+import pt.up.fe.els2024.frontend.RowProcessor;
+import pt.up.fe.els2024.semanticModel.Config;
+import pt.up.fe.els2024.semanticModel.Table;
+
 import java.util.List;
 
 public class Main {
