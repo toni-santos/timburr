@@ -12,6 +12,12 @@ public class Table {
     private List<List<Object>> dataMatrix;
     private List<List<Object>> dataTable;
 
+    public List<String> getHeader() {
+        return columns;
+    }
+    public List<List<Object>> getMatrix() {
+        return dataMatrix;
+    }
     public Table(List<String> columns, List<RowProcessor> rowProcessors) {
         this.columns = columns;
         this.dataMatrix = new ArrayList<>();
@@ -99,23 +105,5 @@ public class Table {
 
     }
 
-    public void saveToCSV(String filePath) {
-        try (FileWriter csvWriter = new FileWriter(filePath)) {
-            csvWriter.append(String.join(",", columns));
-            csvWriter.append("\n");
-            for (List<Object> row : dataMatrix) {
-                List<String> stringRow = new ArrayList<>();
-                for (Object value : row) {
-                    if (value == null) stringRow.add("null");
-                    else stringRow.add(value.toString());
-                }
-                csvWriter.append(String.join(",", stringRow));
-                csvWriter.append("\n");
-            }
-
-            System.out.println("Table saved to CSV file: " + filePath);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 }
