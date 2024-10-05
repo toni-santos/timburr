@@ -1,4 +1,4 @@
-package pt.up.fe.els2024.semanticModel;
+package pt.up.fe.els2024.semanticModel.readers;
 
 import org.yaml.snakeyaml.Yaml;
 import pt.up.fe.els2024.RowProcessor;
