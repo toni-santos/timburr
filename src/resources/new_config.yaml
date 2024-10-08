@@ -1,0 +1,12 @@
+---
+ sources:
+   - path: ""
+     id: ""
+   - path: ""
+     id: ""
+   - path: ""
+     id: ""
+ actions:
+   - type: "average"
+     params:
+       column: "Ccp Alpha"
