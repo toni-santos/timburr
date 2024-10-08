@@ -1,4 +1,11 @@
+- From a source we extract a table with 1 or more rows
+- Reduce Actions 
+- Map actions
+- Handle Things with special syntax but map them to actions in the semantic model
 Here the config is in a js code block so that we can interweave comments in the json.
+- `selectedMap = setFirstColumn(selectedMap, "File Name", file.getName());` transform this into an action or use
+  flexibility between that the frontend generates that action by default for each table
+- como lidar com erros ao longo da pipeline
 
 ```js
 // referencing must start with "$" (e.g. "$parameters.name.id") and may be escaped else it is treated as a string literal

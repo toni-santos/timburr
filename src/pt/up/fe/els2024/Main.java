@@ -9,8 +9,12 @@ import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.actions.Action;
 import pt.up.fe.els2024.semanticModel.actions.ActionAverage;
 import pt.up.fe.els2024.semanticModel.actions.ActionAverageParams;
-import pt.up.fe.els2024.semanticModel.readers.*;
+import pt.up.fe.els2024.semanticModel.readers.FileProcessorYAML;
+import pt.up.fe.els2024.semanticModel.readers.JSONReader;
+import pt.up.fe.els2024.semanticModel.readers.Reader;
+import pt.up.fe.els2024.semanticModel.readers.RowProcessor;
 import pt.up.fe.els2024.semanticModel.writers.WriterCSV;
+import pt.up.fe.specs.util.SpecsIo;
 
 import java.io.IOException;
 import java.util.List;
@@ -35,36 +39,37 @@ public class Main {
         };
 
         var configLoader = new ConfigLoader(frontendMappings());
-        Function<String,Config> loadConfig = (path) -> {
+        Function<String, Config> loadConfig = (path) -> {
             Config c = null;
             // TODO: remove
             try {
                 c = configLoader.load(path);
             } catch (IOException e) {
-                System.err.printf("Error loading %s",path);
+                System.err.printf("Error loading %s", path);
             }
-            if (c == null){
-                System.err.printf("Error loading %s",path);
+            if (c == null) {
+                System.err.printf("Error loading %s", path);
             }
             return c;
         };
+        Function<String, String> fileContent = SpecsIo::getResource;
+        Function<String, Function<String, String>> fileContentDir = (dir) -> (path) -> SpecsIo.getResource(dir + path);
 
         Config jsonConfig = loadConfig.apply("./src/resources/new_config.json");
         Config yamlConfig = loadConfig.apply("./src/resources/new_config.yaml");
 
+        System.out.println("\nLoaded Configs!\n");
 
-        String directory = "./src/resources/source_files";
-        String key = "params";
-        //System.out.println(config.getActions().get(0).getParameters());
-
+        String directory = "resources/source_files/";
+        var fromSources = fileContentDir.apply(directory);
         Reader jsonReader = new JSONReader();
-        // The processor should output a table, the table should not be aware of the processor
-        List<RowProcessor> jsonRowProcessors = jsonProcessor.getRowProcessors();
-        Table jsonTable = new Table(jsonProcessor.getHeader());
+        Table jsonTable = jsonReader.read(fromSources.apply("decision_tree_1.json"), "/params");
+
         jsonTable.printTable();
         saveToCSV.accept(jsonTable, "output_json.csv");
 
 
+        /*
         FileProcessorYAML yamlProcessor = new FileProcessorYAML(directory, key);
         List<RowProcessor> yamlRowProcessors = yamlProcessor.getRowProcessors();
         Table yamlTable = new Table(yamlProcessor.getHeader());
@@ -74,7 +79,7 @@ public class Main {
         var column = "Ccp Alpha";
         avgColumn.accept(yamlTable, column);
         avgColumn.accept(jsonTable, column);
-
+*/
 //        System.out.println(jsonTable.getColumn("Ccp Alpha"));
 //        System.out.println(yamlTable.getRow(1));
 //        System.out.println("Average of column Ccp Alpha (JSON): " + jsonTable.columnAvg(jsonTable.getColumn("Ccp Alpha")));

@@ -58,7 +58,7 @@ public class Table {
     }
 
     public List<String> getColumn(String columnName) {
-        if (this.m.containsKey(columnName)) {
+        if (!this.m.containsKey(columnName)) {
             return null;
         }
         return this.m.get(columnName);
