@@ -42,11 +42,4 @@ public class Config {
     public void setActions(List<Action> actions) {
         this.actions = actions;
     }
-
-    // config = mapper.readValue(new File(this.configPath), Config.class);
-    //        Map<String, ActionParaneter> map = new HashMap<>();
-    //
-    //        for (ConfigAction configAction : config.getActions()) {
-    //            map.get(ConfigAction.TYPE)::par
-    //        }
 }

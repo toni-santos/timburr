@@ -56,7 +56,6 @@ public class Main {
         Config jsonConfig = loadConfig.apply("./src/resources/new_config.json");
         Config yamlConfig = loadConfig.apply("./src/resources/new_config.yaml");
 
-        System.out.println("\nLoaded Configs!\n");
 
         String directory = "resources/source_files/";
         var fromSources = fileContentDir.apply(directory);
@@ -67,26 +66,6 @@ public class Main {
         var result = Table.union(List.of(jsonTable, jsonTable2));
 
         result.printTable();
-
-
-        saveToCSV.accept(jsonTable, "output_json.csv");
-
-
-        /*
-        FileProcessorYAML yamlProcessor = new FileProcessorYAML(directory, key);
-        List<RowProcessor> yamlRowProcessors = yamlProcessor.getRowProcessors();
-        Table yamlTable = new Table(yamlProcessor.getHeader());
-
-        saveToCSV.accept(yamlTable, "output_yaml.csv");
-
-        var column = "Ccp Alpha";
-        avgColumn.accept(yamlTable, column);
-        avgColumn.accept(jsonTable, column);
-*/
-//        System.out.println(jsonTable.getColumn("Ccp Alpha"));
-//        System.out.println(yamlTable.getRow(1));
-//        System.out.println("Average of column Ccp Alpha (JSON): " + jsonTable.columnAvg(jsonTable.getColumn("Ccp Alpha")));
-//        System.out.println("Average of column Ccp Alpha (YAML): " + yamlTable.columnAvg(yamlTable.getColumn("Ccp Alpha")));
-//        System.out.println(jsonTable.getRow("decision_tree_3.json"));
+        saveToCSV.accept(result, "output_json.csv");
     }
 }

@@ -30,7 +30,7 @@ public class ConfigLoader {
             return path.substring(i+1);
 
         return "";
-    };
+    }
 
     public Config load(String path) throws IOException {
         String extension = getFileExtension(path);

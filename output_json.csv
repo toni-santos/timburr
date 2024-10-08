@@ -1,2 +1,3 @@
 criterion,ccp_alpha,min_impurity_split,max_depth,min_samples_split,min_impurity_decrease,min_weight_fraction_leaf,random_state,splitter,min_samples_leaf,max_features,max_leaf_nodes,class_weight
 """gini""","[0.0,1.0]",null,null,2,0.0,0.0,null,"""best""",1,null,null,null
+"""entropy""",0.015,null,null,3,0.0,0.0,null,"""random""",1,null,null,null

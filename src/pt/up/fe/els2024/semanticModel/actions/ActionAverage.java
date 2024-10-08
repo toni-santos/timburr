@@ -4,7 +4,7 @@ package pt.up.fe.els2024.semanticModel.actions;
 public class ActionAverage implements Action {
 
     private final String type = "average";
-    private ActionAverageParams params;
+    private final ActionAverageParams params;
 
     public ActionAverage(ActionAverageParams params){
         this.params = params;

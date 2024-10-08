@@ -4,7 +4,7 @@ import java.util.*;
 
 public class Table {
 
-    private Map<String,List<String>> m;
+    private final Map<String,List<String>> m;
 
     public static Table fromMap(Map<String,List<String>> map){
         var t = new Table(new ArrayList<>(map.keySet()));
