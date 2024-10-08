@@ -17,6 +17,29 @@ public class Table {
     public Set<String> getHeader() {
         return m.keySet();
     }
+    public List<List<String>> getMatrix() {
+        List<List<String>> m = new ArrayList<>();
+        boolean init = false;
+        int rows = 0;
+        for (var col: this.m.keySet()){
+            var colValues =  this.m.get(col);
+            if (!init){
+                init = true;
+                rows = colValues.size();
+                for (int i=0; i < rows; i++){
+                    m.add(new ArrayList<>());
+                }
+            }
+            for(int i =0; i < rows; i++){
+                String toAdd = "EMPTY";
+                if (i < colValues.size()){
+                    toAdd = colValues.get(i);
+                }
+                m.get(i).add(toAdd);
+            }
+        }
+        return m;
+    }
     public Table(List<String> columns) {
         this.m = new HashMap<>();
         for (var col : columns){

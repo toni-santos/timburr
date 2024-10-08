@@ -9,6 +9,15 @@ import java.util.List;
 
 public class WriterCSV implements Writer{
 
+    public String escapeSpecialCharacters(String data) {
+        String escapedData = data.replaceAll("\\R", " ");
+        if (data.contains(",") || data.contains("\"") || data.contains("'")) {
+            data = data.replace("\"", "\"\"");
+            escapedData = "\"" + data + "\"";
+        }
+        return escapedData;
+    }
+
     @Override
     public void write(Table t, String path) {
         // TODO remove try-catch and bubble up the exception
@@ -16,16 +25,14 @@ public class WriterCSV implements Writer{
         try (FileWriter csvWriter = new FileWriter(path)) {
             csvWriter.append(String.join(",",t.getHeader()));
             csvWriter.append("\n");
-            for (List<Object> row : t.getMatrix()) {
+            for (List<String> row : t.getMatrix()) {
                 List<String> stringRow = new ArrayList<>();
-                for (Object value : row) {
-                    if (value == null) stringRow.add("null");
-                    else stringRow.add(value.toString());
+                for (String val : row) {
+                    stringRow.add(escapeSpecialCharacters(val));
                 }
                 csvWriter.append(String.join(",", stringRow));
                 csvWriter.append("\n");
             }
-
             System.out.println("Table saved to CSV file: " + path);
         } catch (IOException e) {
             e.printStackTrace();

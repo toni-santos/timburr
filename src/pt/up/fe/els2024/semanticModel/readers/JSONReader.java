@@ -43,7 +43,6 @@ public class JSONReader implements Reader {
             return null;
         }
         return getRows(root, location);
-
     }
 
     private Table jsonToTable(JsonNode json) {
@@ -52,7 +51,7 @@ public class JSONReader implements Reader {
             var keyVal = it.next();
             JsonNode value = keyVal.getValue();
             String key = keyVal.getKey();
-            String converted = escapeSpecialCharacters(value.toString());
+            String converted = value.toString();
             map.put(key, List.of(converted));
         }
         return Table.fromMap(map);
@@ -81,16 +80,5 @@ public class JSONReader implements Reader {
 
         }
         return res;
-    }
-    private String escapeSpecialCharacters(String data) {
-        if (data == null) {
-            return "";
-        }
-        String escapedData = data.replaceAll("\\R", " ");
-        if (data.contains(",") || data.contains("\"") || data.contains("'")) {
-            data = data.replace("\"", "\"\"");
-            escapedData = "\"" + data + "\"";
-        }
-        return escapedData;
     }
 }

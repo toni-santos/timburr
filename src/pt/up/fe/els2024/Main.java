@@ -9,10 +9,8 @@ import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.actions.Action;
 import pt.up.fe.els2024.semanticModel.actions.ActionAverage;
 import pt.up.fe.els2024.semanticModel.actions.ActionAverageParams;
-import pt.up.fe.els2024.semanticModel.readers.FileProcessorYAML;
 import pt.up.fe.els2024.semanticModel.readers.JSONReader;
 import pt.up.fe.els2024.semanticModel.readers.Reader;
-import pt.up.fe.els2024.semanticModel.readers.RowProcessor;
 import pt.up.fe.els2024.semanticModel.writers.WriterCSV;
 import pt.up.fe.specs.util.SpecsIo;
 
@@ -63,9 +61,14 @@ public class Main {
         String directory = "resources/source_files/";
         var fromSources = fileContentDir.apply(directory);
         Reader jsonReader = new JSONReader();
-        Table jsonTable = jsonReader.read(fromSources.apply("decision_tree_1.json"), "/params");
 
-        jsonTable.printTable();
+        Table jsonTable = jsonReader.read(fromSources.apply("decision_tree_1.json"), "/params");
+        Table jsonTable2 = jsonReader.read(fromSources.apply("decision_tree_2.json"), "/params");
+        var result = Table.union(List.of(jsonTable, jsonTable2));
+
+        result.printTable();
+
+
         saveToCSV.accept(jsonTable, "output_json.csv");
 
 
