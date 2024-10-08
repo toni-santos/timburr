@@ -23,8 +23,6 @@ public class JSONReaderTest {
             this.actual = a;
             this.expected = b;
         }
-
-
     }
 
     private String getFile(String fileName) {
@@ -46,7 +44,9 @@ public class JSONReaderTest {
                 for (var obj : arrayNode) {
                     res.add(obj);
                 }
-            }else{ res.add(fromFile);}
+            } else {
+                res.add(fromFile);
+            }
 
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
@@ -57,44 +57,49 @@ public class JSONReaderTest {
 
     private Pair test(String file, String path, String goldFile) {
         var reader = getReader();
-        var actual = reader.locateRows(getFile(file),path);
-        return new Pair(actual,getExpected(goldFile));
+        var actual = reader.locateRows(getFile(file), path);
+        return new Pair(actual, getExpected(goldFile));
     }
 
     @Test
     public void test_object_simple() {
         // Reads a resource and tests contents
-        var p = test("a.json","","a.json");
-        assertEquals(p.actual,p.expected);
+        var p = test("a.json", "", "a.json");
+        assertEquals(p.actual, p.expected);
     }
+
     @Test
     public void test_object_simple_nested() {
         // Reads a resource and tests contents
-        var p = test("nestedA.json","/nestedA","a.json");
-        assertEquals(p.actual,p.expected);
+        var p = test("nestedA.json", "/nestedA", "a.json");
+        assertEquals(p.actual, p.expected);
     }
+
     @Test
     public void test_object_simple_double_nested() {
         // Reads a resource and tests contents
-        var p = test("doubleNestedA.json","/doubleNestedA/nestedA","a.json");
-        assertEquals(p.actual,p.expected);
+        var p = test("doubleNestedA.json", "/doubleNestedA/nestedA", "a.json");
+        assertEquals(p.actual, p.expected);
     }
+
     @Test
     public void test_array_simple() {
         // Reads a resource and tests contents
-        var p = test("arrayofAs.json","","arrayofAs.json");
-        assertEquals(p.actual,p.expected);
+        var p = test("arrayofAs.json", "", "arrayofAs.json");
+        assertEquals(p.actual, p.expected);
     }
+
     @Test
     public void test_array_simple_nested() {
         // Reads a resource and tests contents
-        var p = test("nestedArrayofAs.json","/nestedA","arrayofAs.json");
-        assertEquals(p.actual,p.expected);
+        var p = test("nestedArrayofAs.json", "/nestedA", "arrayofAs.json");
+        assertEquals(p.actual, p.expected);
     }
+
     @Test
     public void test_array_simple_double_nested() {
         // Reads a resource and tests contents
-        var p = test("doubleNestedArrayofAs.json","/doubleNestedA/nestedA","arrayofAs.json");
-        assertEquals(p.actual,p.expected);
+        var p = test("doubleNestedArrayofAs.json", "/doubleNestedA/nestedA", "arrayofAs.json");
+        assertEquals(p.actual, p.expected);
     }
 }
