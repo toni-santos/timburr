@@ -46,7 +46,7 @@ public class JSONReaderTest {
                 for (var obj : arrayNode) {
                     res.add(obj);
                 }
-            }
+            }else{ res.add(fromFile);}
 
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
@@ -64,7 +64,7 @@ public class JSONReaderTest {
     @Test
     public void test_object_simple() {
         // Reads a resource and tests contents
-        var p = test("a.json","/","a.json");
+        var p = test("a.json","","a.json");
         assertEquals(p.actual,p.expected);
     }
     @Test
@@ -82,7 +82,7 @@ public class JSONReaderTest {
     @Test
     public void test_array_simple() {
         // Reads a resource and tests contents
-        var p = test("arrayofAs.json","/","arrayofAs.json");
+        var p = test("arrayofAs.json","","arrayofAs.json");
         assertEquals(p.actual,p.expected);
     }
     @Test
