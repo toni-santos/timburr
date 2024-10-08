@@ -11,7 +11,18 @@ import java.util.*;
 public class JSONReader implements Reader {
     @Override
     public Table read(String content, String location) {
+        var jsonRows = locateRows(content, location);
+        if (jsonRows.isEmpty()) {
+            return null;
+        }
+        List<Table> rows = new ArrayList<>();
+        for (var obj : jsonRows) {
+            rows.add(jsonToTable(obj));
+        }
+        return Table.union(rows);
+    }
 
+    public List<JsonNode> locateRows(String content, String location) {
         // var jsonObject = new JSONObject(new JSONTokener(content));
         // TODO: https://github.com/FasterXML/jackson-docs/wiki/JacksonStreamingApi#creating-parsers
         ObjectMapper mapper = new ObjectMapper();
@@ -31,34 +42,14 @@ public class JSONReader implements Reader {
         if (!isValidLocation(location)) {
             return null;
         }
-        List<JsonNode> jsonRows = getRows(root, location);
-        if (jsonRows.isEmpty()) {
-            return null;
-        }
-        List<Table> rows = new ArrayList<>();
-        for (var obj : jsonRows) {
-            rows.add(jsonToTable(obj));
-        }
+        return getRows(root, location);
 
-        return Table.union(rows);
-    }
-
-    private String escapeSpecialCharacters(String data) {
-        if (data == null) {
-            return "";
-        }
-        String escapedData = data.replaceAll("\\R", " ");
-        if (data.contains(",") || data.contains("\"") || data.contains("'")) {
-            data = data.replace("\"", "\"\"");
-            escapedData = "\"" + data + "\"";
-        }
-        return escapedData;
     }
 
     private Table jsonToTable(JsonNode json) {
         Map<String, List<String>> map = new HashMap<>();
         for (Iterator<Map.Entry<String, JsonNode>> it = json.fields(); it.hasNext(); ) {
-            var keyVal= it.next();
+            var keyVal = it.next();
             JsonNode value = keyVal.getValue();
             String key = keyVal.getKey();
             String converted = escapeSpecialCharacters(value.toString());
@@ -71,6 +62,7 @@ public class JSONReader implements Reader {
         return true;
 
     }
+
 
     private List<JsonNode> getRows(JsonNode root, String location) {
         JsonNode arrayOrObject = root.at(location);
@@ -89,5 +81,16 @@ public class JSONReader implements Reader {
 
         }
         return res;
+    }
+    private String escapeSpecialCharacters(String data) {
+        if (data == null) {
+            return "";
+        }
+        String escapedData = data.replaceAll("\\R", " ");
+        if (data.contains(",") || data.contains("\"") || data.contains("'")) {
+            data = data.replace("\"", "\"\"");
+            escapedData = "\"" + data + "\"";
+        }
+        return escapedData;
     }
 }
