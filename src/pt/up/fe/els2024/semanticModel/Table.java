@@ -4,7 +4,11 @@ import java.util.*;
 
 public class Table {
 
-    private final Map<String, List<String>> m;
+    public enum JoinType {
+        INNER, LEFT, RIGHT
+    }
+
+    private final Map<String,List<String>> m;
     int rows = 0;
 
     public static Table fromMap(Map<String, List<String>> map) {
@@ -22,6 +26,7 @@ public class Table {
         return t;
     }
 
+    public List<String> getColumnList() { return new ArrayList<>(m.keySet()); }
     public Set<String> getHeader() {
         return m.keySet();
     }
@@ -57,8 +62,230 @@ public class Table {
         }
     }
 
-    public static Table union(List<Table> tables) {
-        if (tables.isEmpty()) {
+    public void renameColumn(String oldName, String newName) {
+        if (m.containsKey(oldName)) {
+            List<String> columnData = m.remove(oldName); // Remove the old column
+            m.put(newName, columnData); // Insert the column data with the new column name
+        } else {
+            System.out.println("Column '" + oldName + "' not found.");
+        }
+    }
+
+    public Table transpose() {
+        List<List<String>> originalMatrix = this.getMatrix();
+        int numRows = originalMatrix.size();
+        int numCols = this.getColumnList().size();
+
+        List<String> newColumns = new ArrayList<>();
+        for (int i = 0; i < numRows; i++) {
+            newColumns.add("Row_" + i);
+        }
+
+        Map<String, List<String>> transposedMap = new HashMap<>();
+        for (int i = 0; i < numCols; i++) {
+            List<String> newRow = new ArrayList<>();
+            for (List<String> row : originalMatrix) {
+                newRow.add(row.get(i));
+            }
+            transposedMap.put(this.getColumnList().get(i), newRow);
+        }
+
+        return Table.fromMap(transposedMap);
+    }
+
+    public void normalizeColumn(String columnName) {
+        List<String> columnData = m.get(columnName);
+        if (columnData == null) {
+            System.out.println("Column '" + columnName + "' not found.");
+            return;
+        }
+
+        List<Double> numericValues = new ArrayList<>();
+        for (String value : columnData) {
+            try {
+                numericValues.add(Double.parseDouble(value.trim()));
+            } catch (NumberFormatException e) {
+                System.out.println("Non-numeric value encountered in column.");
+                return;
+            }
+        }
+
+        double sum = numericValues.stream().mapToDouble(Double::doubleValue).sum();
+        double mean = sum / numericValues.size();
+
+        double sumSquaredDifferences = numericValues.stream()
+                .mapToDouble(v -> Math.pow(v - mean, 2))
+                .sum();
+        double stdDev = Math.sqrt(sumSquaredDifferences / numericValues.size());
+
+        for (int i = 0; i < columnData.size(); i++) {
+            try {
+                double value = Double.parseDouble(columnData.get(i).trim());
+                double zScore = (value - mean) / stdDev;
+                columnData.set(i, Double.toString(zScore));
+            } catch (NumberFormatException e) {
+                System.out.println("Non-numeric value encountered during normalization.");
+            }
+        }
+    }
+
+    public Table joinTable(Table other, String columnName, JoinType joinType) {
+        List<String> thisColumnData = this.m.get(columnName);
+        List<String> otherColumnData = other.m.get(columnName);
+
+        if (thisColumnData != null && otherColumnData != null) {
+            List<String> newColumns = createCombinedColumns(other);
+            List<List<String>> joinedData = new ArrayList<>();
+            Map<String, List<String>> otherTableRows = mapRowsByColumn(other, columnName);
+
+            for (int i = 0; i < thisColumnData.size(); i++) {
+                String key = thisColumnData.get(i);
+                List<String> row = getRow(this, i);
+                List<String> otherRow = otherTableRows.get(key);
+
+                switch (joinType) {
+                    case INNER -> {
+                        if (otherRow != null) {
+                            joinedData.add(combineRows(row, otherRow, newColumns));
+                        }
+                    }
+                    case LEFT -> {
+                        joinedData.add(combineRows(row, otherRow, newColumns));
+                    }
+                    case RIGHT -> {
+                        if (otherRow != null) {
+                            joinedData.add(combineRows(row, otherRow, newColumns));
+                        } else {
+                            joinedData.add(combineRows(createNullRow(), otherRow, newColumns));
+                        }
+                    }
+                }
+            }
+
+            return buildTable(newColumns, joinedData);
+        } else {
+            System.out.println("Both tables must contain the specified column for joining.");
+            return null;
+        }
+    }
+
+    private List<String> createCombinedColumns(Table other) {
+        List<String> combinedColumns = new ArrayList<>(this.getColumnList());
+        for (String col : other.getColumnList()) {
+            if (!combinedColumns.contains(col)) {
+                combinedColumns.add(col);
+            }
+        }
+        return combinedColumns;
+    }
+
+    private Map<String, List<String>> mapRowsByColumn(Table table, String columnName) {
+        Map<String, List<String>> rowMap = new HashMap<>();
+        List<String> columnData = table.m.get(columnName);
+
+        for (int i = 0; i < columnData.size(); i++) {
+            rowMap.put(columnData.get(i), getRow(table, i));
+        }
+        return rowMap;
+    }
+
+    private List<String> getRow(Table table, int rowIndex) {
+        List<String> row = new ArrayList<>();
+        for (String col : table.getColumnList()) {
+            List<String> columnData = table.m.get(col);
+            row.add(columnData.get(rowIndex));
+        }
+        return row;
+    }
+
+    private List<String> combineRows(List<String> row1, List<String> row2, List<String> newColumns) {
+        List<String> combinedRow = new ArrayList<>(row1);
+        if (row2 != null) {
+            for (String col : newColumns) {
+                if (!this.m.containsKey(col)) {
+                    combinedRow.add(row2.get(newColumns.indexOf(col)));
+                }
+            }
+        } else {
+            addNulls(combinedRow, newColumns.size() - combinedRow.size());
+        }
+        return combinedRow;
+    }
+
+    private void addNulls(List<String> row, int count) {
+        for (int i = 0; i < count; i++) {
+            row.add(null);
+        }
+    }
+
+    private List<String> createNullRow() {
+        List<String> nullRow = new ArrayList<>();
+        for (String col : this.getColumnList()) {
+            nullRow.add(null);
+        }
+        return nullRow;
+    }
+
+    private Table buildTable(List<String> columns, List<List<String>> dataMatrix) {
+        Map<String, List<String>> dataMap = new HashMap<>();
+        for (int colIdx = 0; colIdx < columns.size(); colIdx++) {
+            List<String> columnData = new ArrayList<>();
+            for (List<String> row : dataMatrix) {
+                columnData.add(row.get(colIdx));
+            }
+            dataMap.put(columns.get(colIdx), columnData);
+        }
+        return Table.fromMap(dataMap);
+    }
+
+    public Table concat(Table other, int axis) {
+        if (axis == 1) { // Horizontal concatenation
+            // Ensure both tables have the same number of rows
+            List<List<String>> thisMatrix = this.getMatrix();
+            List<List<String>> otherMatrix = other.getMatrix();
+            if (thisMatrix.size() != otherMatrix.size()) {
+                System.out.println("Tables have different row counts; cannot concatenate horizontally.");
+                return null;
+            }
+
+            // Prepare columns and data for the new table
+            Map<String, List<String>> newTableData = new HashMap<>(this.m);
+            int otherColIdx = 0;
+            for (String col : other.getColumnList()) {
+                String newColName = col;
+                while (newTableData.containsKey(newColName)) {
+                    newColName = col + "_other";
+                }
+                newTableData.put(newColName, other.m.get(col));
+            }
+
+            return Table.fromMap(newTableData);
+
+        } else if (axis == 0) { // Vertical concatenation
+            // Ensure both tables have the same columns
+            if (!this.getHeader().equals(other.getHeader())) {
+                System.out.println("Tables have different columns; cannot concatenate vertically.");
+                return null;
+            }
+
+            // Prepare columns and data for the new table
+            Map<String, List<String>> newTableData = new HashMap<>();
+            for (String col : this.getHeader()) {
+                List<String> newColumn = new ArrayList<>(this.m.get(col));
+                newColumn.addAll(other.m.get(col));
+                newTableData.put(col, newColumn);
+            }
+
+            return Table.fromMap(newTableData);
+
+        } else {
+            System.out.println("Invalid axis value. Use 0 for vertical and 1 for horizontal concatenation.");
+            return null;
+        }
+    }
+
+    public static Table union(List<Table> tables){
+        if (tables.isEmpty()){
             return null;
         }
         boolean allEqualHeaders = true;
