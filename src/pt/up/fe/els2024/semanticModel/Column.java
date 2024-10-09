@@ -1,10 +1,17 @@
 package pt.up.fe.els2024.semanticModel;
 
-class Column {
+public class Column {
     private String name;
     private String id;
     private String value;
     private String default_;
+
+    public Column(String name, String id, String value, String default_) {
+        this.name = name;
+        this.id = id;
+        this.value = value;
+        this.default_ = default_;
+    }
 
     public String getName() {
         return name;

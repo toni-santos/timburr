@@ -2,6 +2,7 @@ package pt.up.fe.els2024.semanticModel;
 
 import pt.up.fe.els2024.semanticModel.actions.Action;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -10,6 +11,13 @@ public class Config {
     private List<Target> targets;
     private List<ConfigTable> tables;
     private List<Action> actions;
+
+    public Config(List<Source> sources, List<Target> targets, List<ConfigTable> tables, List<Action> actions) {
+        this.sources = sources;
+        this.targets = targets;
+        this.tables = tables;
+        this.actions = actions;
+    }
 
     public List<Source> getSources() {
         return sources;

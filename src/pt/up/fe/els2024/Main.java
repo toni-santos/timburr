@@ -10,11 +10,13 @@ import pt.up.fe.els2024.semanticModel.actions.Action;
 import pt.up.fe.els2024.semanticModel.actions.ActionAverage;
 import pt.up.fe.els2024.semanticModel.actions.ActionAverageParams;
 import pt.up.fe.els2024.semanticModel.readers.JSONReader;
-import pt.up.fe.els2024.semanticModel.readers.Reader;
+import pt.up.fe.els2024.semanticModel.readers.YAMLReader;
 import pt.up.fe.els2024.semanticModel.writers.WriterCSV;
 import pt.up.fe.specs.util.SpecsIo;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
@@ -27,35 +29,21 @@ public class Main {
 
 
     public static void main(String[] args) throws Exception {
-        BiConsumer<Table, String> saveToCSV = (table, filePath) -> new WriterCSV().write(table, filePath);
+//        BiConsumer<Table, String> saveToCSV = (table, filePath) -> new WriterCSV().write(table, filePath);
 
-        BiConsumer<Table, String> avgColumn = (table, column) -> {
-            var params = new ActionAverageParams(table, column);
-            Action action = new ActionAverage(params);
-            action.run();
+//        BiConsumer<Table, String> avgColumn = (table, column) -> {
+//            var params = new ActionAverageParams(table, column);
+//            Action action = new ActionAverage(params);
+//            action.run();
+//
+//        };
 
-        };
+        String configPath = "./src/resources/config.json";
+        Config config = new ConfigLoader(frontendMappings()).load(configPath);
 
-        var configLoader = new ConfigLoader(frontendMappings());
-        Function<String, Config> loadConfig = (path) -> {
-            Config c = null;
-            // TODO: remove
-            try {
-                c = configLoader.load(path);
-            } catch (IOException e) {
-                System.err.printf("Error loading %s", path);
-            }
-            if (c == null) {
-                System.err.printf("Error loading %s", path);
-            }
-            return c;
-        };
-        Function<String, String> fileContent = SpecsIo::getResource;
-        Function<String, Function<String, String>> fileContentDir = (dir) -> (path) -> SpecsIo.getResource(dir + path);
+//        run(config);
 
-        Config jsonConfig = loadConfig.apply("./src/resources/new_config.json");
-        Config yamlConfig = loadConfig.apply("./src/resources/new_config.yaml");
-
+        /*
 
         String directory = "resources/source_files/";
         var fromSources = fileContentDir.apply(directory);
@@ -67,5 +55,49 @@ public class Main {
 
         result.printTable();
         saveToCSV.accept(result, "output_json.csv");
+        */
+    }
+
+    public static void run(Config config) throws Exception {
+        for (var source : config.getSources()) {
+            File sourceFile = new File(source.getPath());
+
+            if (sourceFile.exists()) {
+                buildTable(sourceFile);
+            }
+        }
+    }
+
+    private static Table buildTable(File file) {
+        Table table;
+        switch (getFileFormat(file)) {
+            case "json":
+//                table = new JSONReader().read();
+                break;
+            case "yaml":
+//                table = new YAMLReader().read();
+                break;
+        }
+        return null;
+    }
+
+    private static Table buildTable(List<File> files) {
+        for (File file : files) {
+            buildTable(file);
+        }
+        return null;
+    }
+
+    public static String getFileFormat(File file) {
+        String extension = "";
+        String fileName = file.getName();
+        System.out.println(fileName);
+
+        int i = fileName.lastIndexOf('.');
+        if (i > 0) {
+            extension = fileName.substring(i+1);
+        }
+
+        return extension;
     }
 }
