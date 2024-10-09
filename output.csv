@@ -1,13 +1,13 @@
-criterion,ccp_alpha,min_impurity_split,max_depth,min_samples_split,min_impurity_decrease,min_weight_fraction_leaf,random_state,splitter,min_samples_leaf,max_features,max_leaf_nodes,class_weight,File
-"""gini""","[0.0,1.0]",null,null,2,0.0,0.0,null,"""best""",1,null,null,null,multiple.json
-"""gini""","[0.0,1.0]",null,null,2,0.0,0.0,null,"""best""",1,null,null,null,multiple.json
-"""gini""","[0.0,1.0]",null,null,2,0.0,0.0,null,"""best""",1,null,null,null,multiple.json
-"""gini""",0,null,null,2,0,0,null,"""best""",1,null,null,null,multiple.yaml
-"""gini""",0,null,null,2,0,0,null,"""best""",1,null,null,null,multiple.yaml
-"""gini""",0,null,null,2,0,0,null,"""best""",1,null,null,null,multiple.yaml
-"""gini""","[0.0,1.0]",null,null,2,0.0,0.0,null,"""best""",1,null,null,null,decision_tree_1.json
-"""gini""",0,null,null,2,0,0,null,"""best""",1,null,null,null,decision_tree_1.yaml
-"""entropy""",0.015,null,null,3,0.0,0.0,null,"""random""",1,null,null,null,decision_tree_2.json
-"""entropy""",0.015,null,null,3,0,0,null,"""random""",1,null,null,null,decision_tree_2.yaml
-"""best""",0.03,null,null,4,0.0,0.0,null,"""best""",1,null,null,null,decision_tree_3.json
-"""best""",0.03,null,null,4,0,0,null,"""best""",1,null,null,null,decision_tree_3.yaml
+File,Criterion,Ccp Alpha,Min Impurity Split,Max Depth,Min Samples Split,Min Impurity Decrease,Min Weight Fraction Leaf,Random State,Splitter,Min Samples Leaf,Max Features,Max Leaf Nodes,Class Weight
+multiple.json,"""gini""","[0.0,1.0]",null,null,2,0.0,0.0,null,"""best""",1,null,null,null
+multiple.json,"""gini""","[0.0,1.0]",null,null,2,0.0,0.0,null,"""best""",1,null,null,null
+multiple.json,"""gini""","[0.0,1.0]",null,null,2,0.0,0.0,null,"""best""",1,null,null,null
+multiple.yaml,"""gini""",0,null,null,2,0,0,null,"""best""",1,null,null,null
+multiple.yaml,"""gini""",0,null,null,2,0,0,null,"""best""",1,null,null,null
+multiple.yaml,"""gini""",0,null,null,2,0,0,null,"""best""",1,null,null,null
+decision_tree_1.json,"""gini""","[0.0,1.0]",null,null,2,0.0,0.0,null,"""best""",1,null,null,null
+decision_tree_1.yaml,"""gini""",0,null,null,2,0,0,null,"""best""",1,null,null,null
+decision_tree_2.json,"""entropy""",0.015,null,null,3,0.0,0.0,null,"""random""",1,null,null,null
+decision_tree_2.yaml,"""entropy""",0.015,null,null,3,0,0,null,"""random""",1,null,null,null
+decision_tree_3.json,"""best""",0.03,null,null,4,0.0,0.0,null,"""best""",1,null,null,null
+decision_tree_3.yaml,"""best""",0.03,null,null,4,0,0,null,"""best""",1,null,null,null
