@@ -73,7 +73,7 @@ public class Main {
         // Config jsonConfig = loadConfig.apply("./src/resources/new_config.json");
         // Config yamlConfig = loadConfig.apply("./src/resources/new_config.yaml");
 
-        var files = List.of("decision_tree_1.json", "decision_tree_1.yaml", "decision_tree_2.json", "decision_tree_2.yaml", "decision_tree_3.json", "decision_tree_3.yaml");
+        var files = List.of("multiple.json", "multiple.yaml", "decision_tree_1.json", "decision_tree_1.yaml", "decision_tree_2.json", "decision_tree_2.yaml", "decision_tree_3.json", "decision_tree_3.yaml");
         experiment(files, "/params", "output.csv");
     }
 
@@ -84,7 +84,8 @@ public class Main {
             Reader r = getReaderFromSource(source);
             if (r != null) {
                 Table t = r.read(fromSources.apply(source), location);
-                // Add the file name to each row
+                t.addColumn("File");
+                t.fillColumn("File", source);
                 ts.add(t);
             } else {
                 System.err.printf("Don't know how to read table from %s", source);
