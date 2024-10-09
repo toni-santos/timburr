@@ -26,7 +26,7 @@ public class JSONReaderTest {
     }
 
     private String getFile(String fileName) {
-        var dir = "pt/up/fe/els2024/testFiles/";
+        var dir = "pt/up/fe/els2024/testFiles/jsonReaderTest/";
         return SpecsIo.getResource(dir + fileName);
     }
 
