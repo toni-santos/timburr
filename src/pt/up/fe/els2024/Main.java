@@ -84,7 +84,8 @@ public class Main {
             Reader r = getReaderFromSource(source);
             if (r != null) {
                 Table t = r.read(fromSources.apply(source), location);
-                // Add the file name to each row
+                t.addColumn("File");
+                t.fillColumn("File",source);
                 ts.add(t);
             } else {
                 System.err.printf("Don't know how to read table from %s", source);
