@@ -2,9 +2,14 @@ package pt.up.fe.els2024.semanticModel;
 
 import java.util.List;
 
-class Source {
+public class Source {
     private String path;
-    private List<String> id;
+    private List<String> ids;
+
+    public Source(String path, List<String> ids) {
+        this.path = path;
+        this.ids = ids;
+    }
 
     public String getPath() {
         return path;
@@ -14,11 +19,11 @@ class Source {
         this.path = path;
     }
 
-    public List<String> getId() {
-        return id;
+    public List<String> getIds() {
+        return ids;
     }
 
-    public void setId(List<String> id) {
-        this.id = id;
+    public void setIds(List<String> ids) {
+        this.ids = ids;
     }
 }

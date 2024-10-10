@@ -1,7 +1,7 @@
 {
     "sources": [ 
         {
-            "path": "pathdt1",
+            "path": "./resources/source_files/decision_tree_1.json",
             "ids": ["dt1","dt2"]
         }
     ],
@@ -27,11 +27,11 @@
     ],
     "actions": [
         {
-            "type": "join",
+            "type": "average",
             "result_id": "f",
             "params": {
-                "targets": [],
-                "value": ""
+                "table_id": 2,
+                "column": "d"
             }
         }
     ],

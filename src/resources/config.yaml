@@ -1,31 +1,25 @@
 ---
 sources:
-  - path: []
-    id: ''
+  - path: pathdt1
+    ids:
+      - dt1
+      - dt2
 targets:
   - path: ''
-    extensions: []
+    extensions:
+      - ''
     id: ''
 tables:
   - id: ''
-    name: ''
     columns:
       - name: ''
         id: ''
-        value: ''
+        value: params.ccp_alpha
         default_: ''
-    customs:
-      - name: ''
-        id: ''
-        value: ''
 actions:
-  - actor_1: ''
-    actor_2: ''
-    action_type:
-      type: ''
-      value: ''
-    result:
-      overwrite: false
-      table:
-        id: ''
-        name: ''
+  - type: average
+    result_id: f
+    params:
+      table_id: 2
+      column: d
+options: {}

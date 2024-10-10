@@ -2,10 +2,16 @@ package pt.up.fe.els2024.semanticModel;
 
 import java.util.List;
 
-class Target {
+public class Target {
     private String path;
     private List<String> extensions;
     private String id;
+
+    public Target(String path, String id, List<String> extensions) {
+        this.path = path;
+        this.id = id;
+        this.extensions = extensions;
+    }
 
     public String getPath() {
         return path;

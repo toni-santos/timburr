@@ -2,8 +2,8 @@ package pt.up.fe.els2024.frontend;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import pt.up.fe.els2024.frontend.generators.ConfigGenerator;
-import pt.up.fe.els2024.frontend.generators.NodeConfigGenerator;
+import pt.up.fe.els2024.frontend.generators.NodeGenerator;
+import pt.up.fe.els2024.frontend.generators.ConfigNodeGenerator;
 import pt.up.fe.els2024.frontend.nodes.ConfigNode;
 import pt.up.fe.els2024.semanticModel.Config;
 
@@ -16,8 +16,7 @@ public class ConfigJSONParser implements ConfigParser {
         try {
             var nodeTree = mapper.readValue(json, ConfigNode.class);
             System.out.println(nodeTree);
-            ConfigGenerator g = new NodeConfigGenerator(nodeTree);
-            return g.getConfig();
+            return new ConfigNodeGenerator().generate(nodeTree);
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         }
