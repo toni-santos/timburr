@@ -56,25 +56,15 @@ public class Main {
         };
 
         var configLoader = new ConfigLoader(frontendMappings());
-        Function<String, Config> loadConfig = (path) -> {
-            Config c = null;
-            // TODO: remove
-            try {
-                c = configLoader.load(path);
-            } catch (IOException e) {
-                System.err.printf("Error loading %s", path);
-            }
-            if (c == null) {
-                System.err.printf("Error loading %s", path);
-            }
-            return c;
-        };
 
-        // Config jsonConfig = loadConfig.apply("./src/resources/new_config.json");
+        Config jsonConfig = configLoader.load("./src/resources/config.json");
+
+        jsonConfig.run();
+
         // Config yamlConfig = loadConfig.apply("./src/resources/new_config.yaml");
 
-        var files = List.of("multiple.json", "multiple.yaml", "decision_tree_1.json", "decision_tree_1.yaml", "decision_tree_2.json", "decision_tree_2.yaml", "decision_tree_3.json", "decision_tree_3.yaml");
-        experiment(files, "/params", "output.csv");
+//        var files = List.of("multiple.json", "multiple.yaml", "decision_tree_1.json", "decision_tree_1.yaml", "decision_tree_2.json", "decision_tree_2.yaml", "decision_tree_3.json", "decision_tree_3.yaml");
+//        experiment(files, "/params", "output.csv");
     }
 
     static void experiment(List<String> sources, String location, String destination) {
@@ -83,7 +73,9 @@ public class Main {
         for (var source : sources) {
             Reader r = getReaderFromSource(source);
             if (r != null) {
+                // read sources
                 Table t = r.read(fromSources.apply(source), location);
+                // run actions
                 t.addColumn("File");
                 t.fillColumn("File", source);
                 ts.add(t);
@@ -92,6 +84,7 @@ public class Main {
             }
         }
         var res = Table.union(ts);
+        // save to targets
         saveToCSV.accept(res, destination);
     }
 }

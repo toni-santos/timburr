@@ -1,39 +1,48 @@
 {
     "sources": [ 
         {
-            "path": "./resources/source_files/decision_tree_1.json",
-            "ids": ["dt1","dt2"]
+            "path": "./src/resources/source_files/",
+            "ids": ["dt1"]
         }
     ],
     "targets": [ 
         {
-            "path": "", 
-            "extensions": [""],
-            "id": "" 
+            "path": "./result.csv",
+            "extensions": ["CSV"],
+            "id": "dt1"
         }
     ], 
     "tables": [
         {
-            "id": "",
+            "id": "dt1",
             "columns": [
                 {
-                    "name": "",
-                    "id": "",
+                    "name": "Criterion",
+                    "id": "crit",
+                    "value": "params.criterion",
+                    "default_": ""
+                },
+                {
+                    "name": "Splitter",
+                    "id": "splitter",
+                    "value": "params.splitter",
+                    "default_": ""
+                },
+                {
+                    "name": "CCP Alpha",
+                    "id": "ccp",
                     "value": "params.ccp_alpha",
+                    "default_": ""
+                },
+                {
+                    "name": "Min Samples Split",
+                    "id": "split",
+                    "value": "params.min_samples_split",
                     "default_": ""
                 }
             ]
         }
     ],
-    "actions": [
-        {
-            "type": "average",
-            "result_id": "f",
-            "params": {
-                "table_id": 2,
-                "column": "d"
-            }
-        }
-    ],
+    "actions": [],
     "options": { }
 }

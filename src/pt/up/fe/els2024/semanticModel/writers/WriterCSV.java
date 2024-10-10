@@ -2,6 +2,7 @@ package pt.up.fe.els2024.semanticModel.writers;
 
 import pt.up.fe.els2024.semanticModel.Table;
 
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;

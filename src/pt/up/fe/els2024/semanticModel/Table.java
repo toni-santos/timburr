@@ -8,7 +8,7 @@ public class Table {
         INNER, LEFT, RIGHT
     }
 
-    private final Map<String,List<String>> m;
+    private final LinkedHashMap<String,List<String>> m;
     int rows = 0;
 
     public static Table fromMap(Map<String, List<String>> map) {
@@ -56,7 +56,7 @@ public class Table {
     }
 
     public Table(List<String> columns) {
-        this.m = new HashMap<>();
+        this.m = new LinkedHashMap<>();
         for (var col : columns) {
             this.m.put(col, new ArrayList<>());
         }
@@ -234,6 +234,14 @@ public class Table {
                 columnData.add(row.get(colIdx));
             }
             dataMap.put(columns.get(colIdx), columnData);
+        }
+        return Table.fromMap(dataMap);
+    }
+
+    public static Table tableFromColumns(List<String> names, List<List<String>> columns) {
+        LinkedHashMap<String, List<String>> dataMap = new LinkedHashMap<>();
+        for (int nameIdx = 0; nameIdx < names.size(); nameIdx++) {
+            dataMap.put(names.get(nameIdx), columns.get(nameIdx));
         }
         return Table.fromMap(dataMap);
     }
