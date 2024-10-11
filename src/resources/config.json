@@ -17,9 +17,9 @@
             "id": "dt1",
             "columns": [
                 {
-                    "name": "Criterion",
-                    "id": "crit",
-                    "value": "params.criterion",
+                    "name": "Max Depth",
+                    "id": "depth",
+                    "value": "params",
                     "default_": ""
                 },
                 {

@@ -33,6 +33,6 @@ public class ActionAverage implements Action {
 
         if (count != 0) average = sum / count;
         // TODO: Only for now
-        System.out.printf("Average: %f",average);
+        System.out.printf("\nAverage: %f\n",average);
     }
 }

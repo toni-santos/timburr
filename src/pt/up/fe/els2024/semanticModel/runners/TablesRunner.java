@@ -29,7 +29,7 @@ public class TablesRunner {
         int lastDotIndex = full_location.lastIndexOf(".");
 
         if (lastDotIndex == -1) {
-            return full_location;
+            return "";
         }
 
         return full_location.substring(0, lastDotIndex);
@@ -49,7 +49,12 @@ public class TablesRunner {
         if (r != null) {
             // read sources
             for (String location : locations) {
-                String read_location = "/" + location.replace(".", "/");
+                String read_location;
+                if (location.equals("")) {
+                    read_location = location;
+                } else {
+                    read_location = "/" + location.replace(".", "/");
+                }
                 Table t = r.read(Files.readString(Path.of(source)), read_location);
 
                 // hardcoded for now
@@ -114,10 +119,15 @@ public class TablesRunner {
             }
 
             List<List<String>> columns = new ArrayList<>();
-
+            String lkey = "";
+            int largest = 0;
             for(var key: join_tables.keySet()) {
-                columns.add(join_tables.get(key).getColumn("File"));
+                if (join_tables.get(key).getColumn("File").size() > largest) {
+                    lkey = key;
+                    largest = join_tables.get(key).getColumn("File").size();
+                }
             }
+            columns.add(join_tables.get(lkey).getColumn("File"));
 
             for (var full: full_locations) {
                 String key = getLocation(full);
