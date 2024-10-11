@@ -1,4 +1,4 @@
-package pt.up.fe.els2024.semanticModel;
+package pt.up.fe.els2024.ir;
 
 import java.util.List;
 

@@ -1,12 +1,12 @@
 package pt.up.fe.els2024.frontend.generators;
 
+import pt.up.fe.els2024.ir.actions.ActionConfig;
 import pt.up.fe.els2024.frontend.nodes.ConfigNode;
 import pt.up.fe.els2024.frontend.nodes.Node;
 import pt.up.fe.els2024.semanticModel.Config;
-import pt.up.fe.els2024.semanticModel.ConfigTable;
-import pt.up.fe.els2024.semanticModel.Source;
-import pt.up.fe.els2024.semanticModel.Target;
-import pt.up.fe.els2024.semanticModel.actions.Action;
+import pt.up.fe.els2024.ir.ConfigTable;
+import pt.up.fe.els2024.ir.Source;
+import pt.up.fe.els2024.ir.Target;
 
 import java.util.List;
 
@@ -29,7 +29,7 @@ public class ConfigNodeGenerator implements NodeGenerator<Config> {
                 }
         ).toList();
 
-        List<Action> actions = configNode.actions().stream().map(action -> {
+        List<ActionConfig> actions = configNode.actions().stream().map(action -> {
                     return new ActionNodeGenerator().generate(action);
                 }
         ).toList();

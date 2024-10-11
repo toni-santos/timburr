@@ -60,31 +60,5 @@ public class Main {
         Config jsonConfig = configLoader.load("./src/resources/config.json");
 
         jsonConfig.run();
-
-        // Config yamlConfig = loadConfig.apply("./src/resources/new_config.yaml");
-
-//        var files = List.of("multiple.json", "multiple.yaml", "decision_tree_1.json", "decision_tree_1.yaml", "decision_tree_2.json", "decision_tree_2.yaml", "decision_tree_3.json", "decision_tree_3.yaml");
-//        experiment(files, "/params", "output.csv");
-    }
-
-    static void experiment(List<String> sources, String location, String destination) {
-
-        List<Table> ts = new ArrayList<>();
-        for (var source : sources) {
-            Reader r = getReaderFromSource(source);
-            if (r != null) {
-                // read sources
-                Table t = r.read(fromSources.apply(source), location);
-                // run actions
-                t.addColumn("File");
-                t.fillColumn("File", source);
-                ts.add(t);
-            } else {
-                System.err.printf("Don't know how to read table from %s", source);
-            }
-        }
-        var res = Table.union(ts);
-        // save to targets
-        saveToCSV.accept(res, destination);
     }
 }

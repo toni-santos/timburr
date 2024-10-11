@@ -3,7 +3,7 @@ package pt.up.fe.els2024.frontend.generators;
 import pt.up.fe.els2024.frontend.nodes.Node;
 import pt.up.fe.els2024.frontend.nodes.TableNode;
 import pt.up.fe.els2024.semanticModel.Column;
-import pt.up.fe.els2024.semanticModel.ConfigTable;
+import pt.up.fe.els2024.ir.ConfigTable;
 
 import java.util.List;
 

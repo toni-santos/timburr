@@ -43,6 +43,14 @@
             ]
         }
     ],
-    "actions": [],
+    "actions": [
+        {
+            "type": "average",
+            "params": {
+                "table_id": "dt1",
+                "column": "Min Samples Split"
+            }
+        }
+    ],
     "options": { }
 }
