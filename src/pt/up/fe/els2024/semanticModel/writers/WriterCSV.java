@@ -2,15 +2,10 @@ package pt.up.fe.els2024.semanticModel.writers;
 
 import pt.up.fe.els2024.semanticModel.Table;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
-public class WriterCSV implements Writer{
+public class WriterCSV implements Writer {
 
     public String escapeSpecialCharacters(String data) {
         String escapedData = data.replaceAll("\\R", " ");
@@ -64,30 +59,26 @@ public class WriterCSV implements Writer{
     }
 
     @Override
-    public void write(Table t, String path) {
-        try (FileWriter csvWriter = new FileWriter(path)) {
-            List<String> columns = t.getColumnList();
+    public String write(Table t) {
+        var s = new StringBuilder();
+        List<String> columns = t.getColumnList();
 
-            if (columns.contains("File")) columns = reorderColumns(columns, "File",0);
+        if (columns.contains("File")) columns = reorderColumns(columns, "File", 0);
 
-            csvWriter.append(String.join(",", formatHeader(columns)));
-            csvWriter.append("\n");
+        s.append(String.join(",", formatHeader(columns)));
+        s.append("\n");
 
-            for (List<String> row : t.getMatrix()) {
-                List<String> reorderedRow = columns.contains("File") ? reorderRow(row, t.getColumnList(), "File") : row;
-                List<String> stringRow = new ArrayList<>();
+        for (List<String> row : t.getMatrix()) {
+            List<String> reorderedRow = columns.contains("File") ? reorderRow(row, t.getColumnList(), "File") : row;
+            List<String> stringRow = new ArrayList<>();
 
-                for (String val : reorderedRow) {
-                    stringRow.add(escapeSpecialCharacters(val));
-                }
-
-                csvWriter.append(String.join(",", stringRow));
-                csvWriter.append("\n");
+            for (String val : reorderedRow) {
+                stringRow.add(escapeSpecialCharacters(val));
             }
 
-            System.out.println("Table saved to CSV file: " + path);
-        } catch (IOException e) {
-            e.printStackTrace();
+            s.append(String.join(",", stringRow));
+            s.append("\n");
         }
+        return s.toString();
     }
 }
