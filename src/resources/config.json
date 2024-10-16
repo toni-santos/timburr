@@ -1,17 +1,17 @@
 {
-    "sources": [ 
+    "sources": [
         {
             "path": "./src/resources/source_files/",
             "ids": ["dt1"]
         }
     ],
-    "targets": [ 
+    "targets": [
         {
-            "path": "./result.csv",
-            "extensions": ["CSV"],
+            "path": "./result",
+            "extensions": ["csv","html"],
             "id": "dt1"
         }
-    ], 
+    ],
     "tables": [
         {
             "id": "dt1",
