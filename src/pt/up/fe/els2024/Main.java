@@ -24,7 +24,6 @@ import java.util.function.Function;
 
 public class Main {
 
-    static BiConsumer<Table, String> saveToCSV = (table, filePath) -> new WriterCSV().write(table, filePath);
     static Function<String, Function<String, String>> fileContentDir = (dir) -> (path) -> SpecsIo.getResource(dir + path);
     static String directory = "resources/source_files/";
     static Function<String, String> fromSources = fileContentDir.apply(directory);
