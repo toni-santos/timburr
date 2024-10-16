@@ -2,6 +2,9 @@ package pt.up.fe.els2024.semanticModel.writers;
 
 import pt.up.fe.els2024.semanticModel.Table;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -10,21 +13,37 @@ public class WriterHTML implements Writer {
 
     public class Tag {
         public List<Tag> children;
+        public String id = null;
+        public List<String> cls = null;
         public String name;
 
         public Tag(String name) {
             this.name = name;
             this.children = new LinkedList<>();
+            this.id = null;
+            this.cls = new LinkedList<>();
         }
 
         public Tag(String name, List<Tag> children) {
             this.name = name;
             this.children = children;
+            this.id = null;
+            this.cls = new LinkedList<>();
         }
 
         public String toString(int nested) {
             var s = new StringBuilder("<");
             s.append(name);
+            if (this.id != null) {
+                s.append(" id=\"");
+                s.append(id);
+                s.append("\"");
+            }
+            if (!this.cls.isEmpty()) {
+                s.append(" class=\"");
+                s.append(String.join(" ",this.cls));
+                s.append("\"");
+            }
             s.append(">");
             if (!children.isEmpty()) {
                 if (children.get(0).name.equals("text")) {
@@ -95,7 +114,19 @@ public class WriterHTML implements Writer {
                         )).toList()
                 )
         ));
-        return table.toString();
+        table.cls.add("styled-table");
+        table.cls.add("test");
+
+        String styles = "* { color: red;}";
+        try {
+            // https://dev.to/dcodeyt/creating-beautiful-html-tables-with-css-428l
+            styles = Files.readString(Paths.get("src/pt/up/fe/els2024/semanticModel/writers/tables.css"));
+        } catch (IOException e) {
+            System.err.println("Could Not Load CSS");
+        }
+        var css = tag("style", styles);
+
+        return tag("main", List.of(css, table)).toString();
 
     }
 }
