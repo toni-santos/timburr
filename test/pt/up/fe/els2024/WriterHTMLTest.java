@@ -2,9 +2,15 @@ package pt.up.fe.els2024;
 
 import org.junit.Test;
 import pt.up.fe.els2024.semanticModel.Table;
+import pt.up.fe.els2024.semanticModel.readers.JSONReader;
+import pt.up.fe.els2024.semanticModel.readers.Reader;
+import pt.up.fe.els2024.semanticModel.readers.YAMLReader;
 import pt.up.fe.els2024.semanticModel.writers.WriterHTML;
+import pt.up.fe.specs.util.SpecsIo;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -38,6 +44,7 @@ public class WriterHTMLTest {
         var contents = w.write(t);
         try {
             s.writeExpected(methodName, contents);
+            // Running this will update all snapshots and make all snapshot tests pass
             //s.updateAll();
             String expected = s.getExpected(methodName);
             String actual = s.getActual(methodName);
@@ -79,5 +86,43 @@ public class WriterHTMLTest {
         var t = Table.fromMap(m);
         test(t);
 
+    }
+
+
+    public Table readTableFrom(String path, String location) {
+        var dir = "pt/up/fe/els2024/testFiles/jsonReaderTest/";
+        return new JSONReader().read(SpecsIo.getResource(dir + path), location);
+    }
+
+    static Reader getReaderFromSource(String path) {
+
+        // TODO: abstract this into a class similar to the config loader
+        var ext = SpecsIo.getExtension(path);
+        if (ext.equals("json")) {
+            return new JSONReader();
+        } else if (ext.equals("yaml")) {
+            return new YAMLReader();
+        }
+        return null;
+    }
+
+
+    @Test
+    public void test_alice() throws IOException {
+        // Reads a resource and tests contents
+        List<Table> ts = new ArrayList<>();
+        for (var source : Files.list(Path.of("test/pt/up/fe/els2024/testFiles/alice")).toList()) {
+            Reader r = getReaderFromSource(source.toString());
+            if (r != null) {
+                Table t = r.read(Files.readString(source), "/params");
+                t.addColumn("File");
+                t.fillColumn("File", source.getFileName().toString());
+                ts.add(t);
+            } else {
+                System.err.printf("Don't know how to read table from %s", source);
+            }
+        }
+        var res = Table.union(ts);
+        test(res);
     }
 }
