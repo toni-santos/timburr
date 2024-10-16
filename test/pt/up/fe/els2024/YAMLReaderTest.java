@@ -109,7 +109,6 @@ public class YAMLReaderTest {
     @Test
     public void test_property_builtin_type() {
         var t = getReader().read(getFile("notPointAtObject.yaml"), "/notObject");
-        new WriterCSV().write(t, "a.csv");
         assertTrue(t.getHeader().contains("/notObject"));
         assertEquals(1, t.getHeader().size());
         assertEquals(t.getColumn("/notObject").size(), 1);
