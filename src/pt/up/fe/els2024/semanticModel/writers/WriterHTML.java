@@ -41,7 +41,7 @@ public class WriterHTML implements Writer {
             }
             if (!this.cls.isEmpty()) {
                 s.append(" class=\"");
-                s.append(String.join(" ",this.cls));
+                s.append(String.join(" ", this.cls));
                 s.append("\"");
             }
             s.append(">");
@@ -126,7 +126,15 @@ public class WriterHTML implements Writer {
         }
         var css = tag("style", styles);
 
-        return tag("main", List.of(css, table)).toString();
+        String js = "console.log('Hello Table');";
+        try {
+            // https://dev.to/dcodeyt/creating-beautiful-html-tables-with-css-428l
+            js = Files.readString(Paths.get("src/pt/up/fe/els2024/semanticModel/writers/table.js"));
+        } catch (IOException e) {
+            System.err.println("Could Not Load JS");
+        }
+        var script = tag("script", js);
+        return tag("main", List.of(css, table, script)).toString();
 
     }
 }
