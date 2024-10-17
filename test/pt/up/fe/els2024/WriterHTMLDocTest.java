@@ -12,6 +12,7 @@ import pt.up.fe.specs.util.SpecsIo;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -81,9 +82,27 @@ public class WriterHTMLDocTest {
         return Table.union(ts);
     }
 
+    public Table intimidateTable() throws IOException {
+        var intimidate = "test/pt/up/fe/els2024/testFiles/intimidate.json";
+
+        Reader r = getReaderFromSource(intimidate);
+        // TODO:  Example to see how to handle nested tables
+        if (r != null) {
+            return r.read(Files.readString(Paths.get(intimidate)), "/pokemon");
+        } else {
+            System.err.printf("Don't know how to read table from %s", intimidate);
+            return null;
+        }
+    }
+
     @Test
     public void raw_html_doc_alice_table() throws IOException {
         test(aliceTable(), HTMLDOCWriterFactory.rawHTMLDoc());
+    }
+
+    @Test
+    public void pretty_html_doc_intimidate_table() throws IOException {
+        test(intimidateTable(), HTMLDOCWriterFactory.prettyHTMLDoc());
     }
 
     @Test

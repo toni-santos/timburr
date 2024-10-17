@@ -4,10 +4,11 @@ import pt.up.fe.els2024.ir.Target;
 import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.writers.Writer;
 import pt.up.fe.els2024.semanticModel.writers.WriterCSV;
-import pt.up.fe.els2024.semanticModel.writers.html.WriterHTML;
+import pt.up.fe.els2024.semanticModel.writers.html.HTMLDOCWriterFactory;
 import pt.up.fe.specs.util.SpecsIo;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
@@ -23,7 +24,12 @@ public class TargetsRunner {
                     w = new WriterCSV();
 
                 } else if (ext.equals("html")) {
-                    w = new WriterHTML();
+                    try {
+                        w = HTMLDOCWriterFactory.prettyHTMLDoc();
+                    } catch (IOException e) {
+                        w = HTMLDOCWriterFactory.rawHTMLDoc();
+                        System.err.println("Error Loading prettyHTMLDoc");
+                    }
                 }
                 if (w != null) {
                     String res = w.write(result);
