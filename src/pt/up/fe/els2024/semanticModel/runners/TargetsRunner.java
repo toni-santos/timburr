@@ -4,7 +4,7 @@ import pt.up.fe.els2024.ir.Target;
 import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.writers.Writer;
 import pt.up.fe.els2024.semanticModel.writers.WriterCSV;
-import pt.up.fe.els2024.semanticModel.writers.WriterHTML;
+import pt.up.fe.els2024.semanticModel.writers.html.WriterHTML;
 import pt.up.fe.specs.util.SpecsIo;
 
 import java.io.File;
