@@ -24,7 +24,7 @@ public class HTMLDOCWriterFactory {
         var builder = new HTMLDOCWriterBuilder()
                 .setTitle("Pretty Table")
                 .addLinkCss("src/pt/up/fe/els2024/semanticModel/writers/html/tables.css")
-                .addInLineScript("src/pt/up/fe/els2024/semanticModel/writers/html/table.js");
+                .addLinkScript("src/pt/up/fe/els2024/semanticModel/writers/html/table.js");
         return builder.build();
     }
 

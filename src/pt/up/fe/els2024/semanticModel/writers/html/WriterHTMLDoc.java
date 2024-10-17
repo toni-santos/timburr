@@ -54,7 +54,7 @@ public class WriterHTMLDoc implements Writer {
 
         bodyTags.addAll(inlineCSS.stream().map(css -> tag("style", css)).toList());
 
-        bodyTags.addAll(inlineScript.stream().map(code -> tag("string", code)).toList());
+        bodyTags.addAll(inlineScript.stream().map(code -> tag("script", code)).toList());
         var body = tag("body", bodyTags);
 
         var html = tag("html", List.of(head, body));

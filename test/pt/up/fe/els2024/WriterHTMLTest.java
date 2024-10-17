@@ -88,7 +88,6 @@ public class WriterHTMLTest {
 
     }
 
-
     public Table readTableFrom(String path, String location) {
         var dir = "pt/up/fe/els2024/testFiles/jsonReaderTest/";
         return new JSONReader().read(SpecsIo.getResource(dir + path), location);

@@ -48,7 +48,13 @@ public class Tag {
     public Attribute id = new Attribute("id");
     public Attribute cls = new Attribute("class");
 
-    public Map<String, Attribute> attributes = Map.of("id", id, "class", cls);
+    public Map<String, Attribute> attributes;
+
+    {
+        attributes = new HashMap<>();
+        attributes.put("id", id);
+        attributes.put("class", cls);
+    }
 
     public Tag(String name) {
         this.name = name;
