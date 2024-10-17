@@ -5,7 +5,7 @@ import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.readers.JSONReader;
 import pt.up.fe.els2024.semanticModel.readers.Reader;
 import pt.up.fe.els2024.semanticModel.readers.YAMLReader;
-import pt.up.fe.els2024.semanticModel.writers.WriterHTML;
+import pt.up.fe.els2024.semanticModel.writers.html.WriterHTML;
 import pt.up.fe.specs.util.SpecsIo;
 
 import java.io.IOException;
