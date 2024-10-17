@@ -1,14 +1,11 @@
 package pt.up.fe.els2024.semanticModel.writers.html.tags;
 
-import java.util.HashSet;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Tag {
     public class Attribute {
-        private String name;
-        private HashSet<String> values;
+        public String name;
+        public HashSet<String> values;
 
         public Attribute(String name) {
             this.name = name;
@@ -17,7 +14,10 @@ public class Tag {
 
         public void add(String value) {
             this.values.add(value);
+        }
 
+        public boolean isEmpty() {
+            return this.values.isEmpty();
         }
 
         public void toggle(String value) {
@@ -46,9 +46,9 @@ public class Tag {
     public List<Tag> children;
 
     public Attribute id = new Attribute("id");
-    public Attribute cls = new Attribute("cls");
+    public Attribute cls = new Attribute("class");
 
-    public Map<String, Attribute> attributes = Map.of("id", id, "cls", cls);
+    public Map<String, Attribute> attributes = Map.of("id", id, "class", cls);
 
     public Tag(String name) {
         this.name = name;
@@ -76,8 +76,13 @@ public class Tag {
     public String toString(int nested) {
         var s = new StringBuilder("<");
         s.append(name);
-        for (var attr : this.attributes.entrySet()) {
-            s.append(attr.getValue().toString());
+        var specialAttrs = Set.of("class", "id");
+        for (var entry : this.attributes.entrySet()) {
+            var attr = entry.getValue();
+            if (!(specialAttrs.contains(attr.name) && attr.isEmpty())) {
+                s.append(" ");
+                s.append(attr);
+            }
         }
         s.append(">");
         if (!children.isEmpty()) {
