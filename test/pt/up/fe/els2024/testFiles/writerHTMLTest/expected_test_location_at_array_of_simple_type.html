@@ -1,0 +1,145 @@
+<main>
+  <style>main {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.styled-table {
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 0.9em;
+    font-family: sans-serif;
+    min-width: 400px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+
+.styled-table td.selected-col {
+    background-color: #003333;
+}
+
+.styled-table thead tr {
+    background-color: #009879;
+    color: #ffffff;
+    text-align: left;
+}
+
+.styled-table td:hover {
+    background-color: #00ddaa;
+    color: #ffffff;
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 12px 15px;
+}
+
+.styled-table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+.styled-table tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+.styled-table tbody tr:last-of-type {
+    border-bottom: 2px solid #009879;
+}
+
+.styled-table td.selected-col, .styled-table tbody tr.selected-row {
+    font-weight: bold;
+    color: #009879;
+    background-color: #FFFFE0;
+}
+
+</style>
+  <table class="styled-table test">
+    <thead>
+      <th>/notArrayOfObjects</th>
+    </thead>
+    <tbody>
+      <tr>
+        <td>"despite this being"</td>
+      </tr>
+      <tr>
+        <td>"an array of"</td>
+      </tr>
+      <tr>
+        <td>"something other than"</td>
+      </tr>
+      <tr>
+        <td>"objects this will"</td>
+      </tr>
+      <tr>
+        <td>"create a table"</td>
+      </tr>
+      <tr>
+        <td>"with multiple rows"</td>
+      </tr>
+      <tr>
+        <td>"with the column"</td>
+      </tr>
+      <tr>
+        <td>"name equal to"</td>
+      </tr>
+      <tr>
+        <td>"the key"</td>
+      </tr>
+    </tbody>
+  </table>
+  <script>const state = {
+    selectedRow: null,
+    selectedCol: null,
+}
+const trs = document.querySelectorAll("tr");
+const ths = document.querySelectorAll("th");
+
+function unSelectRow() {
+    state.selectedRow.classList.remove("selected-row");
+    state.selectedRow = null;
+}
+
+function selectRow(row) {
+    state.selectedRow = row;
+    state.selectedRow.classList.add("selected-row");
+}
+
+for (const tr of trs) {
+    tr.addEventListener("click", () => {
+        if (state.selectedRow) {
+            unSelectRow();
+        }
+        selectRow(tr);
+    })
+}
+
+function unSelectCol() {
+    for (const tr of trs) {
+        tr.children.item(state.selectedCol).classList.remove("selected-col");
+    }
+    state.selectedCol = null;
+}
+
+function selectCol(colNumber) {
+    state.selectedCol = colNumber;
+    for (const tr of trs) {
+        tr.children.item(state.selectedCol).classList.add("selected-col");
+    }
+}
+
+for (const th of ths) {
+    th.addEventListener("click", () => {
+        let oldSelected = state.selectedCol;
+        if (oldSelected !== null) {
+            unSelectCol();
+        }
+        if (th.cellIndex !== oldSelected) {
+            selectCol(th.cellIndex);
+        }
+    });
+}
+</script>
+</main>
