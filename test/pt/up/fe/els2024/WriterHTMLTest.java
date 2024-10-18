@@ -124,4 +124,31 @@ public class WriterHTMLTest {
         var res = Table.union(ts);
         test(res);
     }
+
+    @Test
+    public void test_location_at_simple_type() throws IOException {
+        // Reads a resource and tests contents
+        var filePath = "test/pt/up/fe/els2024/testFiles/jsonReaderTest/notPointAtObject.json";
+        Reader r = getReaderFromSource(filePath);
+        if (r != null) {
+            Table t = r.read(Files.readString(Path.of(filePath)), "/notObject");
+            test(t);
+        } else {
+            System.err.printf("Don't know how to read table from %s", filePath);
+        }
+
+    }
+    @Test
+    public void test_location_at_array_of_simple_type() throws IOException {
+        // Reads a resource and tests contents
+        var filePath = "test/pt/up/fe/els2024/testFiles/jsonReaderTest/notPointAtObject.json";
+        Reader r = getReaderFromSource(filePath);
+        if (r != null) {
+            Table t = r.read(Files.readString(Path.of(filePath)), "/notArrayOfObjects");
+            test(t);
+        } else {
+            System.err.printf("Don't know how to read table from %s", filePath);
+        }
+
+    }
 }

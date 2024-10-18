@@ -1,0 +1,12 @@
+notArrayOfObjects:
+- despite this being
+- an array of
+- something other than
+- objects this will
+- create a table
+- with multiple rows
+- with the column
+- name equal to
+- the key
+notObject: this is not an object should create 1 row table with column name equal
+  to the key
