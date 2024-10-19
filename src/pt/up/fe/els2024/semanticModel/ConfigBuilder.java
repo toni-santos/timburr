@@ -1,0 +1,96 @@
+package pt.up.fe.els2024.semanticModel;
+
+import pt.up.fe.els2024.frontend.ConfigJSONParser;
+import pt.up.fe.els2024.frontend.ConfigLoader;
+import pt.up.fe.els2024.frontend.ConfigParser;
+import pt.up.fe.els2024.frontend.ConfigYAMLParser;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class ConfigBuilder {
+    private ConfigSerializer serializer;
+    private String type;
+    private ConfigLoader configLoader = new ConfigLoader(frontendMappings());
+
+    private Map<String, Map<String, String>> tables = new HashMap<>();
+
+    static public Map<String, ConfigParser> frontendMappings() {
+        return Map.of("json", new ConfigJSONParser(), "yaml", new ConfigYAMLParser());
+    }
+
+    public static ConfigBuilder create(String type) {
+        ConfigBuilder builder = new ConfigBuilder();
+        builder.type = type.toLowerCase();
+        builder.serializer = createSerializer(type);
+        return builder;
+    }
+
+    private static ConfigSerializer createSerializer(String type) {
+        return "yaml".equalsIgnoreCase(type) ? new YamlConfigSerializer() : new JsonConfigSerializer();
+    }
+
+    public ConfigBuilder addSource(String path, String... ids) {
+        serializer.addSource(path, ids);
+        return this;
+    }
+
+    public ConfigBuilder addTarget(String path, List<String> extensions, String id) {
+        serializer.addTarget(path, extensions, id);
+        return this;
+    }
+
+    public ConfigBuilder addTable(String id) {
+        if (!tables.containsKey(id)) {
+            tables.put(id, new HashMap<>());
+            serializer.addTable(id);
+        }
+        return this;
+    }
+
+    public ConfigBuilder addColumnToTable(String tableId, String name, String columnId, String value, String defaultValue) {
+        if (!tables.containsKey(tableId)) {
+            throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
+        }
+        Map<String, String> columns = tables.get(tableId);
+        columns.put(columnId, name);
+        serializer.addColumnToTable(tableId, name, columnId, value, defaultValue);
+        return this;
+    }
+
+    public ConfigBuilder addAction(String type, String tableId, String columnId) {
+        if (!tables.containsKey(tableId)) {
+            throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
+        }
+        Map<String, String> columns = tables.get(tableId);
+        if (!columns.containsKey(columnId)) {
+            if (!columns.containsValue(columnId))
+                throw new IllegalArgumentException("Column with id '" + columnId + "' does not exist in table '" + tableId + "'.");
+            serializer.addAction(type, tableId, columnId);
+            return this;
+        }
+        serializer.addAction(type, tableId, columns.get(columnId));
+        return this;
+    }
+
+    // still applicable?
+    public ConfigBuilder addOption(String key, Object value) {
+        serializer.addOption(key, value);
+        return this;
+    }
+
+    public Map<String, Object> build() throws IOException {
+        return serializer.build(false);
+    }
+
+    public Map<String, Object> build(boolean show) throws IOException {
+        return serializer.build(show);
+    }
+
+    public void run() throws IOException {
+        Config configFile = configLoader.load(serializer.build(false), type);
+        configFile.run();
+    }
+}

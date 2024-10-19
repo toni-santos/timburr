@@ -1,25 +1,14 @@
 package pt.up.fe.els2024;
 
-import pt.up.fe.els2024.frontend.ConfigJSONParser;
-import pt.up.fe.els2024.frontend.ConfigLoader;
-import pt.up.fe.els2024.frontend.ConfigParser;
-import pt.up.fe.els2024.frontend.ConfigYAMLParser;
-import pt.up.fe.els2024.semanticModel.Config;
-import pt.up.fe.els2024.semanticModel.Table;
-import pt.up.fe.els2024.semanticModel.actions.Action;
-import pt.up.fe.els2024.semanticModel.actions.ActionAverage;
-import pt.up.fe.els2024.semanticModel.actions.ActionAverageParams;
+
+import pt.up.fe.els2024.semanticModel.ConfigBuilder;
 import pt.up.fe.els2024.semanticModel.readers.JSONReader;
 import pt.up.fe.els2024.semanticModel.readers.Reader;
 import pt.up.fe.els2024.semanticModel.readers.YAMLReader;
-import pt.up.fe.els2024.semanticModel.writers.WriterCSV;
 import pt.up.fe.specs.util.SpecsIo;
 
-import java.io.IOException;
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.function.BiConsumer;
 import java.util.function.Function;
 
 public class Main {
@@ -40,24 +29,31 @@ public class Main {
         return null;
     }
 
-    static public Map<String, ConfigParser> frontendMappings() {
-        return Map.of("json", new ConfigJSONParser(), "yaml", new ConfigYAMLParser());
-    }
-
-
     public static void main(String[] args) throws Exception {
 
-        BiConsumer<Table, String> avgColumn = (table, column) -> {
-            var params = new ActionAverageParams(table, column);
-            Action action = new ActionAverage(params);
-            action.run();
+        var conf = ConfigBuilder.create("json")
+                .addSource("./src/resources/source_files/", "dt1");
 
-        };
+        conf.addTarget("./result", List.of("csv", "html"), "dt1")
+                .addTable("dt1")
+                .addColumnToTable("dt1", "Min Samples Split", "split", "params.min_samples_split", "");
 
-        var configLoader = new ConfigLoader(frontendMappings());
 
-        Config jsonConfig = configLoader.load("./src/resources/config.json");
+        conf.addAction("average", "dt1", "Min Samples Split");
 
-        jsonConfig.run();
+//        conf.build(true);
+        conf.run();
+
+//            ConfigBuilder.create("yaml")
+//                .addSource("./src/resources/source_files/", "dt1")
+//                .addTarget("./result", List.of("csv", "html"), "dt1")
+//                .addTable("dt1")
+//                .addColumnToTable("dt1", "Max Depth", "depth", "params", "")
+//                .addColumnToTable("dt1", "Splitter", "splitter", "params.splitter", "")
+//                .addColumnToTable("dt1", "CCP Alpha", "ccp", "params.ccp_alpha", "")
+//                .addColumnToTable("dt1", "Min Samples Split", "split", "params.min_samples_split", "")
+//                .addAction("average", "dt1", "Min Samples Split")
+//                .addOption("options", new LinkedHashMap<>())
+//                .build();
     }
 }

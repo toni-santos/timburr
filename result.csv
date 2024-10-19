@@ -1,0 +1,7 @@
+File,Min Samples Split
+./src/resources/source_files/decision_tree_2.json,3
+./src/resources/source_files/decision_tree_3.yaml,4
+./src/resources/source_files/decision_tree_2.yaml,3
+./src/resources/source_files/decision_tree_3.json,4
+./src/resources/source_files/decision_tree_1.yaml,2
+./src/resources/source_files/decision_tree_1.json,2

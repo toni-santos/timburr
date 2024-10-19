@@ -1,25 +1,36 @@
 ---
 sources:
-  - path: pathdt1
+  - path: ./src/resources/source_files/
     ids:
       - dt1
-      - dt2
 targets:
-  - path: ''
+  - path: ./result
     extensions:
-      - ''
-    id: ''
+      - csv
+      - html
+    id: dt1
 tables:
-  - id: ''
+  - id: dt1
     columns:
-      - name: ''
-        id: ''
+      - name: Max Depth
+        id: depth
+        value: params
+        default_: ""
+      - name: Splitter
+        id: splitter
+        value: params.splitter
+        default_: ""
+      - name: CCP Alpha
+        id: ccp
         value: params.ccp_alpha
-        default_: ''
+        default_: ""
+      - name: Min Samples Split
+        id: split
+        value: params.min_samples_split
+        default_: ""
 actions:
   - type: average
-    result_id: f
     params:
-      table_id: 2
-      column: d
+      table_id: dt1
+      column: Min Samples Split
 options: {}
