@@ -123,6 +123,23 @@ public class WriterHTMLDocTest {
     }
 
     @Test
+    public void pretty_intimidate_small_table() throws IOException {
+
+        var intimidate = "test/pt/up/fe/els2024/testFiles/intimidate_small.json";
+
+        Reader r = getReaderFromSource(intimidate);
+        // TODO:  Example to see how to handle nested tables
+        if (r != null) {
+            var t = r.read(Files.readString(Paths.get(intimidate)), "/pokemon");
+            test(t, HTMLDOCWriterFactory.prettyHTMLDoc());
+        } else {
+            System.err.printf("Don't know how to read table from %s", intimidate);
+        }
+
+    }
+
+
+    @Test
     public void pretty_html_doc_alice_table() throws IOException {
         test(aliceTable(), HTMLDOCWriterFactory.prettyHTMLDoc());
     }

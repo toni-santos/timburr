@@ -50,12 +50,17 @@ public abstract class JacksonReader implements Reader {
     }
 
     private Table jsonToTable(JsonNode json) {
-        Map<String, List<String>> map = new HashMap<>();
+        Map<String, List<Object>> map = new HashMap<>();
         for (Iterator<Map.Entry<String, JsonNode>> it = json.fields(); it.hasNext(); ) {
             var keyVal = it.next();
             JsonNode value = keyVal.getValue();
+            Object converted;
+            if (value.isObject()) {
+                converted = jsonToTable(value);
+            } else {
+                converted = value.toString();
+            }
             String key = keyVal.getKey();
-            String converted = value.toString();
             map.put(key, List.of(converted));
         }
         return Table.fromMap(map);
