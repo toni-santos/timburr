@@ -118,7 +118,7 @@ public class TablesRunner {
                 join_tables.put(key, Table.union(tables_.get(key)));
             }
 
-            List<List<String>> columns = new ArrayList<>();
+            List<List<Object>> columns = new ArrayList<>();
             String lkey = "";
             int largest = 0;
             for(var key: join_tables.keySet()) {
@@ -139,7 +139,8 @@ public class TablesRunner {
             }
 
 
-            result_tables.put(table.getId(), Table.tableFromColumns(names, columns));
+            // TODO: Go to previous commit where tableFromCOlumns exists and figure it out
+            // result_tables.put(table.getId(), Table.tableFromColumns(names, columns));
         }
         return result_tables;
     }

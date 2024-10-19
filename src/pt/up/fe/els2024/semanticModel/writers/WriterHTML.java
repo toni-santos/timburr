@@ -104,13 +104,12 @@ public class WriterHTML implements Writer {
 
     @Override
     public String write(Table t) {
-        var s = new StringBuilder();
         var table = tag("table", List.of(
                 tag("thead",
-                        t.getColumnList().stream().map(h -> tag("th", h)).toList()
+                        t.getHeader().stream().map(h -> tag("th", h)).toList()
                 ),
                 tag("tbody",
-                        t.getMatrix().stream().map(row -> tag("tr", row.stream().map(v -> tag("td", v)).toList()
+                        t.getMatrix().stream().map(row -> tag("tr", row.stream().map(v -> tag("td", v.toString())).toList()
                         )).toList()
                 )
         ));

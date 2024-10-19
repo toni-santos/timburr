@@ -35,45 +35,19 @@ public class WriterCSV implements Writer {
         return result.toString().trim();
     }
 
-    private List<String> reorderColumns(List<String> columns, String columnToMove, int index) {
-        List<String> reorderedColumns = new ArrayList<>(columns);
-        if (reorderedColumns.contains(columnToMove)) {
-            reorderedColumns.remove(columnToMove);
-            reorderedColumns.add(index, columnToMove);
-        }
-        return reorderedColumns;
-    }
 
-    private List<String> reorderRow(List<String> row, List<String> columns, String columnToMove) {
-        List<String> reorderedRow = new ArrayList<>();
-        int columnIndex = columns.indexOf(columnToMove);
-
-        if (columnIndex != -1) {
-            reorderedRow.add(row.get(columnIndex));
-            for (int i = 0; i < row.size(); i++) {
-                if (i != columnIndex) reorderedRow.add(row.get(i));
-            }
-        } else reorderedRow.addAll(row);
-
-        return reorderedRow;
-    }
 
     @Override
     public String write(Table t) {
         var s = new StringBuilder();
-        List<String> columns = t.getColumnList();
 
-        if (columns.contains("File")) columns = reorderColumns(columns, "File", 0);
-
-        s.append(String.join(",", formatHeader(columns)));
+        s.append(String.join(",", formatHeader(t.getHeader())));
         s.append("\n");
 
-        for (List<String> row : t.getMatrix()) {
-            List<String> reorderedRow = columns.contains("File") ? reorderRow(row, t.getColumnList(), "File") : row;
+        for (List<Object> row : t.getMatrix()) {
             List<String> stringRow = new ArrayList<>();
-
-            for (String val : reorderedRow) {
-                stringRow.add(escapeSpecialCharacters(val));
+            for (Object val : row) {
+                stringRow.add(escapeSpecialCharacters(val.toString()));
             }
 
             s.append(String.join(",", stringRow));

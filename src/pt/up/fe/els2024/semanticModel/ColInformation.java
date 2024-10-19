@@ -10,4 +10,8 @@ public class ColInformation {
         this.name = name;
     }
 
+    public int getIndex() {
+        return index;
+    }
+
 }
