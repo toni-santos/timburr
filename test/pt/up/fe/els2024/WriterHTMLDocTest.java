@@ -97,6 +97,22 @@ public class WriterHTMLDocTest {
     }
 
     @Test
+    public void nested_table_pretty() throws IOException {
+
+        Table t1 = new Table();
+        t1.addColumn("Name", List.of("Afonso", "Laura"));
+        t1.addColumn("Age", List.of("30", "19"));
+
+        Table t2 = new Table();
+        t2.addColumn("Name", List.of("Martim", "Lara"));
+        t2.addColumn("Age", List.of("22", "22"));
+
+        Table tts = new Table();
+        tts.addColumn("Users", List.of(t1, t2));
+        test(tts, HTMLDOCWriterFactory.prettyHTMLDoc());
+    }
+
+    @Test
     public void raw_html_doc_alice_table() throws IOException {
         test(aliceTable(), HTMLDOCWriterFactory.rawHTMLDoc());
     }
