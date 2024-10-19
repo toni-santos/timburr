@@ -1,3 +1,4 @@
+// TODO: Update the script to run for each table
 const state = {
     selectedRow: null,
     selectedCol: null,
