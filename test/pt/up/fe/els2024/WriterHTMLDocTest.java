@@ -73,6 +73,7 @@ public class WriterHTMLDocTest {
             if (r != null) {
                 Table t = r.read(Files.readString(source), "/params");
                 t.addColumn("File");
+                t.addColumn("NULL");
                 t.fillColumn("File", source.getFileName().toString());
                 ts.add(t);
             } else {

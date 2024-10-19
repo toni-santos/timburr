@@ -91,7 +91,8 @@ public class Table {
                 matrix.get(row).add(colValues.get(row));
             }
             for (; row < rows; row++) {
-                matrix.get(row).add(null);
+                // TODO: Think on how to add nulls to the table
+                matrix.get(row).add("<EMPTY CELL>");
             }
         }
 
