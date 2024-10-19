@@ -22,11 +22,11 @@ public class WriterHTML implements Writer {
 
     public Tag toTag(Table t) {
         return tag("table", List.of(
-                tag("thead",
-                        t.getColumnList().stream().map(h -> tag("th", h)).toList()
+                tag("thead", List.of(
+                        tag("tr", t.getHeader().stream().map(h -> tag("th", h)).toList()))
                 ),
                 tag("tbody",
-                        t.getMatrix().stream().map(row -> tag("tr", row.stream().map(v -> tag("td", v)).toList()
+                        t.getMatrix().stream().map(row -> tag("tr", row.stream().map(v -> tag("td", v.toString())).toList()
                         )).toList()
                 )
         ));
