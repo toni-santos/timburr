@@ -60,13 +60,13 @@ public class WriterHTMLTest {
 
     @Test
     public void test_empty_table() {
-        test(new Table(new ArrayList<>()));
+        test(new Table());
     }
 
     @Test
     public void test_1col_empty_table() {
-        var t = new Table(List.of("Column 1"));
-
+        var t = new Table();
+        t.addColumn("Column 1");
         test(t);
     }
 
@@ -139,6 +139,7 @@ public class WriterHTMLTest {
         }
 
     }
+
     @Test
     public void test_location_at_array_of_simple_type() throws IOException {
         // Reads a resource and tests contents
