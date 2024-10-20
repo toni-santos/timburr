@@ -1,6 +1,6 @@
 package pt.up.fe.els2024.frontend.generators;
 
-import pt.up.fe.els2024.ir.actions.ActionConfig;
+import pt.up.fe.els2024.ir.ActionConfig;
 import pt.up.fe.els2024.frontend.nodes.ConfigNode;
 import pt.up.fe.els2024.frontend.nodes.Node;
 import pt.up.fe.els2024.semanticModel.Config;

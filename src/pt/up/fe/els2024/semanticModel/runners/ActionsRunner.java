@@ -1,7 +1,6 @@
 package pt.up.fe.els2024.semanticModel.runners;
 
-import pt.up.fe.els2024.ir.actions.ActionConfig;
-import pt.up.fe.els2024.ir.actions.ActionConfigAverage;
+import pt.up.fe.els2024.ir.ActionConfig;
 import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.actions.Action;
 import pt.up.fe.els2024.semanticModel.actions.ActionAverage;
@@ -12,20 +11,33 @@ import java.util.Map;
 
 public class ActionsRunner {
     public Map<String, Table> run(List<ActionConfig> actions, Map<String, Table> result_tables) {
-        for (var actionConfig: actions) {
-            Action action = configToAction(actionConfig, result_tables);
-            action.run();
+        for (int i = 0; i < actions.size(); i++) {
+            Action action = configToAction(actions.get(i), result_tables);
+            if (action == null) {
+                System.out.println("Error - invalid action params");
+                continue;
+            }
+            Table action_table = action.run();
+            // Add the new table to the list of available tables
+            // TODO: get better table id-ing
+            result_tables.put(action.getType() + "_" + i, action_table);
         }
-        // TODO: change/add to result_tables
+
         return result_tables;
     }
 
     private Action configToAction(ActionConfig actionConfig, Map<String, Table> resultTables) {
-        switch (actionConfig.getType()) {
+        switch (actionConfig.type()) {
             case "average":
-                ActionConfigAverage actionConfigAverage = (ActionConfigAverage) actionConfig;
-                return new ActionAverage(new ActionAverageParams(resultTables.get(actionConfigAverage.params().table_id()), actionConfigAverage.params().column()));
+                Table table = resultTables.get((String) actionConfig.params().get("table_id"));
+                String column = (String) actionConfig.params().get("column");
+                if (table == null || column == null) {
+                    return null;
+                }
+                ActionAverageParams params = new ActionAverageParams(table, column);
+                return new ActionAverage(params);
         }
+
         return null;
     }
 
