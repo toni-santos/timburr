@@ -63,6 +63,7 @@ public class WriterCSV implements Writer {
         var s = new StringBuilder();
         List<String> columns = t.getColumnList();
 
+//        TODO: check if we still need this (we are currently always keeping this in the first column)
         if (columns.contains("File")) columns = reorderColumns(columns, "File", 0);
 
         s.append(String.join(",", formatHeader(columns)));

@@ -1,5 +1,6 @@
 package pt.up.fe.els2024.frontend.generators;
 
+import pt.up.fe.els2024.ir.Options;
 import pt.up.fe.els2024.ir.actions.ActionConfig;
 import pt.up.fe.els2024.frontend.nodes.ConfigNode;
 import pt.up.fe.els2024.frontend.nodes.Node;
@@ -9,6 +10,7 @@ import pt.up.fe.els2024.ir.Source;
 import pt.up.fe.els2024.ir.Target;
 
 import java.util.List;
+import java.util.Map;
 
 public class ConfigNodeGenerator implements NodeGenerator<Config> {
     @Override
@@ -34,6 +36,8 @@ public class ConfigNodeGenerator implements NodeGenerator<Config> {
                 }
         ).toList();
 
-        return new Config(sources, targets, tables, actions);
+        Options options = new Options(configNode.options());
+
+        return new Config(sources, targets, tables, actions, options);
     }
 }
