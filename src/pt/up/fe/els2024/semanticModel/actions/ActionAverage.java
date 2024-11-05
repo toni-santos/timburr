@@ -1,5 +1,6 @@
 package pt.up.fe.els2024.semanticModel.actions;
 
+import pt.up.fe.els2024.ir.ActionConfig;
 import pt.up.fe.els2024.semanticModel.Table;
 
 import java.util.ArrayList;
@@ -48,5 +49,15 @@ public class ActionAverage implements Action {
         average_map.put(this.params.column() + " Average", average_column);
 
         return Table.fromMap(average_map);
+    }
+
+    public static Action build(ActionConfig actionConfig, Map<String, Table> resultTables) {
+        Table table = resultTables.get((String) actionConfig.params().get("table_id"));
+        String column = (String) actionConfig.params().get("column");
+        if (table == null || column == null) {
+            return null;
+        }
+        ActionAverageParams params = new ActionAverageParams(table, column);
+        return new ActionAverage(params);
     }
 }

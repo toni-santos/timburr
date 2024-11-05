@@ -2,9 +2,7 @@ package pt.up.fe.els2024.semanticModel.runners;
 
 import pt.up.fe.els2024.ir.ActionConfig;
 import pt.up.fe.els2024.semanticModel.Table;
-import pt.up.fe.els2024.semanticModel.actions.Action;
-import pt.up.fe.els2024.semanticModel.actions.ActionAverage;
-import pt.up.fe.els2024.semanticModel.actions.ActionAverageParams;
+import pt.up.fe.els2024.semanticModel.actions.*;
 
 import java.util.List;
 import java.util.Map;
@@ -29,13 +27,11 @@ public class ActionsRunner {
     private Action configToAction(ActionConfig actionConfig, Map<String, Table> resultTables) {
         switch (actionConfig.type()) {
             case "average":
-                Table table = resultTables.get((String) actionConfig.params().get("table_id"));
-                String column = (String) actionConfig.params().get("column");
-                if (table == null || column == null) {
-                    return null;
-                }
-                ActionAverageParams params = new ActionAverageParams(table, column);
-                return new ActionAverage(params);
+                return ActionAverage.build(actionConfig, resultTables);
+            case "max":
+                return ActionMax.build(actionConfig, resultTables);
+            case "min":
+                return ActionMin.build(actionConfig, resultTables);
         }
 
         return null;

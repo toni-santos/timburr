@@ -9,7 +9,7 @@
         {
             "path": "./result",
             "extensions": ["csv","html"],
-            "id": "dt1"
+            "id": "min_0"
         }
     ],
     "tables": [
@@ -45,10 +45,13 @@
     ],
     "actions": [
         {
-            "type": "average",
+            "type": "min",
             "params": {
                 "table_id": "dt1",
-                "column": "Min Samples Split"
+                "column": "Min Samples Split",
+                "options": {
+                    "saveRow": true
+                }
             }
         }
     ],
