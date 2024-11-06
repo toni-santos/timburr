@@ -60,6 +60,7 @@ public class ConfigBuilder {
         return this;
     }
 
+    // without options
     public ConfigBuilder addAction(String type, String tableId, String columnId) {
         if (!tables.containsKey(tableId)) {
             throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
@@ -75,9 +76,19 @@ public class ConfigBuilder {
         return this;
     }
 
-    // still applicable?
-    public ConfigBuilder addOption(String key, Object value) {
-        serializer.addOption(key, value);
+    //with options
+    public ConfigBuilder addAction(String type, String tableId, String columnId, Map<String, Boolean> options) {
+        if (!tables.containsKey(tableId)) {
+            throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
+        }
+        Map<String, String> columns = tables.get(tableId);
+        if (!columns.containsKey(columnId)) {
+            if (!columns.containsValue(columnId))
+                throw new IllegalArgumentException("Column with id '" + columnId + "' does not exist in table '" + tableId + "'.");
+            serializer.addAction(type, tableId, columnId, options);
+            return this;
+        }
+        serializer.addAction(type, tableId, columns.get(columnId), options);
         return this;
     }
 

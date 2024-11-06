@@ -32,15 +32,16 @@ public class YamlConfigSerializer implements ConfigSerializer {
         }
     }
 
+    // without options
     @Override
     public void addAction(String type, String tableId, String column) {
         getList("actions").add(createAction(type, tableId, column));
     }
 
+    // with options
     @Override
-    public void addOption(String key, Object value) {
-        Map<String, Object> options = (Map<String, Object>) config.computeIfAbsent("options", k -> new LinkedHashMap<>());
-        options.put(key, value);
+    public void addAction(String type, String tableId, String column,  Map<String, Boolean> options) {
+        getList("actions").add(createAction(type, tableId, column, options));
     }
 
     @Override
@@ -85,7 +86,13 @@ public class YamlConfigSerializer implements ConfigSerializer {
         return Map.of("name", name, "id", columnId, "value", value, "default_", defaultValue);
     }
 
+    // without options
     private Map<String, Object> createAction(String type, String tableId, String column) {
         return Map.of("type", type, "params", Map.of("table_id", tableId, "column", column));
+    }
+
+    // with options
+    private Map<String, Object> createAction(String type, String tableId, String column, Map<String, Boolean> options) {
+        return Map.of("type", type, "params", Map.of("table_id", tableId, "column", column, "options", options));
     }
 }

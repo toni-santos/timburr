@@ -21,14 +21,25 @@ public class ActionMax implements Action {
 
     @Override
     public Table run() {
-        var column = this.params.table().getColumn(this.params.column()).stream().map(Integer::parseInt).toList();
+        //var column = this.params.table().getColumn(this.params.column()).stream().map(Integer::parseInt).toList();
+        List<Double> column = this.params.table().getColumn(this.params.column()).stream()
+                .map(value -> {
+                    try {
+                        double doubleValue = Double.parseDouble(value);
+                        if (doubleValue == Math.floor(doubleValue)) return (double) ((int) doubleValue);
+                        return doubleValue;
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Invalid numeric value: " + value);
+                    }
+                })
+                .toList();
         int maxIdx = 0;
 
         for (int i = 0; i < column.size(); i++) {
             maxIdx = column.get(i) > column.get(maxIdx) ? i : maxIdx;
         }
 
-        System.out.println("The max value of column " + this.params.column() + " is " + column.get(maxIdx) + " @" + (maxIdx+1));
+        System.out.println("The max value of column " + this.params.column() + " is " + column.get(maxIdx) + " (item " + (maxIdx+1) +")");
 
         // Save in a table
 
@@ -40,12 +51,13 @@ public class ActionMax implements Action {
                 value.add(this.params.table().getColumn(colName).get(maxIdx));
                 max_map.put(colName, value);
             }
+            System.out.println();
+            Table.fromMap(max_map).printTable();
         } else {
             List<String> max_column = new ArrayList<>();
             max_column.add(String.valueOf(column.get(maxIdx)));
             max_map.put(this.params.column() + " Max", max_column);
         }
-
         return Table.fromMap(max_map);
     }
 

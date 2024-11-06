@@ -37,16 +37,18 @@ public class JsonConfigSerializer implements ConfigSerializer {
         }
     }
 
+    // without options
     @Override
     public void addAction(String type, String tableId, String column) {
         List<Map<String, Object>> actions = getList("actions");
         actions.add(createAction(type, tableId, column));
     }
 
+    // with options
     @Override
-    public void addOption(String key, Object value) {
-        Map<String, Object> options = (Map<String, Object>) config.computeIfAbsent("options", k -> new HashMap<>());
-        options.put(key, value);
+    public void addAction(String type, String tableId, String column,  Map<String, Boolean> options) {
+        List<Map<String, Object>> actions = getList("actions");
+        actions.add(createAction(type, tableId, column, options));
     }
 
     @Override
@@ -106,10 +108,19 @@ public class JsonConfigSerializer implements ConfigSerializer {
         return column;
     }
 
+    // without options
     private Map<String, Object> createAction(String type, String tableId, String column) {
         Map<String, Object> action = new HashMap<>();
         action.put("type", type);
         action.put("params", Map.of("table_id", tableId, "column", column));
+        return action;
+    }
+
+    // with options
+    private Map<String, Object> createAction(String type, String tableId, String column, Map<String, Boolean> options) {
+        Map<String, Object> action = new HashMap<>();
+        action.put("type", type);
+        action.put("params", Map.of("table_id", tableId, "column", column, "options", options));
         return action;
     }
 }

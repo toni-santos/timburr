@@ -5,19 +5,47 @@
   <body>
     <table>
       <thead>
-        <th>CCP Alpha</th>
-        <th>Splitter</th>
-        <th>Min Samples Split</th>
-        <th>Max Depth</th>
         <th>File</th>
+        <th>Splitter</th>
+        <th>CCP Alpha</th>
+        <th>Min Samples Split</th>
       </thead>
       <tbody>
         <tr>
-          <td>[0.0,1.0]</td>
+          <td>./src/resources/source_files/decision_tree_2.json</td>
+          <td>"random"</td>
+          <td>0.015</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>./src/resources/source_files/decision_tree_3.yaml</td>
           <td>"best"</td>
+          <td>0.03</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <td>./src/resources/source_files/decision_tree_2.yaml</td>
+          <td>"random"</td>
+          <td>0.015</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>./src/resources/source_files/decision_tree_3.json</td>
+          <td>"best"</td>
+          <td>0.03</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <td>./src/resources/source_files/decision_tree_1.yaml</td>
+          <td>"best"</td>
+          <td>0</td>
           <td>2</td>
-          <td>{"ccp_alpha":[0.0,1.0],"class_weight":null,"criterion":"gini","max_depth":null,"max_features":null,"max_leaf_nodes":null,"min_impurity_decrease":0.0,"min_impurity_split":null,"min_samples_leaf":1,"min_samples_split":2,"min_weight_fraction_leaf":0.0,"random_state":null,"splitter":"best"}</td>
-          <td>.\src\resources\source_files\decision_tree_1.json</td>
+        </tr>
+        <tr>
+          <td>./src/resources/source_files/decision_tree_1.json</td>
+          <td>"best"</td>
+          <td>[0.0,1.0]</td>
+          <td>2</td>
         </tr>
       </tbody>
     </table>
