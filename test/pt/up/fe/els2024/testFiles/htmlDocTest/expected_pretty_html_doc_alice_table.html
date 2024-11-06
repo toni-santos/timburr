@@ -1,0 +1,229 @@
+<html>
+  <head>
+    <title>Table HTML</title>
+  </head>
+  <body>
+    <table>
+      <thead>
+        <th>criterion</th>
+        <th>ccp_alpha</th>
+        <th>min_impurity_split</th>
+        <th>max_depth</th>
+        <th>min_samples_split</th>
+        <th>min_impurity_decrease</th>
+        <th>min_weight_fraction_leaf</th>
+        <th>random_state</th>
+        <th>splitter</th>
+        <th>min_samples_leaf</th>
+        <th>max_features</th>
+        <th>max_leaf_nodes</th>
+        <th>class_weight</th>
+        <th>File</th>
+      </thead>
+      <tbody>
+        <tr>
+          <td>"gini"</td>
+          <td>0</td>
+          <td>null</td>
+          <td>null</td>
+          <td>2</td>
+          <td>0</td>
+          <td>0</td>
+          <td>null</td>
+          <td>"best"</td>
+          <td>1</td>
+          <td>null</td>
+          <td>null</td>
+          <td>null</td>
+          <td>decision_tree_1.yaml</td>
+        </tr>
+        <tr>
+          <td>"gini"</td>
+          <td>[0.0,1.0]</td>
+          <td>null</td>
+          <td>null</td>
+          <td>2</td>
+          <td>0.0</td>
+          <td>0.0</td>
+          <td>null</td>
+          <td>"best"</td>
+          <td>1</td>
+          <td>null</td>
+          <td>null</td>
+          <td>null</td>
+          <td>decision_tree_1.json</td>
+        </tr>
+        <tr>
+          <td>"best"</td>
+          <td>0.03</td>
+          <td>null</td>
+          <td>null</td>
+          <td>4</td>
+          <td>0</td>
+          <td>0</td>
+          <td>null</td>
+          <td>"best"</td>
+          <td>1</td>
+          <td>null</td>
+          <td>null</td>
+          <td>null</td>
+          <td>decision_tree_3.yaml</td>
+        </tr>
+        <tr>
+          <td>"entropy"</td>
+          <td>0.015</td>
+          <td>null</td>
+          <td>null</td>
+          <td>3</td>
+          <td>0</td>
+          <td>0</td>
+          <td>null</td>
+          <td>"random"</td>
+          <td>1</td>
+          <td>null</td>
+          <td>null</td>
+          <td>null</td>
+          <td>decision_tree_2.yaml</td>
+        </tr>
+        <tr>
+          <td>"entropy"</td>
+          <td>0.015</td>
+          <td>null</td>
+          <td>null</td>
+          <td>3</td>
+          <td>0.0</td>
+          <td>0.0</td>
+          <td>null</td>
+          <td>"random"</td>
+          <td>1</td>
+          <td>null</td>
+          <td>null</td>
+          <td>null</td>
+          <td>decision_tree_2.json</td>
+        </tr>
+        <tr>
+          <td>"best"</td>
+          <td>0.03</td>
+          <td>null</td>
+          <td>null</td>
+          <td>4</td>
+          <td>0.0</td>
+          <td>0.0</td>
+          <td>null</td>
+          <td>"best"</td>
+          <td>1</td>
+          <td>null</td>
+          <td>null</td>
+          <td>null</td>
+          <td>decision_tree_3.json</td>
+        </tr>
+      </tbody>
+    </table>
+    <style>body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 0.9em;
+    font-family: sans-serif;
+    min-width: 400px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+
+table td.selected-col {
+    background-color: #003333;
+}
+
+table thead tr {
+    background-color: #009879;
+    color: #ffffff;
+    text-align: left;
+}
+
+table td:hover {
+    background-color: #00ddaa;
+    color: #ffffff;
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+}
+
+table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+table tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+table tbody tr:last-of-type {
+    border-bottom: 2px solid #009879;
+}
+
+table td.selected-col, table tbody tr.selected-row {
+    font-weight: bold;
+    color: #009879;
+    background-color: #FFFFE0;
+}</style>
+    <script>// TODO: Update the script to run for each table
+const state = {
+    selectedRow: null,
+    selectedCol: null,
+}
+const trs = document.querySelectorAll("tr");
+const ths = document.querySelectorAll("th");
+
+function unSelectRow() {
+    state.selectedRow.classList.remove("selected-row");
+    state.selectedRow = null;
+}
+
+function selectRow(row) {
+    state.selectedRow = row;
+    state.selectedRow.classList.add("selected-row");
+}
+
+for (const tr of trs) {
+    tr.addEventListener("click", () => {
+        if (state.selectedRow) {
+            unSelectRow();
+        }
+        selectRow(tr);
+    })
+}
+
+function unSelectCol() {
+    for (const tr of trs) {
+        tr.children.item(state.selectedCol).classList.remove("selected-col");
+    }
+    state.selectedCol = null;
+}
+
+function selectCol(colNumber) {
+    state.selectedCol = colNumber;
+    for (const tr of trs) {
+        tr.children.item(state.selectedCol).classList.add("selected-col");
+    }
+}
+
+for (const th of ths) {
+    th.addEventListener("click", () => {
+        let oldSelected = state.selectedCol;
+        if (oldSelected !== null) {
+            unSelectCol();
+        }
+        if (th.cellIndex !== oldSelected) {
+            selectCol(th.cellIndex);
+        }
+    });
+}
+</script>
+  </body>
+</html>

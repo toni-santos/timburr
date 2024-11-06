@@ -16,3 +16,4 @@ gradlew.bat
 
 # SnapShot Testing
 test/pt/up/fe/els2024/testFiles/writerHTMLTest/actual_*
+test/pt/up/fe/els2024/testFiles/htmlDocTest/actual_*

@@ -4,6 +4,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import pt.up.fe.els2024.semanticModel.Table;
 
 import java.util.*;
@@ -26,7 +28,6 @@ public abstract class JacksonReader implements Reader {
     }
 
     public List<JsonNode> locateRows(String content, String location) {
-        // var jsonObject = new JSONObject(new JSONTokener(content));
         // TODO: https://github.com/FasterXML/jackson-docs/wiki/JacksonStreamingApi#creating-parsers
         ObjectMapper mapper = getMapper();
         // TODO: handle exception
@@ -71,15 +72,30 @@ public abstract class JacksonReader implements Reader {
         List<JsonNode> res = new ArrayList<>();
         if (arrayOrObject.isArray()) {
             var arrayNode = (ArrayNode) arrayOrObject;
+            boolean allNotObjects = true;
             for (var obj : arrayNode) {
-                res.add(obj);
+                allNotObjects = allNotObjects && !obj.isObject();
             }
+            if (allNotObjects) {
+                for (var obj : arrayNode) {
+                    ObjectNode n = JsonNodeFactory.instance.objectNode();
+                    n.set(location, obj);
+                    res.add(n);
+                }
+            } else {
+                for (var obj : arrayNode) {
+                    res.add(obj);
+                }
 
+            }
         } else if (arrayOrObject.isContainerNode()) {
             res.add(arrayOrObject);
 
         } else {
             // TODO: report errors
+            ObjectNode n = JsonNodeFactory.instance.objectNode();
+            n.set(location, arrayOrObject);
+            res.add(n);
 
         }
         return res;

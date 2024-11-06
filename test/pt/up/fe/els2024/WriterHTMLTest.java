@@ -5,7 +5,7 @@ import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.readers.JSONReader;
 import pt.up.fe.els2024.semanticModel.readers.Reader;
 import pt.up.fe.els2024.semanticModel.readers.YAMLReader;
-import pt.up.fe.els2024.semanticModel.writers.WriterHTML;
+import pt.up.fe.els2024.semanticModel.writers.html.WriterHTML;
 import pt.up.fe.specs.util.SpecsIo;
 
 import java.io.IOException;
@@ -88,7 +88,6 @@ public class WriterHTMLTest {
 
     }
 
-
     public Table readTableFrom(String path, String location) {
         var dir = "pt/up/fe/els2024/testFiles/jsonReaderTest/";
         return new JSONReader().read(SpecsIo.getResource(dir + path), location);
@@ -124,5 +123,32 @@ public class WriterHTMLTest {
         }
         var res = Table.union(ts);
         test(res);
+    }
+
+    @Test
+    public void test_location_at_simple_type() throws IOException {
+        // Reads a resource and tests contents
+        var filePath = "test/pt/up/fe/els2024/testFiles/jsonReaderTest/notPointAtObject.json";
+        Reader r = getReaderFromSource(filePath);
+        if (r != null) {
+            Table t = r.read(Files.readString(Path.of(filePath)), "/notObject");
+            test(t);
+        } else {
+            System.err.printf("Don't know how to read table from %s", filePath);
+        }
+
+    }
+    @Test
+    public void test_location_at_array_of_simple_type() throws IOException {
+        // Reads a resource and tests contents
+        var filePath = "test/pt/up/fe/els2024/testFiles/jsonReaderTest/notPointAtObject.json";
+        Reader r = getReaderFromSource(filePath);
+        if (r != null) {
+            Table t = r.read(Files.readString(Path.of(filePath)), "/notArrayOfObjects");
+            test(t);
+        } else {
+            System.err.printf("Don't know how to read table from %s", filePath);
+        }
+
     }
 }

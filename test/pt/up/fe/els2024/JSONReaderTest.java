@@ -6,12 +6,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.junit.Test;
 import pt.up.fe.els2024.semanticModel.readers.JSONReader;
+import pt.up.fe.els2024.semanticModel.writers.WriterCSV;
 import pt.up.fe.specs.util.SpecsIo;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class JSONReaderTest {
     // Could be a record but it is just a little helper class
@@ -101,5 +104,34 @@ public class JSONReaderTest {
         // Reads a resource and tests contents
         var p = test("doubleNestedArrayofAs.json", "/doubleNestedA/nestedA", "arrayofAs.json");
         assertEquals(p.actual, p.expected);
+    }
+
+
+    @Test
+    public void test_property_builtin_type() {
+        var t = getReader().read(getFile("notPointAtObject.json"), "/notObject");
+        assertTrue(t.getHeader().contains("/notObject"));
+        assertEquals(1, t.getHeader().size());
+        assertEquals(t.getColumn("/notObject").size(), 1);
+        assertEquals(t.getColumn("/notObject").get(0), "\"this is not an object should create 1 row table with column name equal to the key\"");
+    }
+
+    @Test
+    public void test_property_array_type() {
+
+        var t = getReader().read(getFile("notPointAtObject.json"), "/notArrayOfObjects");
+        var col = Stream.of(
+                "despite this being",
+                "an array of",
+                "something other than",
+                "objects this will",
+                "create a table",
+                "with multiple rows",
+                "with the column",
+                "name equal to",
+                "the key").map(s -> "\"" + s + "\"").toList();
+        assertTrue(t.getHeader().contains("/notArrayOfObjects"));
+        assertEquals(1, t.getHeader().size());
+        assertEquals(t.getColumn("/notArrayOfObjects"), col);
     }
 }

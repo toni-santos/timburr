@@ -57,7 +57,7 @@ public class TablesRunner {
                 }
                 Table t = r.read(Files.readString(Path.of(source)), read_location);
 
-                // hardcoded for now
+                // TODO: action for this
                 t.addColumn("File");
                 t.fillColumn("File", source);
 
@@ -71,10 +71,12 @@ public class TablesRunner {
     }
     public Map<String, Table> run(List<ConfigTable> tables, Map<String, String> source_maps) throws IOException {
         Map<String, Table> result_tables = new HashMap<>();
+
         for (ConfigTable table : tables) {
             Set<String> locations = new HashSet<>();
             Queue<String> full_locations = new LinkedList<>();
             List<String> names = new ArrayList<>();
+            // TODO: make new columns always go to the front in the future this will be controlled by an action
             names.add("File");
             String source_path = source_maps.get(table.getId());
 

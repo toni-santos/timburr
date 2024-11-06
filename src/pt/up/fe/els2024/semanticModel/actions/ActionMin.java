@@ -1,0 +1,65 @@
+package pt.up.fe.els2024.semanticModel.actions;
+
+import pt.up.fe.els2024.ir.ActionConfig;
+import pt.up.fe.els2024.semanticModel.Table;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class ActionMin implements Action {
+
+    private final String type = "min";
+    private final ActionMinParams params;
+
+    public String getType() {return type;}
+    public ActionParams getParams() {return params;}
+
+    public ActionMin(ActionMinParams params){
+        this.params = params;
+    }
+
+    @Override
+    public Table run() {
+        var column = this.params.table().getColumn(this.params.column()).stream().map(Integer::parseInt).toList();
+        int minIdx = 0;
+
+        for (int i = 0; i < column.size(); i++) {
+            minIdx = column.get(i) < column.get(minIdx) ? i : minIdx;
+        }
+
+        System.out.println("The max value of column " + this.params.column() + " is " + column.get(minIdx) + " @" + minIdx);
+
+        // Save in a table
+        Map<String, List<String>> min_map = new HashMap<>();
+
+        if (this.params.options().get("saveRow")) {
+            for (var colName: this.params.table().getColumnList()) {
+                List<String> value = new ArrayList<>();
+                value.add(this.params.table().getColumn(colName).get(minIdx));
+                min_map.put(colName, value);
+            }
+        } else {
+            List<String> min_column = new ArrayList<>();
+            min_column.add(String.valueOf(column.get(minIdx)));
+            min_map.put(this.params.column() + " Max", min_column);
+        }
+
+        return Table.fromMap(min_map);
+    }
+
+    public static Action build(ActionConfig actionConfig, Map<String, Table> resultTables) {
+        Table table = resultTables.get((String) actionConfig.params().get("table_id"));
+        String column = (String) actionConfig.params().get("column");
+        Map<String, Boolean> options = (Map<String, Boolean>) actionConfig.params().get("options");
+
+        if (table == null || column == null || options == null) {
+            return null;
+        }
+
+        ActionMinParams params = new ActionMinParams(table, column, options);
+
+        return new ActionMin(params);
+    }
+}
