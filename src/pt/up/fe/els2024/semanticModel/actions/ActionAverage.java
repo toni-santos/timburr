@@ -40,7 +40,7 @@ public class ActionAverage implements Action {
         }
 
         if (count != 0) average = sum / count;
-        System.out.println("The average of column " + this.params.column() + " is " + average);
+        System.out.println("The average of column " + this.params.column() + " is " + (average % 1 == 0 ? String.valueOf((int) average) : average));
 
         // Save in a table
         List<String> average_column = new ArrayList<>();

@@ -42,9 +42,9 @@ public class Main {
                 .addColumnToTable("dt1", "Min Samples Split", "split", "params.min_samples_split", "");
 
         conf.addAction("average", "dt1", "Min Samples Split");
-        conf.addAction("max", "dt1", "Min Samples Split", Map.of("saveRow",false));
+        conf.addAction("max", "dt1", "Min Samples Split", Map.of("saveRow",true));
         conf.addAction("min", "dt1", "Min Samples Split", Map.of("saveRow",true));
-        //        conf.build(true);
+        conf.build(true);
         conf.run();
 
 //            ConfigBuilder.create("yaml")
