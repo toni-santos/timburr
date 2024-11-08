@@ -29,11 +29,12 @@ public class ConfigNodeGenerator implements NodeGenerator<Config> {
                 }
         ).toList();
 
-        List<ActionConfig> actions = configNode.actions().stream().map(action -> {
-                    return new ActionNodeGenerator().generate(action);
-                }
-        ).toList();
 
+        List<ActionConfig> actions = configNode.actions() == null ?
+                List.of() :
+                configNode.actions().stream()
+                        .map(action -> new ActionNodeGenerator().generate(action))
+                        .toList();
         return new Config(sources, targets, tables, actions);
     }
 }
