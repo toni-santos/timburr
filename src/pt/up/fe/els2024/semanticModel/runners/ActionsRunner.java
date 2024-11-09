@@ -25,16 +25,14 @@ public class ActionsRunner {
     }
 
     private Action configToAction(ActionConfig actionConfig, Map<String, Table> resultTables) {
-        switch (actionConfig.type()) {
-            case "average":
-                return ActionAverage.build(actionConfig, resultTables);
-            case "max":
-                return ActionMax.build(actionConfig, resultTables);
-            case "min":
-                return ActionMin.build(actionConfig, resultTables);
-        }
+        return switch (actionConfig.type()) {
+            case "average" -> ActionAverage.build(actionConfig, resultTables);
+            case "max" -> ActionMax.build(actionConfig, resultTables);
+            case "min" -> ActionMin.build(actionConfig, resultTables);
+            case "join" -> ActionJoin.build(actionConfig, resultTables);
+            default -> throw new IllegalStateException("Unexpected value: " + actionConfig.type());
+        };
 
-        return null;
     }
 
 }

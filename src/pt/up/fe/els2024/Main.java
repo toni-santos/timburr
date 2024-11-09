@@ -7,7 +7,6 @@ import pt.up.fe.els2024.semanticModel.readers.Reader;
 import pt.up.fe.els2024.semanticModel.readers.YAMLReader;
 import pt.up.fe.specs.util.SpecsIo;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -32,31 +31,23 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
 
-        var conf = ConfigBuilder.create("json")
-                .addSource("./src/resources/source_files/", "dt1");
+        var conf = ConfigBuilder.exportAs("yaml")
+                .addSource("./src/resources/source_files/", "dt1","dt2","dt3");
 
         conf.addTarget("./result", List.of("csv", "html"), "dt1")
                 .addTable("dt1")
-                .addColumnToTable("dt1", "Splitter", "splitter", "params.splitter", "")
                 .addColumnToTable("dt1", "CCP Alpha", "ccp", "params.ccp_alpha", "")
                 .addColumnToTable("dt1", "Min Samples Split", "split", "params.min_samples_split", "");
 
-        conf.addAction("average", "dt1", "Min Samples Split");
-        conf.addAction("max", "dt1", "Min Samples Split", Map.of("saveRow",true));
-        conf.addAction("min", "dt1", "Min Samples Split", Map.of("saveRow",true));
-        conf.build(true);
-        conf.run();
+        conf.addTable("dt2")
+                .addColumnToTable("dt2", "Splitter", "splitter", "params.splitter", "")
+                .addColumnToTable("dt2", "Min Samples Split", "split", "params.min_samples_split", "");
 
-//            ConfigBuilder.create("yaml")
-//                .addSource("./src/resources/source_files/", "dt1")
-//                .addTarget("./result", List.of("csv", "html"), "dt1")
-//                .addTable("dt1")
-//                .addColumnToTable("dt1", "Max Depth", "depth", "params", "")
-//                .addColumnToTable("dt1", "Splitter", "splitter", "params.splitter", "")
-//                .addColumnToTable("dt1", "CCP Alpha", "ccp", "params.ccp_alpha", "")
-//                .addColumnToTable("dt1", "Min Samples Split", "split", "params.min_samples_split", "")
-//                    .addAction("max", "dt1", "Min Samples Split", Map.of("saveRow", true))
-//                .addAction("average", "dt1", "Min Samples Split")
-//                .run();
+        conf.addTable("dt3")
+                .addColumnToTable("dt3", "CCP Alpha", "ccp", "params.ccp_alpha", "");
+
+        conf.addAction("join", List.of("dt1","dt2","dt3"), Map.of("saveTable",true, "filename","concat123", "filetype","csv"));
+        conf.build("conf",false);
+        conf.run();
     }
 }

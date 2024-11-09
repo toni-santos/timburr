@@ -6,6 +6,7 @@ import pt.up.fe.els2024.frontend.ConfigParser;
 import pt.up.fe.els2024.frontend.ConfigYAMLParser;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,7 +22,7 @@ public class ConfigBuilder {
         return Map.of("json", new ConfigJSONParser(), "yaml", new ConfigYAMLParser());
     }
 
-    public static ConfigBuilder create(String type) {
+    public static ConfigBuilder exportAs(String type) {
         ConfigBuilder builder = new ConfigBuilder();
         builder.type = type.toLowerCase();
         builder.serializer = createSerializer(type);
@@ -76,8 +77,8 @@ public class ConfigBuilder {
         return this;
     }
 
-    //with options
-    public ConfigBuilder addAction(String type, String tableId, String columnId, Map<String, Boolean> options) {
+    //with options, on a table
+    public ConfigBuilder addAction(String type, String tableId, String columnId, Map<?, ?> options) {
         if (!tables.containsKey(tableId)) {
             throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
         }
@@ -92,16 +93,36 @@ public class ConfigBuilder {
         return this;
     }
 
-    public Map<String, Object> build() throws IOException {
-        return serializer.build(false);
+    //with options, on multiple tables
+    public ConfigBuilder addAction(String type, List<String> tableIds, Map<?, ?> options) {
+        List<String> ids = new ArrayList<>();
+        for (String tableId : tableIds) {
+            if (!tables.containsKey(tableId))
+                throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
+            else ids.add(tableId);
+
+        }
+        serializer.addAction(type, ids, options);
+        return this;
     }
 
+    // no parameters
+    public Map<String, Object> build() throws IOException {
+        return serializer.build("config", false );
+    }
+
+    // only show
     public Map<String, Object> build(boolean show) throws IOException {
-        return serializer.build(show);
+        return serializer.build("config", show);
+    }
+
+    // show and save
+    public Map<String, Object> build(String outfile, boolean show) throws IOException {
+        return serializer.build(outfile, show);
     }
 
     public void run() throws IOException {
-        Config configFile = configLoader.load(serializer.build(false), type);
+        Config configFile = configLoader.load(serializer.build(null, false), type);
         configFile.run();
     }
 }

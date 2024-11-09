@@ -2,6 +2,7 @@ package pt.up.fe.els2024.semanticModel;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -44,18 +45,26 @@ public class JsonConfigSerializer implements ConfigSerializer {
         actions.add(createAction(type, tableId, column));
     }
 
-    // with options
+    // with options, one table
     @Override
-    public void addAction(String type, String tableId, String column,  Map<String, Boolean> options) {
+    public void addAction(String type, String tableId, String column,  Map<?, ?> options) {
         List<Map<String, Object>> actions = getList("actions");
         actions.add(createAction(type, tableId, column, options));
     }
 
+    // with options, multiple tables
     @Override
-    public Map<String, Object> build(boolean show) throws IOException {
-        if (show) {
-            System.out.println(new ObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(config));
-        }
+    public void addAction(String type, List<String> tableList, Map<?, ?> options) {
+        List<Map<String, Object>> actions = getList("actions");
+        actions.add(createAction(type, tableList, options));
+    }
+
+    @Override
+    public Map<String, Object> build(String outfile, boolean show) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        if (outfile != null)
+            mapper.writerWithDefaultPrettyPrinter().writeValue(new File("%s.json".formatted(outfile)), config);
+        if (show) System.out.println(mapper.writerWithDefaultPrettyPrinter().writeValueAsString(config));
         return config;
     }
 
@@ -116,11 +125,19 @@ public class JsonConfigSerializer implements ConfigSerializer {
         return action;
     }
 
-    // with options
-    private Map<String, Object> createAction(String type, String tableId, String column, Map<String, Boolean> options) {
+    // with options, one table
+    private Map<String, Object> createAction(String type, String tableId, String column, Map<?, ?> options) {
         Map<String, Object> action = new HashMap<>();
         action.put("type", type);
         action.put("params", Map.of("table_id", tableId, "column", column, "options", options));
+        return action;
+    }
+
+    // with options, multiple tables
+    private Map<String, Object> createAction(String type, List<String> tableList, Map<?, ?> options) {
+        Map<String, Object> action = new HashMap<>();
+        action.put("type", type);
+        action.put("params", Map.of("tableList", tableList, "options", options));
         return action;
     }
 }

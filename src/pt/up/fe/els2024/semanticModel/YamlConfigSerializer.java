@@ -3,6 +3,7 @@ package pt.up.fe.els2024.semanticModel;
 import org.yaml.snakeyaml.Yaml;
 
 import java.io.IOException;
+import  java.io.FileWriter;
 import java.util.*;
 
 public class YamlConfigSerializer implements ConfigSerializer {
@@ -38,17 +39,25 @@ public class YamlConfigSerializer implements ConfigSerializer {
         getList("actions").add(createAction(type, tableId, column));
     }
 
-    // with options
+    // with options, one table
     @Override
-    public void addAction(String type, String tableId, String column,  Map<String, Boolean> options) {
+    public void addAction(String type, String tableId, String column,  Map<?, ?> options) {
         getList("actions").add(createAction(type, tableId, column, options));
     }
 
+    // with options, multiple tables
     @Override
-    public Map<String, Object> build(boolean show) throws IOException {
-        if (show) {
-            System.out.println(yaml.dump(config));
+    public void addAction(String type, List<String> tableList, Map<?, ?> options) {
+        getList("actions").add(createAction(type, tableList, options));
+    }
+
+    @Override
+    public Map<String, Object> build(String outfile, boolean show) throws IOException {
+        if(outfile != null) {
+            FileWriter writer = new FileWriter("%s.yaml".formatted(outfile));
+            yaml.dump(config, writer);
         }
+        if (show) System.out.println(yaml.dump(config));
         return config;
     }
 
@@ -91,8 +100,13 @@ public class YamlConfigSerializer implements ConfigSerializer {
         return Map.of("type", type, "params", Map.of("table_id", tableId, "column", column));
     }
 
-    // with options
-    private Map<String, Object> createAction(String type, String tableId, String column, Map<String, Boolean> options) {
+    // with options, one table
+    private Map<String, Object> createAction(String type, String tableId, String column, Map<?, ?> options) {
         return Map.of("type", type, "params", Map.of("table_id", tableId, "column", column, "options", options));
+    }
+
+    // with options, multiple tables
+    private Map<String, Object> createAction(String type, List<String> tableList, Map<?, ?> options) {
+        return Map.of("type", type, "params", Map.of("tableList", tableList, "options", options));
     }
 }

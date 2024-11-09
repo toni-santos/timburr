@@ -11,7 +11,9 @@ public interface ConfigSerializer {
     void addColumnToTable(String tableId, String name, String columnId, String value, String defaultValue);
     //without options
     void addAction(String type, String tableId, String column);
-    //with options
-    void addAction(String type, String tableId, String column, Map<String, Boolean> options);
-    Map<String, Object> build(boolean show) throws IOException;
+    //with options, one table
+    void addAction(String type, String tableId, String column, Map<?, ?> options);
+    //with options, multiple tables
+    void addAction(String type, List<String> tableList, Map<?, ?> options);
+    Map<String, Object> build(String outfile, boolean show) throws IOException;
 }

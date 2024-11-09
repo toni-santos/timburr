@@ -8,8 +8,8 @@ public class Table {
         INNER, LEFT, RIGHT
     }
 
-    private final LinkedHashMap<String,List<String>> m;
-    int rows = 0;
+    public final LinkedHashMap<String,List<String>> m;
+    public int rows = 0;
 
     public static Table fromMap(Map<String, List<String>> map) {
         var t = new Table(new ArrayList<>(map.keySet()));
@@ -246,7 +246,7 @@ public class Table {
         return Table.fromMap(dataMap);
     }
 
-    public Table concat(Table other, int axis) {
+    public Table concat(Table other, int otherId ,int axis) {
         if (axis == 1) { // Horizontal concatenation
             // Ensure both tables have the same number of rows
             List<List<String>> thisMatrix = this.getMatrix();
@@ -258,11 +258,10 @@ public class Table {
 
             // Prepare columns and data for the new table
             Map<String, List<String>> newTableData = new HashMap<>(this.m);
-            int otherColIdx = 0;
             for (String col : other.getColumnList()) {
                 String newColName = col;
                 while (newTableData.containsKey(newColName)) {
-                    newColName = col + "_other";
+                    newColName = otherId > 1 ? col + "_other_" + otherId : col + "_other";
                 }
                 newTableData.put(newColName, other.m.get(col));
             }
