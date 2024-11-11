@@ -1,24 +1,25 @@
 sources:
 - ids: [dt1, dt2, dt3]
-  path: ./src/resources/source_files/
+  path: ./src/resources/source_files/assignment_1
 targets:
-- extensions: [csv, html]
-  id: dt1
-  path: ./result
-tables:
 - id: dt1
-  columns:
-  - {default_: '', value: params.ccp_alpha, name: CCP Alpha, id: ccp}
-  - {default_: '', value: params.min_samples_split, name: Min Samples Split, id: split}
-- id: dt2
-  columns:
-  - {default_: '', value: params.splitter, name: Splitter, id: splitter}
-  - {default_: '', value: params.min_samples_split, name: Min Samples Split, id: split}
-- id: dt3
-  columns:
-  - {default_: '', value: params.ccp_alpha, name: CCP Alpha, id: ccp}
+  path: ./result
+  extensions: [csv, html]
+tables:
+- columns:
+  - {value: params.ccp_alpha, name: CCP Alpha, id: ccp, default_: ''}
+  - {value: params.min_samples_split, name: Min Samples Split, id: split, default_: ''}
+  id: dt1
+- columns:
+  - {value: params.splitter, name: Splitter, id: splitter, default_: ''}
+  - {value: params.min_samples_split, name: Min Samples Split, id: split, default_: ''}
+  id: dt2
+- columns:
+  - {value: params.ccp_alpha, name: CCP Alpha, id: ccp, default_: ''}
+  id: dt3
 actions:
-- params:
-    tableList: [dt1, dt2, dt3]
-    options: {filetype: csv, saveTable: true, filename: concat123}
+- result_id: min_join
   type: join
+  params:
+    tableList: [dt1, dt2, dt3]
+    options: {saveTable: true, filename: concat123, filetype: csv}
