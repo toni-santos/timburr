@@ -34,6 +34,7 @@ public class ActionsRunner {
             case "max" -> ActionMax.build(actionConfig, resultTables);
             case "min" -> ActionMin.build(actionConfig, resultTables);
             case "join" -> ActionJoin.build(actionConfig, resultTables);
+            case "drop" -> ActionDrop.build(actionConfig, resultTables);
             default -> throw new IllegalStateException("Unexpected value: " + actionConfig.type());
         };
 

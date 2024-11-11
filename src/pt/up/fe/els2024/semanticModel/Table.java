@@ -260,9 +260,7 @@ public class Table {
             Map<String, List<String>> newTableData = new HashMap<>(this.m);
             for (String col : other.getColumnList()) {
                 String newColName = col;
-                while (newTableData.containsKey(newColName)) {
-                    newColName = otherId > 1 ? col + "_other_" + otherId : col + "_other";
-                }
+                while (newTableData.containsKey(newColName)) newColName = "%s_%d".formatted(col, otherId + 1);
                 newTableData.put(newColName, other.m.get(col));
             }
 
