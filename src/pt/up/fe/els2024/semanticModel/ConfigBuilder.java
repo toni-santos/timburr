@@ -62,7 +62,7 @@ public class ConfigBuilder {
     }
 
     // without options
-    public ConfigBuilder addAction(String type, String tableId, String columnId) {
+    public ConfigBuilder addAction(String type, String resultId, String tableId, String columnId) {
         if (!tables.containsKey(tableId)) {
             throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
         }
@@ -70,15 +70,15 @@ public class ConfigBuilder {
         if (!columns.containsKey(columnId)) {
             if (!columns.containsValue(columnId))
                 throw new IllegalArgumentException("Column with id '" + columnId + "' does not exist in table '" + tableId + "'.");
-            serializer.addAction(type, tableId, columnId);
+            serializer.addAction(type, resultId, tableId, columnId);
             return this;
         }
-        serializer.addAction(type, tableId, columns.get(columnId));
+        serializer.addAction(type, resultId, tableId, columns.get(columnId));
         return this;
     }
 
     //with options, on a table
-    public ConfigBuilder addAction(String type, String tableId, String columnId, Map<?, ?> options) {
+    public ConfigBuilder addAction(String type, String resultId, String tableId, String columnId, Map<?, ?> options) {
         if (!tables.containsKey(tableId)) {
             throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
         }
@@ -86,15 +86,15 @@ public class ConfigBuilder {
         if (!columns.containsKey(columnId)) {
             if (!columns.containsValue(columnId))
                 throw new IllegalArgumentException("Column with id '" + columnId + "' does not exist in table '" + tableId + "'.");
-            serializer.addAction(type, tableId, columnId, options);
+            serializer.addAction(type, resultId, tableId, columnId, options);
             return this;
         }
-        serializer.addAction(type, tableId, columns.get(columnId), options);
+        serializer.addAction(type, resultId, tableId, columns.get(columnId), options);
         return this;
     }
 
     //with options, on multiple tables
-    public ConfigBuilder addAction(String type, List<String> tableIds, Map<?, ?> options) {
+    public ConfigBuilder addAction(String type, String resultId, List<String> tableIds, Map<?, ?> options) {
         List<String> ids = new ArrayList<>();
         for (String tableId : tableIds) {
             if (!tables.containsKey(tableId))
@@ -102,7 +102,7 @@ public class ConfigBuilder {
             else ids.add(tableId);
 
         }
-        serializer.addAction(type, ids, options);
+        serializer.addAction(type, resultId, ids, options);
         return this;
     }
 

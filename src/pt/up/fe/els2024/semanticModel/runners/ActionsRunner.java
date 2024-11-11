@@ -4,27 +4,31 @@ import pt.up.fe.els2024.ir.ActionConfig;
 import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.actions.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public class ActionsRunner {
     public Map<String, Table> run(List<ActionConfig> actions, Map<String, Table> result_tables) {
-        for (int i = 0; i < actions.size(); i++) {
-            Action action = configToAction(actions.get(i), result_tables);
+        for (var actionConfig: actions) {
+            // Setup
+            result_tables.put(actionConfig.result_id(), new Table(new ArrayList<>()));
+            // Run the action
+            Action action = configToAction(actionConfig, result_tables);
             if (action == null) {
                 System.out.println("Error - invalid action params");
                 continue;
             }
             Table action_table = action.run();
             // Add the new table to the list of available tables
-            // TODO: get better table id-ing
-            result_tables.put(action.getType() + "_" + i, action_table);
+            result_tables.put(actionConfig.result_id(), action_table);
         }
 
         return result_tables;
     }
 
     private Action configToAction(ActionConfig actionConfig, Map<String, Table> resultTables) {
+        System.out.println(actionConfig.result_id());
         return switch (actionConfig.type()) {
             case "average" -> ActionAverage.build(actionConfig, resultTables);
             case "max" -> ActionMax.build(actionConfig, resultTables);

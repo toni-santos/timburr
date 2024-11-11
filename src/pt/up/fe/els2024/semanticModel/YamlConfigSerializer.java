@@ -35,20 +35,20 @@ public class YamlConfigSerializer implements ConfigSerializer {
 
     // without options
     @Override
-    public void addAction(String type, String tableId, String column) {
-        getList("actions").add(createAction(type, tableId, column));
+    public void addAction(String type, String resultId, String tableId, String column) {
+        getList("actions").add(createAction(type, resultId, tableId, column));
     }
 
     // with options, one table
     @Override
-    public void addAction(String type, String tableId, String column,  Map<?, ?> options) {
-        getList("actions").add(createAction(type, tableId, column, options));
+    public void addAction(String type, String resultId, String tableId, String column,  Map<?, ?> options) {
+        getList("actions").add(createAction(type, resultId, tableId, column, options));
     }
 
     // with options, multiple tables
     @Override
-    public void addAction(String type, List<String> tableList, Map<?, ?> options) {
-        getList("actions").add(createAction(type, tableList, options));
+    public void addAction(String type, String resultId, List<String> tableList, Map<?, ?> options) {
+        getList("actions").add(createAction(type, resultId, tableList, options));
     }
 
     @Override
@@ -96,17 +96,17 @@ public class YamlConfigSerializer implements ConfigSerializer {
     }
 
     // without options
-    private Map<String, Object> createAction(String type, String tableId, String column) {
-        return Map.of("type", type, "params", Map.of("table_id", tableId, "column", column));
+    private Map<String, Object> createAction(String type, String resultId, String tableId, String column) {
+        return Map.of("type", type, "result_id", resultId, "params", Map.of("table_id", tableId, "column", column));
     }
 
     // with options, one table
-    private Map<String, Object> createAction(String type, String tableId, String column, Map<?, ?> options) {
-        return Map.of("type", type, "params", Map.of("table_id", tableId, "column", column, "options", options));
+    private Map<String, Object> createAction(String type, String resultId, String tableId, String column, Map<?, ?> options) {
+        return Map.of("type", type, "result_id", resultId, "params", Map.of("table_id", tableId, "column", column, "options", options));
     }
 
     // with options, multiple tables
-    private Map<String, Object> createAction(String type, List<String> tableList, Map<?, ?> options) {
-        return Map.of("type", type, "params", Map.of("tableList", tableList, "options", options));
+    private Map<String, Object> createAction(String type, String resultId, List<String> tableList, Map<?, ?> options) {
+        return Map.of("type", type, "result_id", resultId, "params", Map.of("tableList", tableList, "options", options));
     }
 }

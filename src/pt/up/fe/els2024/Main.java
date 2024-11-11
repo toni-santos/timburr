@@ -32,7 +32,7 @@ public class Main {
     public static void main(String[] args) throws Exception {
 
         var conf = ConfigBuilder.exportAs("yaml")
-                .addSource("./src/resources/source_files/", "dt1","dt2","dt3");
+                .addSource("./src/resources/source_files/assignment_1", "dt1","dt2","dt3");
 
         conf.addTarget("./result", List.of("csv", "html"), "dt1")
                 .addTable("dt1")
@@ -46,7 +46,7 @@ public class Main {
         conf.addTable("dt3")
                 .addColumnToTable("dt3", "CCP Alpha", "ccp", "params.ccp_alpha", "");
 
-        conf.addAction("join", List.of("dt1","dt2","dt3"), Map.of("saveTable",true, "filename","concat123", "filetype","csv"));
+        conf.addAction("join", "min_join", List.of("dt1","dt2","dt3"), Map.of("saveTable",true, "filename","concat123", "filetype","csv"));
         conf.build("conf",false);
         conf.run();
     }
