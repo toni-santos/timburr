@@ -33,8 +33,17 @@ public class Main {
         conf.addSource("./src/resources/source_files/assignment_2/decision_tree.yaml", "dt");
         conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
 
-        conf.addTarget("./result", List.of("csv", "html"), "vitis");
-        conf.addTable("vitis").addColumnToTable("vitis", "Resources", "r", "AreaEstimates.Resources", "");
+        conf.addTarget("./result", List.of("csv", "html"), "prof");
+        conf.addTable("vitis")
+                .addColumnToTable("vitis", "DSP48E", "r", "AreaEstimates.Resources.DSP48E", "")
+                .addColumnToTable("vitis", "FF", "r", "AreaEstimates.Resources.FF", "")
+                .addColumnToTable("vitis", "LUT", "r", "AreaEstimates.Resources.LUT", "")
+                .addColumnToTable("vitis", "BRAM_18K", "r", "AreaEstimates.Resources.BRAM_18K", "")
+                .addColumnToTable("vitis", "URAM", "r", "AreaEstimates.Resources.URAM", "");
+
+        conf.addTable("prof")
+                .addColumnToTable("prof", "functions", "t", "functions", "");
+
         conf.keepFileCol();
 //        conf.convertFileToFolder();
         conf.build("conf",false);

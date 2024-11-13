@@ -6,6 +6,7 @@ import pt.up.fe.els2024.semanticModel.Column;
 import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.readers.JSONReader;
 import pt.up.fe.els2024.semanticModel.readers.Reader;
+import pt.up.fe.els2024.semanticModel.readers.XMLReader;
 import pt.up.fe.els2024.semanticModel.readers.YAMLReader;
 import pt.up.fe.specs.util.SpecsIo;
 
@@ -26,6 +27,8 @@ public class TablesRunner extends Runner {
             return new JSONReader();
         } else if (ext.equals("yaml")) {
             return new YAMLReader();
+        } else if (ext.equals("xml")) {
+            return new XMLReader();
         }
         return null;
     }
@@ -76,8 +79,7 @@ public class TablesRunner extends Runner {
     }
     public Map<String, Table> run(List<ConfigTable> tables, Map<String, String> source_maps) throws IOException {
         Map<String, Table> result_tables = new HashMap<>();
-        System.out.println(options.convertFileToFolder());
-        System.out.println(options.keepFileCol());
+
         for (ConfigTable table : tables) {
             Set<String> locations = new HashSet<>();
             Queue<String> full_locations = new LinkedList<>();
@@ -120,8 +122,14 @@ public class TablesRunner extends Runner {
 
                 for (var key: new_tables.keySet()) {
                     List<Table> temp = tables_.get(key);
-                    temp.add(new_tables.get(key));
-                    tables_.put(key, temp);
+                    if (temp != null) {
+                        temp.add(new_tables.get(key));
+                        tables_.put(key, temp);
+                    } else {
+                        List<Table> new_list = new ArrayList<>();
+                        new_list.add(new_tables.get(key));
+                        tables_.put(key, new_list);
+                    }
                 }
             }
 
