@@ -9,7 +9,9 @@ import pt.up.fe.els2024.ir.ConfigTable;
 import pt.up.fe.els2024.ir.Source;
 import pt.up.fe.els2024.ir.Target;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ConfigNodeGenerator implements NodeGenerator<Config> {
     @Override
@@ -30,14 +32,22 @@ public class ConfigNodeGenerator implements NodeGenerator<Config> {
                 }
         ).toList();
 
-
         List<ActionConfig> actions = configNode.actions() == null ?
                 List.of() :
                 configNode.actions().stream()
                         .map(action -> new ActionNodeGenerator().generate(action))
                         .toList();
 
-        Options options = new Options(configNode.options());
+        Options options;
+        if (configNode.options() == null) {
+            options = new Options(Map.of());
+        } else {
+            Map options_map = new HashMap();
+            for (var option: configNode.options()) {
+                options_map.put(option.keySet().stream().findFirst().get(), option.values().stream().findFirst().get());
+            }
+            options = new Options(options_map);
+        }
 
         return new Config(sources, targets, tables, actions, options);
     }

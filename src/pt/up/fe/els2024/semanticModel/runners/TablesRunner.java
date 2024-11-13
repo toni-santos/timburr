@@ -76,7 +76,8 @@ public class TablesRunner extends Runner {
     }
     public Map<String, Table> run(List<ConfigTable> tables, Map<String, String> source_maps) throws IOException {
         Map<String, Table> result_tables = new HashMap<>();
-
+        System.out.println(options.convertFileToFolder());
+        System.out.println(options.keepFileCol());
         for (ConfigTable table : tables) {
             Set<String> locations = new HashSet<>();
             Queue<String> full_locations = new LinkedList<>();

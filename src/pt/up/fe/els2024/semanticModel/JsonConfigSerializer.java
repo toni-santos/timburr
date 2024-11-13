@@ -60,6 +60,12 @@ public class JsonConfigSerializer implements ConfigSerializer {
     }
 
     @Override
+    public void addOption(String option) {
+        var options = getList("options");
+        options.add(createOption(option));
+    }
+
+    @Override
     public Map<String, Object> build(String outfile, boolean show) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         if (outfile != null)
@@ -141,5 +147,11 @@ public class JsonConfigSerializer implements ConfigSerializer {
         action.put("result_id", resultId);
         action.put("params", Map.of("tableList", tableList, "options", options));
         return action;
+    }
+
+    private Map<String, Object> createOption(String option) {
+        Map<String, Object> option_map = new HashMap<>();
+        option_map.put(option, true);
+        return option_map;
     }
 }

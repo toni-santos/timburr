@@ -1,7 +1,7 @@
-File,File 2,Ccp Alpha,Splitter,Min Samples Split 2,Min Samples Split,File 3
-.\src\resources\source_files\assignment_1\decision_tree_1.json,.\src\resources\source_files\assignment_1\decision_tree_1.json,"[0.0,1.0]","""best""",2,2,.\src\resources\source_files\assignment_1\decision_tree_1.json
-.\src\resources\source_files\assignment_1\decision_tree_1.yaml,.\src\resources\source_files\assignment_1\decision_tree_1.yaml,0,"""best""",2,2,.\src\resources\source_files\assignment_1\decision_tree_1.yaml
-.\src\resources\source_files\assignment_1\decision_tree_2.json,.\src\resources\source_files\assignment_1\decision_tree_2.json,0.015,"""random""",3,3,.\src\resources\source_files\assignment_1\decision_tree_2.json
-.\src\resources\source_files\assignment_1\decision_tree_2.yaml,.\src\resources\source_files\assignment_1\decision_tree_2.yaml,0.015,"""random""",3,3,.\src\resources\source_files\assignment_1\decision_tree_2.yaml
-.\src\resources\source_files\assignment_1\decision_tree_3.json,.\src\resources\source_files\assignment_1\decision_tree_3.json,0.03,"""best""",4,4,.\src\resources\source_files\assignment_1\decision_tree_3.json
-.\src\resources\source_files\assignment_1\decision_tree_3.yaml,.\src\resources\source_files\assignment_1\decision_tree_3.yaml,0.03,"""best""",4,4,.\src\resources\source_files\assignment_1\decision_tree_3.yaml
+Min Samples Split,Ccp Alpha,Splitter,Min Samples Split 2
+2,"[0.0,1.0]","""best""",2
+2,0,"""best""",2
+3,0.015,"""random""",3
+3,0.015,"""random""",3
+4,0.03,"""best""",4
+4,0.03,"""best""",4

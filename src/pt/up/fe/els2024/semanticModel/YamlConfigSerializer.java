@@ -52,6 +52,11 @@ public class YamlConfigSerializer implements ConfigSerializer {
     }
 
     @Override
+    public void addOption(String option) {
+        getList("options").add(createOption(option));
+    }
+
+    @Override
     public Map<String, Object> build(String outfile, boolean show) throws IOException {
         if(outfile != null) {
             FileWriter writer = new FileWriter("%s.yaml".formatted(outfile));
@@ -89,6 +94,10 @@ public class YamlConfigSerializer implements ConfigSerializer {
 
     private Map<String, Object> createTable(String id) {
         return Map.of("id", id, "columns", new ArrayList<Map<String, Object>>());
+    }
+
+    private Map<String, Object> createOption(String option) {
+        return Map.of(option, true);
     }
 
     private Map<String, Object> createColumn(String name, String columnId, String value, String defaultValue) {

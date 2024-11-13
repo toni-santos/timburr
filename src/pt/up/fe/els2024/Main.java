@@ -2,11 +2,9 @@ package pt.up.fe.els2024;
 
 
 import pt.up.fe.els2024.semanticModel.ConfigBuilder;
-import pt.up.fe.els2024.semanticModel.readers.JSONReader;
-import pt.up.fe.els2024.semanticModel.readers.Reader;
-import pt.up.fe.els2024.semanticModel.readers.YAMLReader;
 import pt.up.fe.specs.util.SpecsIo;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -19,7 +17,32 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
 
-        var conf = ConfigBuilder.exportAs("yaml")
+        boolean TESTING = true;
+
+        if (TESTING) {
+            testing();
+        } else {
+            ex1();
+        }
+    }
+
+    private static void ex1() throws IOException {
+        var conf = ConfigBuilder.exportAs("json");
+
+        conf.addSource("./src/resources/source_files/assignment_2/vitis-report.xml", "vitis");
+        conf.addSource("./src/resources/source_files/assignment_2/decision_tree.yaml", "dt");
+        conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
+
+        conf.addTarget("./result", List.of("csv", "html"), "vitis");
+        conf.addTable("vitis").addColumnToTable("vitis", "Resources", "r", "AreaEstimates.Resources", "");
+        conf.keepFileCol();
+//        conf.convertFileToFolder();
+        conf.build("conf",false);
+        conf.run();
+    }
+
+    public static void testing() throws IOException {
+        var conf = ConfigBuilder.exportAs("json")
                 .addSource("./src/resources/source_files/assignment_1", "dt1","dt2","dt3");
 
         conf.addTarget("./result", List.of("csv", "html"), "dt1")
@@ -36,6 +59,8 @@ public class Main {
                 .addColumnToTable("dt3", "CCP Alpha", "ccp", "params.ccp_alpha", "");
 
         conf.addAction("join", "min_join", List.of("dt1","dt2","dt3"), Map.of("saveTable",true, "filename","concat123", "filetype","csv"));
+//        conf.keepFileCol();
+//        conf.convertFileToFolder();
         conf.build("conf",false);
         conf.run();
     }

@@ -106,6 +106,16 @@ public class ConfigBuilder {
         return this;
     }
 
+    public ConfigBuilder keepFileCol() {
+        serializer.addOption("keepFileCol");
+        return this;
+    }
+
+    public ConfigBuilder convertFileToFolder() {
+        serializer.addOption("convertFileToFolder");
+        return this;
+    }
+
     // no parameters
     public Map<String, Object> build() throws IOException {
         return serializer.build("config", false );
