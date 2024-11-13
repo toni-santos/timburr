@@ -1,6 +1,7 @@
 package pt.up.fe.els2024.frontend.generators;
 
 import pt.up.fe.els2024.ir.ActionConfig;
+import pt.up.fe.els2024.ir.Options;
 import pt.up.fe.els2024.frontend.nodes.ConfigNode;
 import pt.up.fe.els2024.frontend.nodes.Node;
 import pt.up.fe.els2024.semanticModel.Config;
@@ -35,6 +36,9 @@ public class ConfigNodeGenerator implements NodeGenerator<Config> {
                 configNode.actions().stream()
                         .map(action -> new ActionNodeGenerator().generate(action))
                         .toList();
-        return new Config(sources, targets, tables, actions);
+
+        Options options = new Options(configNode.options());
+
+        return new Config(sources, targets, tables, actions, options);
     }
 }

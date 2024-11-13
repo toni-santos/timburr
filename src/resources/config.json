@@ -55,5 +55,8 @@
             }
         }
     ],
-    "options": { }
+    "options": {
+        "keepFileCol": true,
+        "convertFileToFolder": true
+    }
 }

@@ -1,5 +1,6 @@
 package pt.up.fe.els2024.semanticModel.runners;
 
+import pt.up.fe.els2024.ir.Options;
 import pt.up.fe.els2024.ir.ActionConfig;
 import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.actions.*;
@@ -8,7 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class ActionsRunner {
+public class ActionsRunner extends Runner {
+    public ActionsRunner(Options options) {
+        super(options);
+    }
+
     public Map<String, Table> run(List<ActionConfig> actions, Map<String, Table> result_tables) {
         for (var actionConfig: actions) {
             // Setup
