@@ -25,7 +25,7 @@ public class ActionMin implements Action {
         var column = this.params.table().getColumn(this.params.column()).stream()
                 .map(value -> {
                     try {
-                        double doubleValue = Double.parseDouble(value);
+                        double doubleValue = (double) value;
                         if (doubleValue == Math.floor(doubleValue)) return (double) ((int) doubleValue);
                         return doubleValue;
                     } catch (NumberFormatException e) {
@@ -43,11 +43,11 @@ public class ActionMin implements Action {
                 (column.get(minIdx) % 1 == 0 ? String.valueOf(column.get(minIdx).intValue()) : column.get(minIdx)) +
                 " (item " + (minIdx + 1) + ")");
         // Save in a table
-        Map<String, List<String>> min_map = new HashMap<>();
+        Map<String, List<Object>> min_map = new HashMap<>();
 
         if (this.params.options().get("saveRow")) {
-            for (var colName: this.params.table().getColumnList()) {
-                List<String> value = new ArrayList<>();
+            for (var colName: this.params.table().getHeader()) {
+                List<Object> value = new ArrayList<>();
                 value.add(this.params.table().getColumn(colName).get(minIdx));
                 min_map.put(colName, value);
             }
@@ -56,7 +56,7 @@ public class ActionMin implements Action {
             System.out.println();
 
         } else {
-            List<String> min_column = new ArrayList<>();
+            List<Object> min_column = new ArrayList<>();
             min_column.add(String.valueOf(column.get(minIdx)));
             min_map.put(this.params.column() + " Max", min_column);
         }

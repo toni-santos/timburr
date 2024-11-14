@@ -25,7 +25,7 @@ public class ActionDrop implements Action {
     @Override
     public Table run() {
         var result = this.params.table();
-        result.m.remove(this.params.column());
+        result.removeColumn(this.params.column());
 
         if (this.params.options().get("saveTable") == null) {
             return result;

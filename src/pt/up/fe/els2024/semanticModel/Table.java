@@ -43,10 +43,19 @@ public class Table {
     }
 
     public void removeColumn(String name) {
-
+        if(!m.containsKey(name)){return;}
+        m.remove(name);
+        colInfo.remove(name);
     }
 
-    public void renameColumn(String oldName, String newName){}
+    public void renameColumn(String oldName, String newName){
+        if(!m.containsKey(oldName)){return;}
+
+        List<Object> data =getColumn(oldName);
+        removeColumn(oldName);
+        addColumn(newName,data);
+
+    }
 
     public boolean hasColumn(String name) {
         return this.m.containsKey(name);
@@ -137,16 +146,16 @@ public class Table {
     public Table concat(Table other, int otherId ,int axis) {
         if (axis == 1) { // Horizontal concatenation
             // Ensure both tables have the same number of rows
-            List<List<String>> thisMatrix = this.getMatrix();
-            List<List<String>> otherMatrix = other.getMatrix();
+            List<List<Object>> thisMatrix = this.getMatrix();
+            List<List<Object>> otherMatrix = other.getMatrix();
             if (thisMatrix.size() != otherMatrix.size()) {
                 System.out.println("Tables have different row counts; cannot concatenate horizontally.");
                 return null;
             }
 
             // Prepare columns and data for the new table
-            Map<String, List<String>> newTableData = new HashMap<>(this.m);
-            for (String col : other.getColumnList()) {
+            Map<String, List<Object>> newTableData = new HashMap<>(this.m);
+            for (String col : other.getHeader()) {
                 String newColName = col;
                 while (newTableData.containsKey(newColName)) newColName = "%s_%d".formatted(col, otherId + 1);
                 newTableData.put(newColName, other.m.get(col));
@@ -162,9 +171,9 @@ public class Table {
             }
 
             // Prepare columns and data for the new table
-            Map<String, List<String>> newTableData = new HashMap<>();
+            Map<String, List<Object>> newTableData = new HashMap<>();
             for (String col : this.getHeader()) {
-                List<String> newColumn = new ArrayList<>(this.m.get(col));
+                List<Object> newColumn = new ArrayList<>(this.m.get(col));
                 newColumn.addAll(other.m.get(col));
                 newTableData.put(col, newColumn);
             }

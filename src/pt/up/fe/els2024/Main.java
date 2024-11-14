@@ -2,6 +2,7 @@ package pt.up.fe.els2024;
 
 
 import pt.up.fe.els2024.semanticModel.ConfigBuilder;
+import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.specs.util.SpecsIo;
 
 import java.io.IOException;
@@ -59,7 +60,7 @@ public class Main {
                 .addColumnToTable("dt1", "CCP Alpha", "ccp", "params.ccp_alpha", "")
                 .addColumnToTable("dt1", "Min Samples Split", "split", "params.min_samples_split", "");
 
-        conf.addAction("drop", "dropped","dt1","CCP Alpha", Map.of("saveTable",true, "filename","dropppp", "filetype","csv"));
+        // conf.addAction("drop", "dropped","dt1","CCP Alpha", Map.of("saveTable",true, "filename","dropppp", "filetype","csv"));
         conf.addTable("dt2")
                 .addColumnToTable("dt2", "Splitter", "splitter", "params.splitter", "")
                 .addColumnToTable("dt2", "Min Samples Split", "split", "params.min_samples_split", "");

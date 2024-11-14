@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class TablesRunner extends Runner {
     public TablesRunner(Options options) {
@@ -150,10 +151,10 @@ public class TablesRunner extends Runner {
             }
             if (options.keepFileCol()) {
                 System.out.println("keeping file col");
-                List<String> fileValue = join_tables.get(lkey).getColumn("File");
+                List<Object> fileValue = join_tables.get(lkey).getColumn("File");
                 if (options.convertFileToFolder()) {
                     System.out.println("converting to folder");
-                    fileValue = join_tables.get(lkey).getColumn("File").stream().map(f -> new File(f).getParent()).toList();
+                    fileValue = join_tables.get(lkey).getColumn("File").stream().map(f -> (Object)(new File((String)f).getParent())).toList();
                 }
                 columns.add(fileValue);
             }

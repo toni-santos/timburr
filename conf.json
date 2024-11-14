@@ -39,27 +39,15 @@
     "ids" : [ "dt1", "dt2", "dt3" ]
   } ],
   "actions" : [ {
-    "result_id" : "dropped",
-    "type" : "drop",
-    "params" : {
-      "column" : "CCP Alpha",
-      "table_id" : "dt1",
-      "options" : {
-        "saveTable" : true,
-        "filetype" : "csv",
-        "filename" : "dropppp"
-      }
-    }
-  }, {
     "result_id" : "min_join",
     "type" : "join",
     "params" : {
+      "tableList" : [ "dt1", "dt2", "dt3" ],
       "options" : {
         "saveTable" : true,
         "filetype" : "csv",
         "filename" : "concat123"
-      },
-      "tableList" : [ "dt1", "dt2", "dt3" ]
+      }
     }
   } ],
   "targets" : [ {

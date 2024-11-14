@@ -24,7 +24,7 @@ public class ActionMax implements Action {
         var column = this.params.table().getColumn(this.params.column()).stream()
                 .map(value -> {
                     try {
-                        double doubleValue = Double.parseDouble(value);
+                        double doubleValue = (double) value;
                         return doubleValue == Math.floor(doubleValue) ? (double) ((int) doubleValue) : doubleValue;
                     } catch (NumberFormatException e) {
                         throw new IllegalArgumentException("Invalid numeric value: " + value);
@@ -42,11 +42,11 @@ public class ActionMax implements Action {
                 " (item " + (maxIdx + 1) + ")");
         // Save in a table
 
-        Map<String, List<String>> max_map = new HashMap<>();
+        Map<String, List<Object>> max_map = new HashMap<>();
 
         if (this.params.options().get("saveRow")) {
-            for (var colName: this.params.table().getColumnList()) {
-                List<String> value = new ArrayList<>();
+            for (var colName: this.params.table().getHeader()) {
+                List<Object> value = new ArrayList<>();
                 value.add(this.params.table().getColumn(colName).get(maxIdx));
                 max_map.put(colName, value);
             }
@@ -55,7 +55,7 @@ public class ActionMax implements Action {
             System.out.println();
 
         } else {
-            List<String> max_column = new ArrayList<>();
+            List<Object> max_column = new ArrayList<>();
             max_column.add(String.valueOf(column.get(maxIdx)));
             max_map.put(this.params.column() + " Max", max_column);
         }
