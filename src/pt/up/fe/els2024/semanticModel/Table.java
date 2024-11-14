@@ -5,8 +5,8 @@ import java.util.stream.Collectors;
 
 public class Table {
 
-    private HashMap<String, List<Object>> m;
-    private HashMap<String, ColInformation> colInfo;
+    private Map<String, List<Object>> m;
+    private Map<String, ColInformation> colInfo;
     private int rows;
 
     public Table() {

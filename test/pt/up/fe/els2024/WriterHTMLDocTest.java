@@ -137,6 +137,21 @@ public class WriterHTMLDocTest {
         }
 
     }
+    @Test
+    public void pretty_alice_root_table() throws IOException {
+
+        var intimidate = "test/pt/up/fe/els2024/testFiles/alice/decision_tree_1.json";
+
+        Reader r = getReaderFromSource(intimidate);
+        // TODO:  Example to see how to handle nested tables
+        if (r != null) {
+            var t = r.read(Files.readString(Paths.get(intimidate)), "/functions");
+            test(t, HTMLDOCWriterFactory.prettyHTMLDoc());
+        } else {
+            System.err.printf("Don't know how to read table from %s", intimidate);
+        }
+
+    }
 
 
     @Test
