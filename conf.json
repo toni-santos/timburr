@@ -1,0 +1,70 @@
+{
+  "tables" : [ {
+    "columns" : [ {
+      "name" : "CCP Alpha",
+      "default_" : "",
+      "id" : "ccp",
+      "value" : "params.ccp_alpha"
+    }, {
+      "name" : "Min Samples Split",
+      "default_" : "",
+      "id" : "split",
+      "value" : "params.min_samples_split"
+    } ],
+    "id" : "dt1"
+  }, {
+    "columns" : [ {
+      "name" : "Splitter",
+      "default_" : "",
+      "id" : "splitter",
+      "value" : "params.splitter"
+    }, {
+      "name" : "Min Samples Split",
+      "default_" : "",
+      "id" : "split",
+      "value" : "params.min_samples_split"
+    } ],
+    "id" : "dt2"
+  }, {
+    "columns" : [ {
+      "name" : "CCP Alpha",
+      "default_" : "",
+      "id" : "ccp",
+      "value" : "params.ccp_alpha"
+    } ],
+    "id" : "dt3"
+  } ],
+  "sources" : [ {
+    "path" : "./src/resources/source_files/assignment_1",
+    "ids" : [ "dt1", "dt2", "dt3" ]
+  } ],
+  "actions" : [ {
+    "result_id" : "dropped",
+    "type" : "drop",
+    "params" : {
+      "column" : "CCP Alpha",
+      "table_id" : "dt1",
+      "options" : {
+        "saveTable" : true,
+        "filetype" : "csv",
+        "filename" : "dropppp"
+      }
+    }
+  }, {
+    "result_id" : "min_join",
+    "type" : "join",
+    "params" : {
+      "options" : {
+        "saveTable" : true,
+        "filetype" : "csv",
+        "filename" : "concat123"
+      },
+      "tableList" : [ "dt1", "dt2", "dt3" ]
+    }
+  } ],
+  "targets" : [ {
+    "path" : "./result",
+    "extensions" : [ "csv", "html" ],
+    "id" : "dt1"
+  } ]
+}

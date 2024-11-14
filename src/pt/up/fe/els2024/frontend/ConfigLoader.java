@@ -12,6 +12,7 @@ import java.util.Map;
 
 public class ConfigLoader {
     private final Map<String,ConfigParser> map;
+    private final ObjectMapper objectMapper = new ObjectMapper();
     public ConfigLoader(Map<String,ConfigParser> map) {
         this.map = map;
 
@@ -39,6 +40,15 @@ public class ConfigLoader {
             return null;
         }
         String content = Files.readString(Paths.get(path), StandardCharsets.UTF_8);
+        return parser.parse(content);
+    }
+
+    public Config load(Map<String, Object> config, String ext) throws IOException {
+        ConfigParser parser = getCorrectParser(ext);
+        if (parser == null) {
+            return null;
+        }
+        String content = objectMapper.writeValueAsString(config);
         return parser.parse(content);
     }
 }

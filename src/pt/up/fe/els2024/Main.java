@@ -1,20 +1,12 @@
 package pt.up.fe.els2024;
 
-import pt.up.fe.els2024.frontend.ConfigJSONParser;
-import pt.up.fe.els2024.frontend.ConfigParser;
-import pt.up.fe.els2024.frontend.ConfigYAMLParser;
-import pt.up.fe.els2024.semanticModel.Table;
-import pt.up.fe.els2024.semanticModel.actions.Action;
-import pt.up.fe.els2024.semanticModel.actions.ActionAverage;
-import pt.up.fe.els2024.semanticModel.actions.ActionAverageParams;
-import pt.up.fe.els2024.semanticModel.readers.JSONReader;
-import pt.up.fe.els2024.semanticModel.readers.Reader;
-import pt.up.fe.els2024.semanticModel.readers.YAMLReader;
+
+import pt.up.fe.els2024.semanticModel.ConfigBuilder;
 import pt.up.fe.specs.util.SpecsIo;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BiConsumer;
 import java.util.function.Function;
 
 public class Main {
@@ -23,39 +15,63 @@ public class Main {
     static String directory = "resources/source_files/";
     static Function<String, String> fromSources = fileContentDir.apply(directory);
 
-    static Reader getReaderFromSource(String path) {
-
-        // TODO: abstract this into a class similar to the config loader
-        var ext = SpecsIo.getExtension(path);
-        if (ext.equals("json")) {
-            return new JSONReader();
-        } else if (ext.equals("yaml")) {
-            return new YAMLReader();
-        }
-        return null;
-    }
-
-    static public Map<String, ConfigParser> frontendMappings() {
-        return Map.of("json", new ConfigJSONParser(), "yaml", new ConfigYAMLParser());
-    }
-
-
     public static void main(String[] args) throws Exception {
 
-        BiConsumer<Table, String> avgColumn = (table, column) -> {
-            var params = new ActionAverageParams(table, column);
-            Action action = new ActionAverage(params);
-            action.run();
+        boolean TESTING = true;
 
-        };
+        if (TESTING) {
+            testing();
+        } else {
+            ex1();
+        }
+    }
 
-        // var configLoader = new ConfigLoader(frontendMappings());
+    private static void ex1() throws IOException {
+        var conf = ConfigBuilder.exportAs("json");
 
-        // Config jsonConfig = configLoader.load("./src/resources/config.json");
+        conf.addSource("./src/resources/source_files/assignment_2/vitis-report.xml", "vitis");
+        conf.addSource("./src/resources/source_files/assignment_2/decision_tree.yaml", "dt");
+        conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
 
-        // jsonConfig.run();
+        conf.addTarget("./result", List.of("csv", "html"), "prof");
+        conf.addTable("vitis")
+                .addColumnToTable("vitis", "DSP48E", "r", "AreaEstimates.Resources.DSP48E", "")
+                .addColumnToTable("vitis", "FF", "r", "AreaEstimates.Resources.FF", "")
+                .addColumnToTable("vitis", "LUT", "r", "AreaEstimates.Resources.LUT", "")
+                .addColumnToTable("vitis", "BRAM_18K", "r", "AreaEstimates.Resources.BRAM_18K", "")
+                .addColumnToTable("vitis", "URAM", "r", "AreaEstimates.Resources.URAM", "");
 
-        experiment();
+        conf.addTable("prof")
+                .addColumnToTable("prof", "functions", "t", "functions", "");
+
+        conf.keepFileCol();
+//        conf.convertFileToFolder();
+        conf.build("conf",false);
+        conf.run();
+    }
+
+    public static void testing() throws IOException {
+        var conf = ConfigBuilder.exportAs("json")
+                .addSource("./src/resources/source_files/assignment_1", "dt1","dt2","dt3");
+
+        conf.addTarget("./result", List.of("csv", "html"), "dt1")
+                .addTable("dt1")
+                .addColumnToTable("dt1", "CCP Alpha", "ccp", "params.ccp_alpha", "")
+                .addColumnToTable("dt1", "Min Samples Split", "split", "params.min_samples_split", "");
+
+        conf.addAction("drop", "dropped","dt1","CCP Alpha", Map.of("saveTable",true, "filename","dropppp", "filetype","csv"));
+        conf.addTable("dt2")
+                .addColumnToTable("dt2", "Splitter", "splitter", "params.splitter", "")
+                .addColumnToTable("dt2", "Min Samples Split", "split", "params.min_samples_split", "");
+
+        conf.addTable("dt3")
+                .addColumnToTable("dt3", "CCP Alpha", "ccp", "params.ccp_alpha", "");
+
+        conf.addAction("join", "min_join", List.of("dt1","dt2","dt3"), Map.of("saveTable",true, "filename","concat123", "filetype","csv"));
+//        conf.keepFileCol();
+//        conf.convertFileToFolder();
+        conf.build("conf",false);
+        conf.run();
     }
 
     public static void experiment() {

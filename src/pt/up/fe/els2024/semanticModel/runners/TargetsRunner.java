@@ -1,5 +1,6 @@
 package pt.up.fe.els2024.semanticModel.runners;
 
+import pt.up.fe.els2024.ir.Options;
 import pt.up.fe.els2024.ir.Target;
 import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.writers.Writer;
@@ -12,7 +13,10 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-public class TargetsRunner {
+public class TargetsRunner extends Runner {
+    public TargetsRunner(Options options) {
+        super(options);
+    }
 
     public void run(List<Target> targets, Map<String, Table> result_tables) {
 

@@ -1,0 +1,33 @@
+sources:
+- path: ./src/resources/source_files/assignment_1
+  ids: [dt1, dt2, dt3]
+targets:
+- extensions: [csv, html]
+  path: ./result
+  id: dt1
+tables:
+- id: dt1
+  columns:
+  - {default_: '', id: ccp, name: CCP Alpha, value: params.ccp_alpha}
+  - {default_: '', id: split, name: Min Samples Split, value: params.min_samples_split}
+- id: dt2
+  columns:
+  - {default_: '', id: splitter, name: Splitter, value: params.splitter}
+  - {default_: '', id: split, name: Min Samples Split, value: params.min_samples_split}
+- id: dt3
+  columns:
+  - {default_: '', id: ccp, name: CCP Alpha, value: params.ccp_alpha}
+actions:
+- type: drop
+  result_id: dropped
+  params:
+    options: {saveTable: true, filetype: csv, filename: dropppp}
+    column: CCP Alpha
+    table_id: dt1
+- type: join
+  result_id: min_join
+  params:
+    options: {saveTable: true, filetype: csv, filename: concat123}
+    tableList: [dt1, dt2, dt3]
+options:
+  - {keepFileCol: true}

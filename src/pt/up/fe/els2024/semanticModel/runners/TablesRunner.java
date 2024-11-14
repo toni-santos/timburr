@@ -1,10 +1,12 @@
 package pt.up.fe.els2024.semanticModel.runners;
 
 import pt.up.fe.els2024.ir.ConfigTable;
+import pt.up.fe.els2024.ir.Options;
 import pt.up.fe.els2024.semanticModel.Column;
 import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.els2024.semanticModel.readers.JSONReader;
 import pt.up.fe.els2024.semanticModel.readers.Reader;
+import pt.up.fe.els2024.semanticModel.readers.XMLReader;
 import pt.up.fe.els2024.semanticModel.readers.YAMLReader;
 import pt.up.fe.specs.util.SpecsIo;
 
@@ -14,13 +16,19 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 
-public class TablesRunner {
+public class TablesRunner extends Runner {
+    public TablesRunner(Options options) {
+        super(options);
+    }
+
     static private Reader getReaderFromSource(String path) {
         var ext = SpecsIo.getExtension(path);
         if (ext.equals("json")) {
             return new JSONReader();
         } else if (ext.equals("yaml")) {
             return new YAMLReader();
+        } else if (ext.equals("xml")) {
+            return new XMLReader();
         }
         return null;
     }
@@ -57,7 +65,7 @@ public class TablesRunner {
                 }
                 Table t = r.read(Files.readString(Path.of(source)), read_location);
 
-                // hardcoded for now
+                // TODO: action for this
                 t.addColumn("File");
                 t.fillColumn("File", source);
 
@@ -71,11 +79,18 @@ public class TablesRunner {
     }
     public Map<String, Table> run(List<ConfigTable> tables, Map<String, String> source_maps) throws IOException {
         Map<String, Table> result_tables = new HashMap<>();
+
         for (ConfigTable table : tables) {
             Set<String> locations = new HashSet<>();
             Queue<String> full_locations = new LinkedList<>();
             List<String> names = new ArrayList<>();
-            names.add("File");
+            if (options.keepFileCol()) {
+                if (options.convertFileToFolder()) {
+                    names.add("Folder");
+                } else {
+                    names.add("File");
+                }
+            }
             String source_path = source_maps.get(table.getId());
 
             for (Column column: table.getColumns()) {
@@ -107,8 +122,14 @@ public class TablesRunner {
 
                 for (var key: new_tables.keySet()) {
                     List<Table> temp = tables_.get(key);
-                    temp.add(new_tables.get(key));
-                    tables_.put(key, temp);
+                    if (temp != null) {
+                        temp.add(new_tables.get(key));
+                        tables_.put(key, temp);
+                    } else {
+                        List<Table> new_list = new ArrayList<>();
+                        new_list.add(new_tables.get(key));
+                        tables_.put(key, new_list);
+                    }
                 }
             }
 
@@ -127,7 +148,15 @@ public class TablesRunner {
                     largest = join_tables.get(key).getColumn("File").size();
                 }
             }
-            columns.add(join_tables.get(lkey).getColumn("File"));
+            if (options.keepFileCol()) {
+                System.out.println("keeping file col");
+                List<String> fileValue = join_tables.get(lkey).getColumn("File");
+                if (options.convertFileToFolder()) {
+                    System.out.println("converting to folder");
+                    fileValue = join_tables.get(lkey).getColumn("File").stream().map(f -> new File(f).getParent()).toList();
+                }
+                columns.add(fileValue);
+            }
 
             for (var full: full_locations) {
                 String key = getLocation(full);

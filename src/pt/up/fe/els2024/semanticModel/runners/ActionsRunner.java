@@ -1,32 +1,48 @@
 package pt.up.fe.els2024.semanticModel.runners;
 
-import pt.up.fe.els2024.ir.actions.ActionConfig;
-import pt.up.fe.els2024.ir.actions.ActionConfigAverage;
+import pt.up.fe.els2024.ir.Options;
+import pt.up.fe.els2024.ir.ActionConfig;
 import pt.up.fe.els2024.semanticModel.Table;
-import pt.up.fe.els2024.semanticModel.actions.Action;
-import pt.up.fe.els2024.semanticModel.actions.ActionAverage;
-import pt.up.fe.els2024.semanticModel.actions.ActionAverageParams;
+import pt.up.fe.els2024.semanticModel.actions.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class ActionsRunner {
+public class ActionsRunner extends Runner {
+    public ActionsRunner(Options options) {
+        super(options);
+    }
+
     public Map<String, Table> run(List<ActionConfig> actions, Map<String, Table> result_tables) {
         for (var actionConfig: actions) {
+            // Setup
+            result_tables.put(actionConfig.result_id(), new Table(new ArrayList<>()));
+            // Run the action
             Action action = configToAction(actionConfig, result_tables);
-            action.run();
+            if (action == null) {
+                System.out.println("Error - invalid action params");
+                continue;
+            }
+            Table action_table = action.run();
+            // Add the new table to the list of available tables
+            result_tables.put(actionConfig.result_id(), action_table);
         }
-        // TODO: change/add to result_tables
+
         return result_tables;
     }
 
     private Action configToAction(ActionConfig actionConfig, Map<String, Table> resultTables) {
-        switch (actionConfig.getType()) {
-            case "average":
-                ActionConfigAverage actionConfigAverage = (ActionConfigAverage) actionConfig;
-                return new ActionAverage(new ActionAverageParams(resultTables.get(actionConfigAverage.params().table_id()), actionConfigAverage.params().column()));
-        }
-        return null;
+        System.out.println(actionConfig.result_id());
+        return switch (actionConfig.type()) {
+            case "average" -> ActionAverage.build(actionConfig, resultTables);
+            case "max" -> ActionMax.build(actionConfig, resultTables);
+            case "min" -> ActionMin.build(actionConfig, resultTables);
+            case "join" -> ActionJoin.build(actionConfig, resultTables);
+            case "drop" -> ActionDrop.build(actionConfig, resultTables);
+            default -> throw new IllegalStateException("Unexpected value: " + actionConfig.type());
+        };
+
     }
 
 }

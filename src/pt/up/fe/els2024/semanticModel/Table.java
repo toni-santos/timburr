@@ -46,6 +46,8 @@ public class Table {
 
     }
 
+    public void renameColumn(String oldName, String newName){}
+
     public boolean hasColumn(String name) {
         return this.m.containsKey(name);
     }
@@ -123,5 +125,64 @@ public class Table {
             res.setColType(colName, tables.get(0).getColType(colName));
         }
         return res;
+    }
+
+    public static Table tableFromColumns(List<String> names, List<List<String>> columns) {
+        LinkedHashMap<String, List<String>> dataMap = new LinkedHashMap<>();
+        for (int nameIdx = 0; nameIdx < names.size(); nameIdx++) {
+            dataMap.put(names.get(nameIdx), columns.get(nameIdx));
+        }
+        return Table.fromMap(dataMap);
+    }
+    public Table concat(Table other, int otherId ,int axis) {
+        if (axis == 1) { // Horizontal concatenation
+            // Ensure both tables have the same number of rows
+            List<List<String>> thisMatrix = this.getMatrix();
+            List<List<String>> otherMatrix = other.getMatrix();
+            if (thisMatrix.size() != otherMatrix.size()) {
+                System.out.println("Tables have different row counts; cannot concatenate horizontally.");
+                return null;
+            }
+
+            // Prepare columns and data for the new table
+            Map<String, List<String>> newTableData = new HashMap<>(this.m);
+            for (String col : other.getColumnList()) {
+                String newColName = col;
+                while (newTableData.containsKey(newColName)) newColName = "%s_%d".formatted(col, otherId + 1);
+                newTableData.put(newColName, other.m.get(col));
+            }
+
+            return Table.fromMap(newTableData);
+
+        } else if (axis == 0) { // Vertical concatenation
+            // Ensure both tables have the same columns
+            if (!this.getHeader().equals(other.getHeader())) {
+                System.out.println("Tables have different columns; cannot concatenate vertically.");
+                return null;
+            }
+
+            // Prepare columns and data for the new table
+            Map<String, List<String>> newTableData = new HashMap<>();
+            for (String col : this.getHeader()) {
+                List<String> newColumn = new ArrayList<>(this.m.get(col));
+                newColumn.addAll(other.m.get(col));
+                newTableData.put(col, newColumn);
+            }
+
+            return Table.fromMap(newTableData);
+
+        } else {
+            System.out.println("Invalid axis value. Use 0 for vertical and 1 for horizontal concatenation.");
+            return null;
+        }
+    }
+
+
+    public void printTable() {
+        for (var col : this.m.keySet()) {
+            System.out.printf("%s | ", col);
+            System.out.println(this.m.get(col));
+        }
+
     }
 }
