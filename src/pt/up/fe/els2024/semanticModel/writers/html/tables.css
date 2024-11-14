@@ -1,7 +1,19 @@
-body {
+main {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction:column;
+    justify-content:center;
+    width: 100%;
+
+}
+main > * {
+    align-self:center;
+}
+main :first-child {
+    margin-left: auto;
+}
+
+main :last-child {
+    margin-right: auto;
 }
 
 table {
@@ -24,6 +36,9 @@ table thead tr {
     text-align: left;
 }
 
+table td:hover table {
+    background-color: white;
+}
 table td:hover {
     background-color: #00ddaa;
     color: #ffffff;

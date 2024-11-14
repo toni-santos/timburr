@@ -50,7 +50,7 @@ public class WriterHTMLDoc implements Writer {
         List<Tag> bodyTags = new LinkedList<>();
 
         var w = new WriterHTML();
-        bodyTags.add(w.toTag(t));
+        bodyTags.add(tag("main",List.of(w.toTag(t))));
 
         bodyTags.addAll(inlineCSS.stream().map(css -> tag("style", css)).toList());
 
