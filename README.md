@@ -8,6 +8,80 @@
 
 ___
 
+## Assignment 2
+
+## Semantic Model Enhancements
+
+The project expands the **semantic model** to support:
+- **Additional file types**: Input/output support for XML, YAML, JSON, and more.
+- **Richer tables**:
+  - Inclusion of metadata about columns via a `colInfo` map.
+  - Support for nested tables, improving representation of complex data.
+  - Enhanced error checking for better reliability.
+  - Support for type inference on table values, for operations.
+
+### Actions on Tables
+
+All actions operate on tables and generate new tables. Core actions include:
+- **`min/max`**: Computes the minimum/maximum value in a specified column.
+- **`join`**: Combines the specified list of tables.
+- **`drop`**: Drops the specified column from a table
+- **`select`**: Selects specified columns from a table.
+- **`filter`**: Filters rows based on class or condition.
+- **`at`**: Retrieves a value from a specific row and column.
+
+#### Example Parameters for Actions:
+- `min/max`: Includes options like `saveRow` to retain the entire row containing the value.
+- `join`: Includes `saveTable` to save the resulting table immediately.
+- `drop`: Includes `saveTable` to save the resulting table immediately.
+
+## Internal DSL and API
+
+The project introduces an internal DSL for configuring and executing the semantic model. Key features include:
+
+### API Features
+- **Java-based configuration**:
+  - Sequential action pipelines for streamlined processing.
+  - Modular action chaining, with state preservation for reproducibility.
+- **Configuration compatibility**: Supports JSON/YAML for reproducible setups.
+
+### Parameters
+- Action parameters are passed as a flexible dictionary (`Map<String, Object>`).
+- Configurations can be saved and reused as pipelines or standalone modules.
+
+## Options
+
+To simplify repetitive tasks, **shortcuts (Options)** are provided:
+- **`keepFileCol`**: Preserves the "File" column in the output table.
+- **`convertFileToFolder`**: Converts "File" column content to folder paths.
+
+## File Readers and Writers
+
+### Readers
+- **XML Support**: Added via Jackson's `jackson-databind-xml` package.
+- Generic API allows seamless interaction with XML nodes.
+
+### Writers
+- **HTML Writer**:
+  - Converts tables to valid HTML `<table>` elements.
+  - Includes basic JavaScript and CSS for better styling.
+- Previous writers (CSV, JSON, etc.) remain compatible with enhanced table structures.
+
+## Usage Example: `Main.java` assignment task:
+
+Transform a folder of report files into a single-row table, which is output as HTML.
+
+1. **`vitis-report.xml`**: Extracts the table under `<Resources>` (within `<AreaEstimates>`).
+2. **`decision_tree.yaml`**: Extracts root-level key-value pairs (non-composite) and key-values under the `params` object.
+3. **`profiling.json`**: Extracts the function with the highest execution time and its percentage.
+
+The extracted data is concatenated into a table with:
+- The folder name of the report files as the first column.
+- All extracted data as additional columns.
+- Output generated as a styled HTML table.
+
+___
+
 ## Assignment 1
 
 ### Configuration

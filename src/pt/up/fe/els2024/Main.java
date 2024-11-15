@@ -37,12 +37,8 @@ public class Main {
 
         conf.addTarget("./result", List.of("csv", "html"), "result");
         conf.addTable("vitis")
-                .addColumnToTable("vitis", "DSP48E", "r", "AreaEstimates.Resources.DSP48E", "")
-                .addColumnToTable("vitis", "FF", "r", "AreaEstimates.Resources.FF", "")
-                .addColumnToTable("vitis", "LUT", "r", "AreaEstimates.Resources.LUT", "")
-                .addColumnToTable("vitis", "BRAM_18K", "r", "AreaEstimates.Resources.BRAM_18K", "")
-                .addColumnToTable("vitis", "URAM", "r", "AreaEstimates.Resources.URAM", "");
-
+                .addColumnToTable("vitis", "all", "r", "AreaEstimates.Resources", "");
+//        conf.addAction("at","vitis",Map.of("table","vitis","x",0,"y",0));
         conf.addTable("prof")
                 .addColumnToTable("prof", "functions", "t", "functions", "");
 

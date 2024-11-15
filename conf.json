@@ -1,30 +1,10 @@
 {
   "tables" : [ {
     "columns" : [ {
-      "name" : "DSP48E",
+      "name" : "all",
       "default_" : "",
       "id" : "r",
-      "value" : "AreaEstimates.Resources.DSP48E"
-    }, {
-      "name" : "FF",
-      "default_" : "",
-      "id" : "r",
-      "value" : "AreaEstimates.Resources.FF"
-    }, {
-      "name" : "LUT",
-      "default_" : "",
-      "id" : "r",
-      "value" : "AreaEstimates.Resources.LUT"
-    }, {
-      "name" : "BRAM_18K",
-      "default_" : "",
-      "id" : "r",
-      "value" : "AreaEstimates.Resources.BRAM_18K"
-    }, {
-      "name" : "URAM",
-      "default_" : "",
-      "id" : "r",
-      "value" : "AreaEstimates.Resources.URAM"
+      "value" : "AreaEstimates.Resources"
     } ],
     "id" : "vitis"
   }, {
