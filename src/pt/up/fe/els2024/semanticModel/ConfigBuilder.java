@@ -76,6 +76,10 @@ public class ConfigBuilder {
         serializer.addAction(type, resultId, tableId, columns.get(columnId));
         return this;
     }
+    public ConfigBuilder addAction(String type, String resultId,Map<String,Object>params) {
+        serializer.addAction(type, resultId,params);
+        return this;
+    }
 
     //with options, on a table
     public ConfigBuilder addAction(String type, String resultId, String tableId, String columnId, Map<?, ?> options) {

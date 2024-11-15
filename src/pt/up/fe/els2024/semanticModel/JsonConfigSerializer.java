@@ -60,6 +60,13 @@ public class JsonConfigSerializer implements ConfigSerializer {
     }
 
     @Override
+    public void addAction(String type, String resultId, Map<String, Object> params) {
+        List<Map<String, Object>> actions = getList("actions");
+        actions.add(createAction(type, resultId, params));
+
+    }
+
+    @Override
     public void addOption(String option) {
         var options = getList("options");
         options.add(createOption(option));
@@ -146,6 +153,13 @@ public class JsonConfigSerializer implements ConfigSerializer {
         action.put("type", type);
         action.put("result_id", resultId);
         action.put("params", Map.of("tableList", tableList, "options", options));
+        return action;
+    }
+    private Map<String, Object> createAction(String type, String resultId,Map<String,Object>params) {
+        Map<String, Object> action = new HashMap<>();
+        action.put("type", type);
+        action.put("result_id", resultId);
+        action.put("params", params);
         return action;
     }
 

@@ -1,6 +1,11 @@
 package pt.up.fe.els2024.semanticModel.actions;
 
+import pt.up.fe.els2024.ir.ActionConfig;
 import pt.up.fe.els2024.semanticModel.Table;
+import pt.up.fe.els2024.semanticModel.actions.filter.ColumnTypeFilter;
+
+import java.util.List;
+import java.util.Map;
 
 public class ActionSelect implements Action {
     private final String type = "select";
@@ -33,5 +38,17 @@ public class ActionSelect implements Action {
             }
         }
         return res;
+    }
+
+    public static Action build(ActionConfig actionConfig, Map<String, Table> resultTables) {
+
+        Table table = resultTables.get((String) actionConfig.params().get("table_id"));
+        List<String> columns = (List<String>) actionConfig.params().get("columns");
+
+        if (table == null || columns == null) {
+            return null;
+        }
+        return new ActionSelect(new ActionSelectParams(table,columns));
+
     }
 }

@@ -52,6 +52,12 @@ public class YamlConfigSerializer implements ConfigSerializer {
     }
 
     @Override
+    public void addAction(String type, String resultId, Map<String, Object> params) {
+        getList("actions").add(createAction(type, resultId, params));
+
+    }
+
+    @Override
     public void addOption(String option) {
         getList("options").add(createOption(option));
     }
@@ -109,6 +115,9 @@ public class YamlConfigSerializer implements ConfigSerializer {
         return Map.of("type", type, "result_id", resultId, "params", Map.of("table_id", tableId, "column", column));
     }
 
+    private Map<String, Object> createAction(String type, String resultId, Map<String,Object>params) {
+        return Map.of("type", type, "result_id", resultId, "params", params);
+    }
     // with options, one table
     private Map<String, Object> createAction(String type, String resultId, String tableId, String column, Map<?, ?> options) {
         return Map.of("type", type, "result_id", resultId, "params", Map.of("table_id", tableId, "column", column, "options", options));

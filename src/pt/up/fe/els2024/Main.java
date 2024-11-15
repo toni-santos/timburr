@@ -45,6 +45,9 @@ public class Main {
         conf.addTable("prof")
                 .addColumnToTable("prof", "functions", "t", "functions", "");
 
+        /// conf.addAction("read","dt",);
+        //conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
+
         conf.keepFileCol();
 //        conf.convertFileToFolder();
         conf.build("conf",false);
@@ -68,7 +71,7 @@ public class Main {
         conf.addTable("dt3")
                 .addColumnToTable("dt3", "CCP Alpha", "ccp", "params.ccp_alpha", "");
 
-        conf.addAction("join", "min_join", List.of("dt1","dt2","dt3"), Map.of("saveTable",true, "filename","concat123", "filetype","csv"));
+        //conf.addAction("join", "min_join", List.of("dt1","dt2","dt3"), Map.of("saveTable",true, "filename","concat123", "filetype","csv"));
 //        conf.keepFileCol();
 //        conf.convertFileToFolder();
         conf.build("conf",false);
