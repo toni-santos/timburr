@@ -24,7 +24,8 @@ public abstract class JacksonReader implements Reader {
         for (var obj : jsonRows) {
             rows.add(jsonToTable(obj));
         }
-        var res = Table.union(rows);
+        // TODO: look at this
+        var res = Table.concat(rows,0);
         if (res == null){
            res = new Table();
            res.addColumn("",rows);

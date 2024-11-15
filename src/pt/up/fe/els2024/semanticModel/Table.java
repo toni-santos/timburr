@@ -43,17 +43,21 @@ public class Table {
     }
 
     public void removeColumn(String name) {
-        if(!m.containsKey(name)){return;}
+        if (!m.containsKey(name)) {
+            return;
+        }
         m.remove(name);
         colInfo.remove(name);
     }
 
-    public void renameColumn(String oldName, String newName){
-        if(!m.containsKey(oldName)){return;}
+    public void renameColumn(String oldName, String newName) {
+        if (!m.containsKey(oldName)) {
+            return;
+        }
 
-        List<Object> data =getColumn(oldName);
+        List<Object> data = getColumn(oldName);
         removeColumn(oldName);
-        addColumn(newName,data);
+        addColumn(newName, data);
 
     }
 
@@ -143,7 +147,20 @@ public class Table {
         }
         return Table.fromMap(dataMap);
     }
-    public Table concat(Table other, int otherId ,int axis) {
+
+    public static Table concat(List<Table> tables, int axis) {
+        if (tables.isEmpty()) {
+            return new Table();
+        }
+        Table result = tables.get(0);
+        for (int i = 1; i < tables.size(); i++) {
+            result = result.concat(tables.get(i), i, axis);
+            if (result == null) return null;
+        }
+        return result;
+    }
+
+    public Table concat(Table other, int otherId, int axis) {
         if (axis == 1) { // Horizontal concatenation
             // Ensure both tables have the same number of rows
             List<List<Object>> thisMatrix = this.getMatrix();
@@ -165,17 +182,40 @@ public class Table {
 
         } else if (axis == 0) { // Vertical concatenation
             // Ensure both tables have the same columns
-            if (!this.getHeader().equals(other.getHeader())) {
-                System.out.println("Tables have different columns; cannot concatenate vertically.");
-                return null;
-            }
-
+            // if (!this.getHeader().equals(other.getHeader())) {
+            //     System.out.println("Tables have different columns; cannot concatenate vertically.");
+            //     return null;
+            // }
             // Prepare columns and data for the new table
             Map<String, List<Object>> newTableData = new HashMap<>();
+            int thisRows = 0;
             for (String col : this.getHeader()) {
                 List<Object> newColumn = new ArrayList<>(this.m.get(col));
+                thisRows = Math.max(thisRows,newColumn.size());
                 newColumn.addAll(other.m.get(col));
                 newTableData.put(col, newColumn);
+            }
+            for(String col: other.getHeader()){
+                if(!newTableData.containsKey(col)){
+                    List<Object> newColumn = new ArrayList<>();
+                    var colData = other.getColumn(col);
+                    if(colData.isEmpty()){
+                        continue;
+                    }
+                    for (int i = 0; i < thisRows; i++){
+                        if (colData.getFirst() instanceof Number){
+                            newColumn.add(0);
+                        }else if(colData.getFirst() instanceof String){
+                            newColumn.add("");
+                        }else if(colData.getFirst() instanceof Table){
+                            newColumn.add(new Table());
+                        }else {
+                            newColumn.add(null);
+                        }
+                    }
+                    newColumn.addAll(other.getColumn(col));
+                    newTableData.put(col, newColumn);
+                }
             }
 
             return Table.fromMap(newTableData);

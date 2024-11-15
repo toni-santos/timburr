@@ -95,7 +95,13 @@ public class Main {
 
          conf.addAction("at","prof2",Map.of("table","prof1","x",0,"y",0));
          // TODO: the list of Table:class will be transformed into string, then in comparison cannot use Table.class
-         conf.addAction("filter","prof",Map.of("table","prof2","keep",List.of(Table.class),"reverse",true));
+        boolean keep =false;
+        if(keep) {
+            conf.addAction("filter", "prof", Map.of("table", "prof2", "keep", List.of(Table.class), "reverse",!keep));
+        }
+        else {
+            conf.addAction("filter", "prof", Map.of("table", "prof2", "keep", List.of(Table.class), "reverse",!keep));
+        }
          // conf.addAction("select","prof1",Map.of("table","prof2","columns",List.of("")));
 
 //        conf.convertFileToFolder();

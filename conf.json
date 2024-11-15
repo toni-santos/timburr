@@ -17,16 +17,16 @@
     "type" : "at",
     "params" : {
       "x" : 0,
-      "table" : "prof1",
-      "y" : 0
+      "y" : 0,
+      "table" : "prof1"
     }
   }, {
     "result_id" : "prof",
     "type" : "filter",
     "params" : {
-      "table" : "prof2",
+      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ],
       "reverse" : true,
-      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ]
+      "table" : "prof2"
     }
   } ],
   "targets" : [ {
