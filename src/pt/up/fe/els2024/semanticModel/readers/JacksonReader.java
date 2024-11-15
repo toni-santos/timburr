@@ -24,7 +24,12 @@ public abstract class JacksonReader implements Reader {
         for (var obj : jsonRows) {
             rows.add(jsonToTable(obj));
         }
-        return Table.union(rows);
+        var res = Table.union(rows);
+        if (res == null){
+           res = new Table();
+           res.addColumn("",rows);
+        }
+        return res;
     }
 
     public List<JsonNode> locateRows(String content, String location) {
