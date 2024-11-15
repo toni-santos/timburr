@@ -1,2 +1,2 @@
-dsp48e,ff,bram 18k,n features ,lut,time%,params,uram,n classes ,meta,name,max features ,n outputs 
-"""1""","""64""","""0""",16,"""145""",99.39,pt.up.fe.els2024.semanticModel.Table@34f5090e,"""0""",2,"""decision-tree-1""","""matrix_mulv3_tdtdptd""",16,1
+dsp48e,ff,criterion,ccp alpha,n features ,max depth,min samples split,min weight fraction leaf,random state,folder,min samples leaf,n classes ,max leaf nodes,max features ,n outputs ,bram 18k,min impurity split,lut,min impurity decrease,time%,splitter,uram,max features,meta,class weight,name
+"""1""","""64""","""gini""",0,16,null,2,0,null,./src/resources/source_files/assignment_2,1,2,null,16,1,"""0""",null,"""145""",0,99.39,"""best""","""0""",null,"""decision-tree-1""",null,"""matrix_mulv3_tdtdptd"""
