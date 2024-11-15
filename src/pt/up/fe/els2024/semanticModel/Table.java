@@ -69,7 +69,7 @@ public class Table {
         return this.m.get(columnName);
     }
 
-    public Class<?> getColType(String column) {
+    public Class getColType(String column) {
         return this.colInfo.get(column).type;
     }
 
@@ -136,8 +136,8 @@ public class Table {
         return res;
     }
 
-    public static Table tableFromColumns(List<String> names, List<List<String>> columns) {
-        LinkedHashMap<String, List<String>> dataMap = new LinkedHashMap<>();
+    public static Table tableFromColumns(List<String> names, List<List<Object>> columns) {
+        LinkedHashMap<String, List<Object>> dataMap = new LinkedHashMap<>();
         for (int nameIdx = 0; nameIdx < names.size(); nameIdx++) {
             dataMap.put(names.get(nameIdx), columns.get(nameIdx));
         }

@@ -169,8 +169,7 @@ public class TablesRunner extends Runner {
             }
 
 
-            // TODO: Go to previous commit where tableFromCOlumns exists and figure it out
-            // result_tables.put(table.getId(), Table.tableFromColumns(names, columns));
+            result_tables.put(table.getId(), Table.tableFromColumns(names, columns));
         }
         return result_tables;
     }

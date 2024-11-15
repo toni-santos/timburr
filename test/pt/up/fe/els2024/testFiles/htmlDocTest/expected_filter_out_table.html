@@ -1,0 +1,166 @@
+<html>
+  <head>
+    <title>Table HTML</title>
+  </head>
+  <body>
+    <main>
+      <table>
+        <thead>
+          <tr>
+            <th>Location</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Valpaços</td>
+          </tr>
+          <tr>
+            <td>Porto</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+    <style>main {
+    display: flex;
+    flex-direction:column;
+    justify-content:center;
+    width: 100%;
+
+}
+main > * {
+    align-self:center;
+}
+main :first-child {
+    margin-left: auto;
+}
+
+main :last-child {
+    margin-right: auto;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 0.9em;
+    font-family: sans-serif;
+    min-width: 400px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+
+table td.selected-col {
+    background-color: #003333;
+}
+
+table thead tr {
+    background-color: #009879;
+    color: #ffffff;
+    text-align: left;
+}
+
+table td:hover table {
+    background-color: white;
+}
+table td:hover {
+    background-color: #00ddaa;
+    color: #ffffff;
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+}
+
+table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+table tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+table tbody tr:last-of-type {
+    border-bottom: 2px solid #009879;
+}
+
+table td.selected-col, table tbody tr.selected-row {
+    font-weight: bold;
+    color: #009879;
+    background-color: #FFFFE0;
+}</style>
+    <script>// TODO: Update the script to run for each table
+function makeReactiveTable(tableElement) {
+    const f = () => {
+        const state = {
+            selectedRow: null,
+            selectedCol: null,
+        }
+        const ths = tableElement.querySelectorAll(":scope > thead > tr > th");
+        const trs = tableElement.querySelectorAll(":scope > tbody > tr");
+
+        function unSelectRow() {
+            state.selectedRow.classList.remove("selected-row");
+            state.selectedRow = null;
+        }
+
+        function selectRow(row) {
+            state.selectedRow = row;
+            state.selectedRow.classList.add("selected-row");
+        }
+
+        for (const tr of trs) {
+            tr.addEventListener("click", (e) => {
+                debugger;
+                let toggling = false;
+                if (state.selectedRow) {
+                    toggling = state.selectedRow === tr;
+                    unSelectRow();
+                }
+                if (!toggling) {
+                    selectRow(tr);
+                }
+                e.stopPropagation();
+            })
+        }
+
+        function unSelectCol() {
+            for (const tr of trs) {
+                tr.children.item(state.selectedCol).classList.remove("selected-col");
+            }
+            state.selectedCol = null;
+        }
+
+        function selectCol(colNumber) {
+            state.selectedCol = colNumber;
+            for (const tr of trs) {
+                tr.children.item(state.selectedCol).classList.add("selected-col");
+            }
+        }
+
+        for (const th of ths) {
+            th.addEventListener("click", (e) => {
+                debugger;
+                let oldSelected = state.selectedCol;
+                if (oldSelected !== null) {
+                    unSelectCol();
+                }
+                if (th.cellIndex !== oldSelected) {
+                    selectCol(th.cellIndex);
+                }
+                e.stopPropagation();
+            });
+        }
+    }
+    f();
+}
+function main(){
+    const tables = document.querySelectorAll("table");
+    debugger
+    for (const table of tables){
+        makeReactiveTable(table);
+    }
+}
+
+main();</script>
+  </body>
+</html>

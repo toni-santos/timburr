@@ -1,58 +1,57 @@
 {
   "tables" : [ {
     "columns" : [ {
-      "name" : "CCP Alpha",
+      "name" : "DSP48E",
       "default_" : "",
-      "id" : "ccp",
-      "value" : "params.ccp_alpha"
+      "id" : "r",
+      "value" : "AreaEstimates.Resources.DSP48E"
     }, {
-      "name" : "Min Samples Split",
+      "name" : "FF",
       "default_" : "",
-      "id" : "split",
-      "value" : "params.min_samples_split"
+      "id" : "r",
+      "value" : "AreaEstimates.Resources.FF"
+    }, {
+      "name" : "LUT",
+      "default_" : "",
+      "id" : "r",
+      "value" : "AreaEstimates.Resources.LUT"
+    }, {
+      "name" : "BRAM_18K",
+      "default_" : "",
+      "id" : "r",
+      "value" : "AreaEstimates.Resources.BRAM_18K"
+    }, {
+      "name" : "URAM",
+      "default_" : "",
+      "id" : "r",
+      "value" : "AreaEstimates.Resources.URAM"
     } ],
-    "id" : "dt1"
+    "id" : "vitis"
   }, {
     "columns" : [ {
-      "name" : "Splitter",
+      "name" : "functions",
       "default_" : "",
-      "id" : "splitter",
-      "value" : "params.splitter"
-    }, {
-      "name" : "Min Samples Split",
-      "default_" : "",
-      "id" : "split",
-      "value" : "params.min_samples_split"
+      "id" : "t",
+      "value" : "functions"
     } ],
-    "id" : "dt2"
-  }, {
-    "columns" : [ {
-      "name" : "CCP Alpha",
-      "default_" : "",
-      "id" : "ccp",
-      "value" : "params.ccp_alpha"
-    } ],
-    "id" : "dt3"
+    "id" : "prof"
   } ],
   "sources" : [ {
-    "path" : "./src/resources/source_files/assignment_1",
-    "ids" : [ "dt1", "dt2", "dt3" ]
+    "path" : "./src/resources/source_files/assignment_2/vitis-report.xml",
+    "ids" : [ "vitis" ]
+  }, {
+    "path" : "./src/resources/source_files/assignment_2/decision_tree.yaml",
+    "ids" : [ "dt" ]
+  }, {
+    "path" : "./src/resources/source_files/assignment_2/profiling.json",
+    "ids" : [ "prof" ]
   } ],
-  "actions" : [ {
-    "result_id" : "min_join",
-    "type" : "join",
-    "params" : {
-      "tableList" : [ "dt1", "dt2", "dt3" ],
-      "options" : {
-        "saveTable" : true,
-        "filetype" : "csv",
-        "filename" : "concat123"
-      }
-    }
+  "options" : [ {
+    "keepFileCol" : true
   } ],
   "targets" : [ {
     "path" : "./result",
     "extensions" : [ "csv", "html" ],
-    "id" : "dt1"
+    "id" : "prof"
   } ]
 }
