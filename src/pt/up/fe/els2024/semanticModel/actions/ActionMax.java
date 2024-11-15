@@ -3,6 +3,7 @@ package pt.up.fe.els2024.semanticModel.actions;
 import pt.up.fe.els2024.ir.ActionConfig;
 import pt.up.fe.els2024.semanticModel.Table;
 
+import java.awt.geom.QuadCurve2D;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -24,7 +25,12 @@ public class ActionMax implements Action {
         var column = this.params.table().getColumn(this.params.column()).stream()
                 .map(value -> {
                     try {
-                        double doubleValue = (double) value;
+                        double doubleValue = 0;
+                        if (value instanceof String) {
+                            doubleValue = Double.parseDouble((String) value);
+                        }else{
+                           doubleValue = (double) value;
+                        }
                         return doubleValue == Math.floor(doubleValue) ? (double) ((int) doubleValue) : doubleValue;
                     } catch (NumberFormatException e) {
                         throw new IllegalArgumentException("Invalid numeric value: " + value);

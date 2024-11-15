@@ -260,4 +260,15 @@ public class WriterHTMLDocTest {
             System.err.printf("Don't know how to read table from %s", source);
         }
     }
+    @Test
+    public void test_a() throws IOException {
+        var source = Path.of("test/pt/up/fe/els2024/testFiles/a.yaml");
+        Reader r = getReaderFromSource(source.toString());
+        if (r != null) {
+            Table t = r.read(Files.readString(source), "");
+            test(t, HTMLDOCWriterFactory.prettyHTMLDoc());
+        } else {
+            System.err.printf("Don't know how to read table from %s", source);
+        }
+    }
 }

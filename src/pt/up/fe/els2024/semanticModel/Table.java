@@ -210,7 +210,7 @@ public class Table {
                         }else if(colData.getFirst() instanceof Table){
                             newColumn.add(new Table());
                         }else {
-                            newColumn.add(null);
+                            newColumn.add("nan");
                         }
                     }
                     newColumn.addAll(other.getColumn(col));

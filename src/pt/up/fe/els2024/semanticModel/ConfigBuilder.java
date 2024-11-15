@@ -88,8 +88,6 @@ public class ConfigBuilder {
         }
         Map<String, String> columns = tables.get(tableId);
         if (!columns.containsKey(columnId)) {
-            if (!columns.containsValue(columnId))
-                throw new IllegalArgumentException("Column with id '" + columnId + "' does not exist in table '" + tableId + "'.");
             serializer.addAction(type, resultId, tableId, columnId, options);
             return this;
         }
@@ -101,9 +99,7 @@ public class ConfigBuilder {
     public ConfigBuilder addAction(String type, String resultId, List<String> tableIds, Map<?, ?> options) {
         List<String> ids = new ArrayList<>();
         for (String tableId : tableIds) {
-            if (!tables.containsKey(tableId))
-                throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
-            else ids.add(tableId);
+            ids.add(tableId);
 
         }
         serializer.addAction(type, resultId, ids, options);

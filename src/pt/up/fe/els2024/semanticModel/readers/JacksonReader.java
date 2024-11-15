@@ -25,10 +25,10 @@ public abstract class JacksonReader implements Reader {
             rows.add(jsonToTable(obj));
         }
         // TODO: look at this
-        var res = Table.concat(rows,0);
-        if (res == null){
-           res = new Table();
-           res.addColumn("",rows);
+        var res = Table.concat(rows, 0);
+        if (res == null) {
+            res = new Table();
+            res.addColumn("", rows);
         }
         return res;
     }
@@ -55,7 +55,25 @@ public abstract class JacksonReader implements Reader {
         return getRows(root, location);
     }
 
+    private Object convertJson(JsonNode json) {
+        if (json.isArray()) {
+            var jsonArray = (ArrayNode) json;
+            List<Object> data = new LinkedList<>();
+            for (int i = 0; i < jsonArray.size(); i++) {
+                data.add(convertJson(jsonArray.get(i)));
+            }
+            var array = new Table();
+            array.addColumn("", data);
+            return array;
+        } else if (json.isObject()) {
+            return jsonToTable(json);
+        } else {
+            return json.toString();
+        }
+    }
+
     private Table jsonToTable(JsonNode json) {
+
         Map<String, List<Object>> map = new HashMap<>();
         for (Iterator<Map.Entry<String, JsonNode>> it = json.fields(); it.hasNext(); ) {
             var keyVal = it.next();
@@ -63,8 +81,10 @@ public abstract class JacksonReader implements Reader {
             Object converted;
             if (value.isObject()) {
                 converted = jsonToTable(value);
+            } else if (value.isArray()) {
+                converted = convertJson(value);
             } else {
-                converted = value.toString();
+                converted = convertJson(value);
             }
             String key = keyVal.getKey();
             map.put(key, List.of(converted));

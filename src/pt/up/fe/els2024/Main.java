@@ -18,7 +18,7 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
 
-        boolean TESTING =true;
+        boolean TESTING =false;
 
         if (TESTING) {
             experiment();
@@ -35,7 +35,7 @@ public class Main {
         conf.addSource("./src/resources/source_files/assignment_2/decision_tree.yaml", "dt");
         conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
 
-        conf.addTarget("./result", List.of("csv", "html"), "prof");
+        conf.addTarget("./result", List.of("csv", "html"), "result");
         conf.addTable("vitis")
                 .addColumnToTable("vitis", "DSP48E", "r", "AreaEstimates.Resources.DSP48E", "")
                 .addColumnToTable("vitis", "FF", "r", "AreaEstimates.Resources.FF", "")
@@ -46,8 +46,23 @@ public class Main {
         conf.addTable("prof")
                 .addColumnToTable("prof", "functions", "t", "functions", "");
 
+        conf.addTable("dt")
+                .addColumnToTable("dt", "Hello", "x", "", "");
+        conf.addAction("at","dt",Map.of("table","dt","x",0,"y",0));
+
+        conf.addAction("select","params",Map.of("table","dt","columns",List.of("params")));
+        conf.addAction("filter", "dtFiltered", Map.of("table", "dt", "keep", List.of(Table.class), "reverse",true));
+
+
+        conf.addAction("at","prof",Map.of("table","prof","x",0,"y",0));
+        // TODO: the list of Table:class will be transformed into string, then in comparison cannot use Table.class
+        conf.addAction("filter", "prof", Map.of("table", "prof", "keep", List.of(Table.class), "reverse",true));
+        conf.addAction("max","prof","prof","time%",Map.of("saveRow",true));
+        conf.addAction("select","prof",Map.of("table","prof","columns",List.of("name","time%")));
+
+        conf.addAction("join","result",List.of("vitis","prof","params","dtFiltered"),Map.of("saveTable",true, "filename","concat12", "filetype","csv"));
         /// conf.addAction("read","dt",);
-        conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
+        //conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
 
         conf.keepFileCol();
 //        conf.convertFileToFolder();
@@ -83,26 +98,21 @@ public class Main {
 
         var conf = ConfigBuilder.exportAs("json");
 
-        conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof1");
+        conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
 
         conf.addTarget("./result", List.of("csv", "html"), "prof");
 
-        conf.addTable("prof1")
-                .addColumnToTable("prof1", "functions", "t", "functions", "");
+        conf.addTable("prof")
+                .addColumnToTable("prof", "functions", "t", "functions", "");
 
         /// conf.addAction("read","dt",);
         // conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
 
-         conf.addAction("at","prof2",Map.of("table","prof1","x",0,"y",0));
+         conf.addAction("at","prof",Map.of("table","prof","x",0,"y",0));
          // TODO: the list of Table:class will be transformed into string, then in comparison cannot use Table.class
-        boolean keep =false;
-        if(keep) {
-            conf.addAction("filter", "prof", Map.of("table", "prof2", "keep", List.of(Table.class), "reverse",!keep));
-        }
-        else {
-            conf.addAction("filter", "prof", Map.of("table", "prof2", "keep", List.of(Table.class), "reverse",!keep));
-        }
-         // conf.addAction("select","prof1",Map.of("table","prof2","columns",List.of("")));
+            conf.addAction("filter", "prof", Map.of("table", "prof", "keep", List.of(Table.class), "reverse",true));
+            conf.addAction("max","prof","prof","time%",Map.of("saveRow",true));
+         conf.addAction("select","prof",Map.of("table","prof","columns",List.of("name","time%")));
 
 //        conf.convertFileToFolder();
         conf.build("conf",false);

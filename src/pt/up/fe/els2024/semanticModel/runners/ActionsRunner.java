@@ -17,10 +17,10 @@ public class ActionsRunner extends Runner {
     public Map<String, Table> run(List<ActionConfig> actions, Map<String, Table> result_tables) {
         for (var actionConfig: actions) {
             // Setup
-            result_tables.put(actionConfig.result_id(), new Table());
             // Run the action
             Action action = configToAction(actionConfig, result_tables);
             if (action == null) {
+                result_tables.put(actionConfig.result_id(), new Table());
                 System.out.println("Error - invalid action params");
                 continue;
             }

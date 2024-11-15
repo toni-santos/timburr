@@ -1,6 +1,2 @@
-seconds,calls,name,time%,file
-0.01,,"""__chkstk_ms""",0.61,./src/resources/source_files/assignment_2/profiling.json
-0.0,9,"""copy_alloc_d""",0.0,./src/resources/source_files/assignment_2/profiling.json
-1.62,8,"""matrix_mulv3_tdtdptd""",99.39,./src/resources/source_files/assignment_2/profiling.json
-0.0,19,"""new_array_helper_d""",0.0,./src/resources/source_files/assignment_2/profiling.json
-0.0,9,"""zeros_d2""",0.0,./src/resources/source_files/assignment_2/profiling.json
+dsp48e,ff,bram 18k,n features ,lut,time%,params,uram,n classes ,meta,name,max features ,n outputs ,file 4,file
+"""1""","""64""","""0""",16,"""145""",99.39,pt.up.fe.els2024.semanticModel.Table@34f5090e,"""0""",2,"""decision-tree-1""","""matrix_mulv3_tdtdptd""",16,1,./src/resources/source_files/assignment_2/decision_tree.yaml,./src/resources/source_files/assignment_2/vitis-report.xml
