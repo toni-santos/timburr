@@ -13,12 +13,19 @@
     "ids" : [ "prof" ]
   } ],
   "actions" : [ {
-    "result_id" : "prof1",
+    "result_id" : "prof2",
     "type" : "at",
     "params" : {
-      "y" : 0,
       "x" : 0,
+      "y" : 0,
       "table" : "prof"
+    }
+  }, {
+    "result_id" : "prof1",
+    "type" : "select",
+    "params" : {
+      "columns" : [ "" ],
+      "table" : "prof2"
     }
   } ],
   "targets" : [ {

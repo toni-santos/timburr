@@ -42,7 +42,7 @@ public class ActionSelect implements Action {
 
     public static Action build(ActionConfig actionConfig, Map<String, Table> resultTables) {
 
-        Table table = resultTables.get((String) actionConfig.params().get("table_id"));
+        Table table = resultTables.get((String) actionConfig.params().get("table"));
         List<String> columns = (List<String>) actionConfig.params().get("columns");
 
         if (table == null || columns == null) {

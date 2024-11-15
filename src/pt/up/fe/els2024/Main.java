@@ -92,7 +92,8 @@ public class Main {
 
         /// conf.addAction("read","dt",);
         // conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
-         conf.addAction("at","prof1",Map.of("table","prof","x",0,"y",0));
+         conf.addAction("at","prof2",Map.of("table","prof","x",0,"y",0));
+         conf.addAction("select","prof1",Map.of("table","prof2","columns",List.of("")));
 
 //        conf.convertFileToFolder();
         conf.build("conf",false);
