@@ -6,31 +6,32 @@
       "id" : "t",
       "value" : "functions"
     } ],
-    "id" : "prof"
+    "id" : "prof1"
   } ],
   "sources" : [ {
     "path" : "./src/resources/source_files/assignment_2/profiling.json",
-    "ids" : [ "prof" ]
+    "ids" : [ "prof1" ]
   } ],
   "actions" : [ {
     "result_id" : "prof2",
     "type" : "at",
     "params" : {
       "x" : 0,
-      "y" : 0,
-      "table" : "prof"
+      "table" : "prof1",
+      "y" : 0
     }
   }, {
-    "result_id" : "prof1",
-    "type" : "select",
+    "result_id" : "prof",
+    "type" : "filter",
     "params" : {
-      "columns" : [ "" ],
-      "table" : "prof2"
+      "table" : "prof2",
+      "reverse" : true,
+      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ]
     }
   } ],
   "targets" : [ {
     "path" : "./result",
     "extensions" : [ "csv", "html" ],
-    "id" : "prof1"
+    "id" : "prof"
   } ]
 }

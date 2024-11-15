@@ -17,7 +17,7 @@ public class ColumnTypeFilter implements FilterPredicate {
         var res = new Table();
 
         for (var colName : t.getHeader()){
-            boolean condition  = this.keep.contains(t.getColType(colName));
+            boolean condition  = this.keep.contains(t.getColType(colName).getName());
             if (reverse){
                 condition = !condition;
             }

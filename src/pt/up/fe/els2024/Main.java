@@ -83,17 +83,20 @@ public class Main {
 
         var conf = ConfigBuilder.exportAs("json");
 
-        conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
+        conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof1");
 
-        conf.addTarget("./result", List.of("csv", "html"), "prof1");
+        conf.addTarget("./result", List.of("csv", "html"), "prof");
 
-        conf.addTable("prof")
-                .addColumnToTable("prof", "functions", "t", "functions", "");
+        conf.addTable("prof1")
+                .addColumnToTable("prof1", "functions", "t", "functions", "");
 
         /// conf.addAction("read","dt",);
         // conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
-         conf.addAction("at","prof2",Map.of("table","prof","x",0,"y",0));
-         conf.addAction("select","prof1",Map.of("table","prof2","columns",List.of("")));
+
+         conf.addAction("at","prof2",Map.of("table","prof1","x",0,"y",0));
+         // TODO: the list of Table:class will be transformed into string, then in comparison cannot use Table.class
+         conf.addAction("filter","prof",Map.of("table","prof2","keep",List.of(Table.class),"reverse",true));
+         // conf.addAction("select","prof1",Map.of("table","prof2","columns",List.of("")));
 
 //        conf.convertFileToFolder();
         conf.build("conf",false);
