@@ -2,6 +2,9 @@ package pt.up.fe.els2024;
 
 import org.junit.Test;
 import pt.up.fe.els2024.semanticModel.Table;
+import pt.up.fe.els2024.semanticModel.actions.*;
+import pt.up.fe.els2024.semanticModel.actions.filter.ColumnTypeFilter;
+import pt.up.fe.els2024.semanticModel.actions.filter.FilterPredicate;
 import pt.up.fe.els2024.semanticModel.readers.JSONReader;
 import pt.up.fe.els2024.semanticModel.readers.Reader;
 import pt.up.fe.els2024.semanticModel.readers.YAMLReader;
@@ -162,5 +165,44 @@ public class WriterHTMLDocTest {
     @Test
     public void pretty_html_linked_doc_alice_table() throws IOException {
         test(aliceTable(), HTMLDOCWriterFactory.prettyHTMLDocLink());
+    }
+    @Test
+    public void filter_out_table() throws IOException {
+
+        Table t1 = new Table();
+        t1.addColumn("Name", List.of("Afonso", "Laura"));
+        t1.addColumn("Age", List.of("30", "19"));
+
+        Table t2 = new Table();
+        t2.addColumn("Name", List.of("Martim", "Lara"));
+        t2.addColumn("Age", List.of("22", "22"));
+
+        Table tts = new Table();
+        tts.addColumn("Users", List.of(t1, t2));
+        tts.addColumn("Location",List.of("Valpaços","Porto"));
+
+        FilterPredicate predicate  = new ColumnTypeFilter(List.of(Table.class),true);
+        Action a = new ActionFilter(new ActionFilterParams(tts,predicate));
+        Table result = a.run();
+        test(result, HTMLDOCWriterFactory.prettyHTMLDoc());
+    }
+    @Test
+    public void select_from_table() throws IOException {
+
+        Table t1 = new Table();
+        t1.addColumn("Name", List.of("Afonso", "Laura"));
+        t1.addColumn("Age", List.of("30", "19"));
+        t1.addColumn("Sex", List.of("M", "F"));
+
+        Table t2 = new Table();
+        t2.addColumn("Name", List.of("Martim", "Lara"));
+        t2.addColumn("Age", List.of("22", "22"));
+        t2.addColumn("Sex", List.of("M", "F"));
+
+        Table tts = Table.union(List.of(t1,t2));
+
+        Action a = new ActionSelect(new ActionSelectParams(tts,List.of("Name","Sex")));
+        Table result = a.run();
+        test(result, HTMLDOCWriterFactory.prettyHTMLDoc());
     }
 }
