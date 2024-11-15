@@ -18,10 +18,11 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
 
-        boolean TESTING =false;
+        boolean TESTING =true;
 
         if (TESTING) {
-            testing();
+            experiment();
+            // testing();
         } else {
             ex1();
         }
@@ -46,7 +47,7 @@ public class Main {
                 .addColumnToTable("prof", "functions", "t", "functions", "");
 
         /// conf.addAction("read","dt",);
-        //conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
+        conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
 
         conf.keepFileCol();
 //        conf.convertFileToFolder();
@@ -78,14 +79,24 @@ public class Main {
         conf.run();
     }
 
-    public static void experiment() {
+    public static void experiment() throws IOException {
 
-        var t = new Table();
-        t.addColumn("id", List.of(1, 2, 3));
+        var conf = ConfigBuilder.exportAs("json");
 
-        var s = new Table();
-        s.addColumn("id", List.of(4, 5, 6));
-        var u = Table.union(List.of(t, s));
+        conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
+
+        conf.addTarget("./result", List.of("csv", "html"), "prof1");
+
+        conf.addTable("prof")
+                .addColumnToTable("prof", "functions", "t", "functions", "");
+
+        /// conf.addAction("read","dt",);
+        // conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
+         conf.addAction("at","prof1",Map.of("table","prof","x",0,"y",0));
+
+//        conf.convertFileToFolder();
+        conf.build("conf",false);
+        conf.run();
 
     }
 

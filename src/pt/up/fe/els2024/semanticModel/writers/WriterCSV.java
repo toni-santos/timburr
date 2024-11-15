@@ -20,7 +20,8 @@ public class WriterCSV implements Writer {
         List<String> formattedHeader = new ArrayList<>();
         for (String colName : rawHeader) {
             String formattedName = colName.replace("_", " ").toLowerCase();
-            formattedName = capitalizeEachWord(formattedName);
+            // TODO: ESTA função seguinte tem um bug para titulos vazios
+            //formattedName = capitalizeEachWord(formattedName);
             formattedHeader.add(formattedName);
         }
         return formattedHeader;

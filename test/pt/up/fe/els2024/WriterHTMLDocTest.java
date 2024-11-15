@@ -140,6 +140,7 @@ public class WriterHTMLDocTest {
         }
 
     }
+
     @Test
     public void pretty_alice_root_table() throws IOException {
 
@@ -166,6 +167,7 @@ public class WriterHTMLDocTest {
     public void pretty_html_linked_doc_alice_table() throws IOException {
         test(aliceTable(), HTMLDOCWriterFactory.prettyHTMLDocLink());
     }
+
     @Test
     public void filter_out_table() throws IOException {
 
@@ -179,13 +181,14 @@ public class WriterHTMLDocTest {
 
         Table tts = new Table();
         tts.addColumn("Users", List.of(t1, t2));
-        tts.addColumn("Location",List.of("Valpaços","Porto"));
+        tts.addColumn("Location", List.of("Valpaços", "Porto"));
 
-        FilterPredicate predicate  = new ColumnTypeFilter(List.of(Table.class),true);
-        Action a = new ActionFilter(new ActionFilterParams(tts,predicate));
+        FilterPredicate predicate = new ColumnTypeFilter(List.of(Table.class), true);
+        Action a = new ActionFilter(new ActionFilterParams(tts, predicate));
         Table result = a.run();
         test(result, HTMLDOCWriterFactory.prettyHTMLDoc());
     }
+
     @Test
     public void select_from_table() throws IOException {
 
@@ -199,10 +202,62 @@ public class WriterHTMLDocTest {
         t2.addColumn("Age", List.of("22", "22"));
         t2.addColumn("Sex", List.of("M", "F"));
 
-        Table tts = Table.union(List.of(t1,t2));
+        Table tts = Table.union(List.of(t1, t2));
 
-        Action a = new ActionSelect(new ActionSelectParams(tts,List.of("Name","Sex")));
+        Action a = new ActionSelect(new ActionSelectParams(tts, List.of("Name", "Sex")));
         Table result = a.run();
         test(result, HTMLDOCWriterFactory.prettyHTMLDoc());
+    }
+
+    @Test
+    public void at_from_table_object() throws IOException {
+
+        Table t1 = new Table();
+        t1.addColumn("Name", List.of("Afonso", "Laura"));
+        t1.addColumn("Age", List.of("30", "19"));
+
+        Table t2 = new Table();
+        t2.addColumn("Name", List.of("Martim", "Lara"));
+        t2.addColumn("Age", List.of("22", "22"));
+
+        Table tts = new Table();
+        tts.addColumn("Users", List.of(t1, t2));
+        tts.addColumn("Location", List.of("Valpaços", "Porto"));
+
+        Action a = new ActionAt(new ActionAtParams(tts, 0, 1));
+        Table result = a.run();
+        test(result, HTMLDOCWriterFactory.prettyHTMLDoc());
+    }
+
+    @Test
+    public void at_from_table_simple() throws IOException {
+
+        Table t1 = new Table();
+        t1.addColumn("Name", List.of("Afonso", "Laura"));
+        t1.addColumn("Age", List.of("30", "19"));
+
+        Table t2 = new Table();
+        t2.addColumn("Name", List.of("Martim", "Lara"));
+        t2.addColumn("Age", List.of("22", "22"));
+
+        Table tts = new Table();
+        tts.addColumn("Users", List.of(t1, t2));
+        tts.addColumn("Location", List.of("Valpaços", "Porto"));
+
+        Action a = new ActionAt(new ActionAtParams(tts, 1, 0));
+        Table result = a.run();
+        test(result, HTMLDOCWriterFactory.prettyHTMLDoc());
+    }
+
+    @Test
+    public void profiling_function_should_merge() throws IOException {
+        var source = Path.of("test/pt/up/fe/els2024/testFiles/profiling.json");
+        Reader r = getReaderFromSource(source.toString());
+        if (r != null) {
+            Table t = r.read(Files.readString(source), "/functions");
+            test(t, HTMLDOCWriterFactory.prettyHTMLDoc());
+        } else {
+            System.err.printf("Don't know how to read table from %s", source);
+        }
     }
 }

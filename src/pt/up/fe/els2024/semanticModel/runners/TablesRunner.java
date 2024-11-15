@@ -37,8 +37,9 @@ public class TablesRunner extends Runner {
     private String getLocation(String full_location) {
         int lastDotIndex = full_location.lastIndexOf(".");
 
+        // TODO: Isto tinha um bug
         if (lastDotIndex == -1) {
-            return "";
+            return full_location;
         }
 
         return full_location.substring(0, lastDotIndex);
@@ -164,7 +165,13 @@ public class TablesRunner extends Runner {
 
                 Table target_table = join_tables.get(key);
                 if (target_table != null) {
-                    columns.add(target_table.getColumn(getColumnFromLocation(full)));
+                    // TODO: perguntar Toni
+                    if (target_table.hasColumn(getColumnFromLocation(full))) {
+                        columns.add(target_table.getColumn(getColumnFromLocation(full)));
+                    }
+                    else{
+                        columns.add(List.of(target_table));
+                    }
                 }
             }
 

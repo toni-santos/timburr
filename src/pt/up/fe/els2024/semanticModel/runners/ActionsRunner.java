@@ -42,6 +42,7 @@ public class ActionsRunner extends Runner {
             case "join" -> ActionJoin.build(actionConfig, resultTables);
             case "filter" -> ActionFilter.build(actionConfig,resultTables);
             case "select" -> ActionSelect.build(actionConfig,resultTables);
+            case "at" -> ActionAt.build(actionConfig,resultTables);
             case "drop" -> ActionDrop.build(actionConfig, resultTables);
             default -> throw new IllegalStateException("Unexpected value: " + actionConfig.type());
         };
