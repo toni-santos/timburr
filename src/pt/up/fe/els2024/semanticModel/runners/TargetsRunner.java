@@ -23,6 +23,7 @@ public class TargetsRunner extends Runner {
         for (var target : targets) {
             Table result = result_tables.get(target.getId());
 
+            // Licensa para hackear
             List<String> order = List.of("Folder",
                     // vitis
                     "DSP48E",	"FF",	"BRAM_18K",	"LUT",	"URAM",
