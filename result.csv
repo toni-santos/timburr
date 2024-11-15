@@ -1,2 +1,2 @@
-dsp48e,ff,bram 18k,n features ,lut,time%,params,uram,n classes ,meta,name,max features ,n outputs ,file 4,file
-"""1""","""64""","""0""",16,"""145""",99.39,pt.up.fe.els2024.semanticModel.Table@34f5090e,"""0""",2,"""decision-tree-1""","""matrix_mulv3_tdtdptd""",16,1,./src/resources/source_files/assignment_2/decision_tree.yaml,./src/resources/source_files/assignment_2/vitis-report.xml
+dsp48e,ff,bram 18k,n features ,lut,time%,params,uram,n classes ,meta,name,max features ,n outputs 
+"""1""","""64""","""0""",16,"""145""",99.39,pt.up.fe.els2024.semanticModel.Table@34f5090e,"""0""",2,"""decision-tree-1""","""matrix_mulv3_tdtdptd""",16,1

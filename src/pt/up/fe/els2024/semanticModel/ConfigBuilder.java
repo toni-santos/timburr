@@ -83,11 +83,8 @@ public class ConfigBuilder {
 
     //with options, on a table
     public ConfigBuilder addAction(String type, String resultId, String tableId, String columnId, Map<?, ?> options) {
-        if (!tables.containsKey(tableId)) {
-            throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
-        }
         Map<String, String> columns = tables.get(tableId);
-        if (!columns.containsKey(columnId)) {
+        if (columns == null || !columns.containsKey(columnId)) {
             serializer.addAction(type, resultId, tableId, columnId, options);
             return this;
         }

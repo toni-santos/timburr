@@ -61,11 +61,12 @@ public class Main {
         conf.addAction("select","prof",Map.of("table","prof","columns",List.of("name","time%")));
 
         conf.addAction("join","result",List.of("vitis","prof","params","dtFiltered"),Map.of("saveTable",true, "filename","concat12", "filetype","csv"));
+        conf.addAction("drop","result","result","File",Map.of());
         /// conf.addAction("read","dt",);
         //conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
 
-        conf.keepFileCol();
-//        conf.convertFileToFolder();
+        //conf.keepFileCol();
+        conf.convertFileToFolder();
         conf.build("conf",false);
         conf.run();
     }

@@ -55,53 +55,53 @@
     "ids" : [ "prof" ]
   } ],
   "options" : [ {
-    "keepFileCol" : true
+    "convertFileToFolder" : true
   } ],
   "actions" : [ {
     "result_id" : "dt",
     "type" : "at",
     "params" : {
-      "table" : "dt",
       "y" : 0,
+      "table" : "dt",
       "x" : 0
     }
   }, {
     "result_id" : "params",
     "type" : "select",
     "params" : {
-      "table" : "dt",
-      "columns" : [ "params" ]
+      "columns" : [ "params" ],
+      "table" : "dt"
     }
   }, {
     "result_id" : "dtFiltered",
     "type" : "filter",
     "params" : {
-      "table" : "dt",
+      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ],
       "reverse" : true,
-      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ]
+      "table" : "dt"
     }
   }, {
     "result_id" : "prof",
     "type" : "at",
     "params" : {
-      "table" : "prof",
       "y" : 0,
+      "table" : "prof",
       "x" : 0
     }
   }, {
     "result_id" : "prof",
     "type" : "filter",
     "params" : {
-      "table" : "prof",
+      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ],
       "reverse" : true,
-      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ]
+      "table" : "prof"
     }
   }, {
     "result_id" : "prof",
     "type" : "max",
     "params" : {
-      "column" : "time%",
       "table_id" : "prof",
+      "column" : "time%",
       "options" : {
         "saveRow" : true
       }
@@ -110,19 +110,27 @@
     "result_id" : "prof",
     "type" : "select",
     "params" : {
-      "table" : "prof",
-      "columns" : [ "name", "time%" ]
+      "columns" : [ "name", "time%" ],
+      "table" : "prof"
     }
   }, {
     "result_id" : "result",
     "type" : "join",
     "params" : {
       "options" : {
-        "filetype" : "csv",
         "filename" : "concat12",
+        "filetype" : "csv",
         "saveTable" : true
       },
       "tableList" : [ "vitis", "prof", "params", "dtFiltered" ]
+    }
+  }, {
+    "result_id" : "result",
+    "type" : "drop",
+    "params" : {
+      "table_id" : "result",
+      "column" : "File",
+      "options" : { }
     }
   } ],
   "targets" : [ {
