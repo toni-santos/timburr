@@ -174,8 +174,6 @@ public class TablesRunner extends Runner {
                     }
                 }
             }
-
-
             result_tables.put(table.getId(), Table.tableFromColumns(names, columns));
         }
         return result_tables;

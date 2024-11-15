@@ -22,6 +22,22 @@ public class TargetsRunner extends Runner {
 
         for (var target : targets) {
             Table result = result_tables.get(target.getId());
+
+            List<String> order = List.of("Folder",
+                    // vitis
+                    "DSP48E",	"FF",	"BRAM_18K",	"LUT",	"URAM",
+                    // Dt filtered
+                    "n_classes_",	"n_features_",	"meta",	"max_features_",	"n_outputs_",
+                    // Params
+                    "criterion", "ccp_alpha", "min_impurity_split", "max_depth", "min_samples_split", "min_impurity_decrease", "min_weight_fraction_leaf", "random_state", "splitter", "min_samples_leaf", "max_features", "max_leaf_nodes", "class_weight",
+                    // Profiling
+                    "name", "time%"
+                    );
+            for (int i = 0; i < order.size(); i++) {
+                if (result.hasColumn(order.get(i))) {
+                    result.colInfo.get(order.get(i)).index = i - 5;
+                }
+            }
             for (var ext : target.getExtensions()) {
                 Writer w = null;
                 if (ext.equals("csv")) {

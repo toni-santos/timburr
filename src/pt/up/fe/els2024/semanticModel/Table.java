@@ -6,7 +6,8 @@ import java.util.stream.Collectors;
 public class Table {
 
     private Map<String, List<Object>> m;
-    private Map<String, ColInformation> colInfo;
+    // In if else we trust
+    public Map<String, ColInformation> colInfo;
     private int rows;
 
     public Table() {
