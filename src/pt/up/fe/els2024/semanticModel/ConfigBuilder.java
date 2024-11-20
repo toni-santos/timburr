@@ -61,7 +61,8 @@ public class ConfigBuilder {
         return this;
     }
 
-    // without options
+    // ORIGINAL ACTIONS: serve as basis for the fluid API
+
     public ConfigBuilder addAction(String type, String resultId, String tableId, String columnId) {
         if (!tables.containsKey(tableId)) {
             throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
@@ -76,12 +77,12 @@ public class ConfigBuilder {
         serializer.addAction(type, resultId, tableId, columns.get(columnId));
         return this;
     }
-    public ConfigBuilder addAction(String type, String resultId,Map<String,Object>params) {
-        serializer.addAction(type, resultId,params);
+
+    public ConfigBuilder addAction(String type, String resultId, Map<String, Object> params) {
+        serializer.addAction(type, resultId, params);
         return this;
     }
 
-    //with options, on a table
     public ConfigBuilder addAction(String type, String resultId, String tableId, String columnId, Map<?, ?> options) {
         Map<String, String> columns = tables.get(tableId);
         if (columns == null || !columns.containsKey(columnId)) {
@@ -92,15 +93,39 @@ public class ConfigBuilder {
         return this;
     }
 
-    //with options, on multiple tables
     public ConfigBuilder addAction(String type, String resultId, List<String> tableIds, Map<?, ?> options) {
-        List<String> ids = new ArrayList<>();
-        for (String tableId : tableIds) {
-            ids.add(tableId);
-
-        }
-        serializer.addAction(type, resultId, ids, options);
+        serializer.addAction(type, resultId, tableIds, options);
         return this;
+    }
+
+    // FLUID API: Wraps the original methods
+
+    public ConfigBuilder read(String resultId) {
+        return addAction("read", resultId, Map.of());
+    }
+
+    public ConfigBuilder filter(String resultId, String tableId, List<?> keep, boolean reverse) {
+        return addAction("filter", resultId, Map.of("table", tableId, "keep", keep, "reverse", reverse));
+    }
+
+    public ConfigBuilder at(String resultId, String tableId, int x, int y) {
+        return addAction("at", resultId, Map.of("table", tableId, "x", x, "y", y));
+    }
+
+    public ConfigBuilder max(String resultId, String tableId, String columnId, boolean saveRow) {
+        return addAction("max", resultId, tableId, columnId, Map.of("saveRow", saveRow));
+    }
+
+    public ConfigBuilder select(String resultId, String tableId, List<String> columns) {
+        return addAction("select", resultId, Map.of("table", tableId, "columns", columns));
+    }
+
+    public ConfigBuilder drop(String resultId, String tableId, String columnId, Map<String, Object> options) {
+        return addAction("drop", resultId, tableId, columnId, options);
+    }
+
+    public ConfigBuilder join(String resultId, List<String> tableIds, Map<String, Object> options) {
+        return addAction("join", resultId, tableIds, options);
     }
 
     public ConfigBuilder keepFileCol() {
@@ -113,17 +138,16 @@ public class ConfigBuilder {
         return this;
     }
 
-    // no parameters
+    // Build methods
+
     public Map<String, Object> build() throws IOException {
-        return serializer.build("config", false );
+        return serializer.build("config", false);
     }
 
-    // only show
     public Map<String, Object> build(boolean show) throws IOException {
         return serializer.build("config", show);
     }
 
-    // show and save
     public Map<String, Object> build(String outfile, boolean show) throws IOException {
         return serializer.build(outfile, show);
     }

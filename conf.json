@@ -43,92 +43,92 @@
     "result_id" : "dt",
     "type" : "at",
     "params" : {
-      "table" : "dt",
+      "x" : 0,
       "y" : 0,
-      "x" : 0
+      "table" : "dt"
     }
   }, {
     "result_id" : "params",
     "type" : "select",
     "params" : {
-      "table" : "dt",
-      "columns" : [ "params" ]
+      "columns" : [ "params" ],
+      "table" : "dt"
     }
   }, {
     "result_id" : "params",
     "type" : "at",
     "params" : {
-      "table" : "params",
+      "x" : 0,
       "y" : 0,
-      "x" : 0
+      "table" : "params"
     }
   }, {
     "result_id" : "dtFiltered",
     "type" : "filter",
     "params" : {
-      "table" : "dt",
+      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ],
       "reverse" : true,
-      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ]
+      "table" : "dt"
     }
   }, {
     "result_id" : "prof",
     "type" : "at",
     "params" : {
-      "table" : "prof",
+      "x" : 0,
       "y" : 0,
-      "x" : 0
+      "table" : "prof"
     }
   }, {
     "result_id" : "prof",
     "type" : "filter",
     "params" : {
-      "table" : "prof",
+      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ],
       "reverse" : true,
-      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ]
+      "table" : "prof"
     }
   }, {
     "result_id" : "prof",
     "type" : "max",
     "params" : {
-      "column" : "time%",
-      "table_id" : "prof",
       "options" : {
         "saveRow" : true
-      }
+      },
+      "table_id" : "prof",
+      "column" : "time%"
     }
   }, {
     "result_id" : "prof",
     "type" : "select",
     "params" : {
-      "table" : "prof",
-      "columns" : [ "name", "time%" ]
+      "columns" : [ "name", "time%" ],
+      "table" : "prof"
     }
   }, {
     "result_id" : "result",
     "type" : "join",
     "params" : {
+      "tableList" : [ "vitis", "prof", "params", "dtFiltered" ],
       "options" : {
-        "saveTable" : true,
+        "filename" : "concat12",
         "filetype" : "csv",
-        "filename" : "concat12"
-      },
-      "tableList" : [ "vitis", "prof", "params", "dtFiltered" ]
+        "saveTable" : true
+      }
     }
   }, {
     "result_id" : "result",
     "type" : "drop",
     "params" : {
-      "column" : "File",
+      "options" : { },
       "table_id" : "result",
-      "options" : { }
+      "column" : "File"
     }
   }, {
     "result_id" : "result",
     "type" : "drop",
     "params" : {
-      "column" : "File",
+      "options" : { },
       "table_id" : "result",
-      "options" : { }
+      "column" : "File"
     }
   } ],
   "targets" : [ {

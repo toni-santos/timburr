@@ -31,38 +31,73 @@ public class Main {
     private static void ex1() throws IOException {
         var conf = ConfigBuilder.exportAs("json");
 
-        conf.addSource("./src/resources/source_files/assignment_2/vitis-report.xml", "vitis");
-        conf.addSource("./src/resources/source_files/assignment_2/decision_tree.yaml", "dt");
-        conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
+//        conf.addSource("./src/resources/source_files/assignment_2/vitis-report.xml", "vitis");
+//        conf.addSource("./src/resources/source_files/assignment_2/decision_tree.yaml", "dt");
+//        conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
+//
+//        conf.addTarget("./result", List.of("csv", "html"), "result");
+//        conf.addTable("vitis")
+//                .addColumnToTable("vitis", "all", "r", "AreaEstimates.Resources", "");
+////        conf.addAction("at","vitis",Map.of("table","vitis","x",0,"y",0));
+//        conf.addTable("prof")
+//                .addColumnToTable("prof", "functions", "t", "functions", "");
+//
+//        conf.addTable("dt")
+//                .addColumnToTable("dt", "Hello", "x", "", "");
+//        conf.addAction("at","dt",Map.of("table","dt","x",0,"y",0));
+//
+//        conf.addAction("select","params",Map.of("table","dt","columns",List.of("params")));
+//        conf.addAction("at","params",Map.of("table","params","x",0,"y",0));
+//        conf.addAction("filter", "dtFiltered", Map.of("table", "dt", "keep", List.of(Table.class), "reverse",true));
+//
+//
+//        conf.addAction("at","prof",Map.of("table","prof","x",0,"y",0));
+//        conf.addAction("filter", "prof", Map.of("table", "prof", "keep", List.of(Table.class), "reverse",true));
+//        conf.addAction("max","prof","prof","time%",Map.of("saveRow",true));
+//        conf.addAction("select","prof",Map.of("table","prof","columns",List.of("name","time%")));
+//
+//        conf.addAction("join","result",List.of("vitis","prof","params","dtFiltered"),Map.of("saveTable",true, "filename","concat12", "filetype","csv"));
+//        conf.addAction("drop","result","result","File",Map.of());
+//        conf.keepFileCol();
+//        conf.convertFileToFolder();
+//        conf.addAction("drop","result","result","File",Map.of());
+//        conf.build("conf",false);
+//        conf.run();
+
+
+        //new
+        conf.addSource("./src/resources/source_files/assignment_2/vitis-report.xml", "vitis")
+                .addSource("./src/resources/source_files/assignment_2/decision_tree.yaml", "dt")
+                .addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
 
         conf.addTarget("./result", List.of("csv", "html"), "result");
+
         conf.addTable("vitis")
                 .addColumnToTable("vitis", "all", "r", "AreaEstimates.Resources", "");
-//        conf.addAction("at","vitis",Map.of("table","vitis","x",0,"y",0));
+
         conf.addTable("prof")
                 .addColumnToTable("prof", "functions", "t", "functions", "");
 
         conf.addTable("dt")
-                .addColumnToTable("dt", "Hello", "x", "", "");
-        conf.addAction("at","dt",Map.of("table","dt","x",0,"y",0));
+                .addColumnToTable("dt", "Hello", "x", "", "")
+                .at("dt", "dt", 0, 0);
 
-        conf.addAction("select","params",Map.of("table","dt","columns",List.of("params")));
-        conf.addAction("at","params",Map.of("table","params","x",0,"y",0));
-        conf.addAction("filter", "dtFiltered", Map.of("table", "dt", "keep", List.of(Table.class), "reverse",true));
+        conf.select("params", "dt", List.of("params"))
+                .at("params", "params", 0, 0)
+                .filter("dtFiltered", "dt", List.of(Table.class), true);
 
+        conf.at("prof", "prof", 0, 0)
+                .filter("prof", "prof", List.of(Table.class), true)
+                .max("prof", "prof", "time%", true)
+                .select("prof", "prof", List.of("name", "time%"));
 
-        conf.addAction("at","prof",Map.of("table","prof","x",0,"y",0));
-        // TODO: the list of Table:class will be transformed into string, then in comparison cannot use Table.class
-        conf.addAction("filter", "prof", Map.of("table", "prof", "keep", List.of(Table.class), "reverse",true));
-        conf.addAction("max","prof","prof","time%",Map.of("saveRow",true));
-        conf.addAction("select","prof",Map.of("table","prof","columns",List.of("name","time%")));
+        conf.join("result", List.of("vitis", "prof", "params", "dtFiltered"), Map.of("saveTable", true, "filename", "concat12", "filetype", "csv"))
+                .drop("result", "result", "File", Map.of())
+                .keepFileCol()
+                .convertFileToFolder()
+                .drop("result", "result", "File", Map.of());
 
-        conf.addAction("join","result",List.of("vitis","prof","params","dtFiltered"),Map.of("saveTable",true, "filename","concat12", "filetype","csv"));
-        conf.addAction("drop","result","result","File",Map.of());
-        conf.keepFileCol();
-        conf.convertFileToFolder();
-        conf.addAction("drop","result","result","File",Map.of());
-        conf.build("conf",false);
+        conf.build("conf", false);
         conf.run();
     }
 
@@ -70,12 +105,31 @@ public class Main {
         var conf = ConfigBuilder.exportAs("json")
                 .addSource("./src/resources/source_files/assignment_1", "dt1","dt2","dt3");
 
+//        conf.addTarget("./result", List.of("csv", "html"), "dt1")
+//                .addTable("dt1")
+//                .addColumnToTable("dt1", "CCP Alpha", "ccp", "params.ccp_alpha", "")
+//                .addColumnToTable("dt1", "Min Samples Split", "split", "params.min_samples_split", "");
+//
+//        // conf.addAction("drop", "dropped","dt1","CCP Alpha", Map.of("saveTable",true, "filename","dropppp", "filetype","csv"));
+//        conf.addTable("dt2")
+//                .addColumnToTable("dt2", "Splitter", "splitter", "params.splitter", "")
+//                .addColumnToTable("dt2", "Min Samples Split", "split", "params.min_samples_split", "");
+//
+//        conf.addTable("dt3")
+//                .addColumnToTable("dt3", "CCP Alpha", "ccp", "params.ccp_alpha", "");
+
+        //conf.addAction("join", "min_join", List.of("dt1","dt2","dt3"), Map.of("saveTable",true, "filename","concat123", "filetype","csv"));
+//        conf.keepFileCol();
+//        conf.convertFileToFolder();
+
+
         conf.addTarget("./result", List.of("csv", "html"), "dt1")
                 .addTable("dt1")
                 .addColumnToTable("dt1", "CCP Alpha", "ccp", "params.ccp_alpha", "")
                 .addColumnToTable("dt1", "Min Samples Split", "split", "params.min_samples_split", "");
 
-        // conf.addAction("drop", "dropped","dt1","CCP Alpha", Map.of("saveTable",true, "filename","dropppp", "filetype","csv"));
+        conf.drop("dropped", "dt1", "CCP Alpha", Map.of("saveTable", true, "filename", "dropppp", "filetype", "csv"));
+
         conf.addTable("dt2")
                 .addColumnToTable("dt2", "Splitter", "splitter", "params.splitter", "")
                 .addColumnToTable("dt2", "Min Samples Split", "split", "params.min_samples_split", "");
@@ -83,10 +137,11 @@ public class Main {
         conf.addTable("dt3")
                 .addColumnToTable("dt3", "CCP Alpha", "ccp", "params.ccp_alpha", "");
 
-        //conf.addAction("join", "min_join", List.of("dt1","dt2","dt3"), Map.of("saveTable",true, "filename","concat123", "filetype","csv"));
-//        conf.keepFileCol();
-//        conf.convertFileToFolder();
-        conf.build("conf",false);
+        conf.join("min_join", List.of("dt1", "dt2", "dt3"), Map.of("saveTable", true, "filename", "concat123", "filetype", "csv"));
+
+        conf.keepFileCol();
+        conf.convertFileToFolder();
+        conf.build("conf", false);
         conf.run();
     }
 
@@ -104,11 +159,15 @@ public class Main {
         /// conf.addAction("read","dt",);
         // conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
 
-         conf.addAction("at","prof",Map.of("table","prof","x",0,"y",0));
-         // TODO: the list of Table:class will be transformed into string, then in comparison cannot use Table.class
-            conf.addAction("filter", "prof", Map.of("table", "prof", "keep", List.of(Table.class), "reverse",true));
-            conf.addAction("max","prof","prof","time%",Map.of("saveRow",true));
-         conf.addAction("select","prof",Map.of("table","prof","columns",List.of("name","time%")));
+//         conf.addAction("at","prof",Map.of("table","prof","x",0,"y",0));
+//            conf.addAction("filter", "prof", Map.of("table", "prof", "keep", List.of(Table.class), "reverse",true));
+//            conf.addAction("max","prof","prof","time%",Map.of("saveRow",true));
+//         conf.addAction("select","prof",Map.of("table","prof","columns",List.of("name","time%")));
+
+        conf.at("prof", "prof", 0, 0)
+                .filter("prof", "prof", List.of(Table.class), true)
+                .max("prof", "prof", "time%", true)
+                .select("prof", "prof", List.of("name", "time%"));
 
 //        conf.convertFileToFolder();
         conf.build("conf",false);
