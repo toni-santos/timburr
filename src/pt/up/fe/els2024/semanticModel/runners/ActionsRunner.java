@@ -44,6 +44,10 @@ public class ActionsRunner extends Runner {
             case "select" -> ActionSelect.build(actionConfig,resultTables);
             case "at" -> ActionAt.build(actionConfig,resultTables);
             case "drop" -> ActionDrop.build(actionConfig, resultTables);
+            case "compute" -> ActionCompute.build(actionConfig, resultTables);
+            case "rename" -> ActionRename.build(actionConfig, resultTables);
+            case "topx" -> ActionTopX.build(actionConfig, resultTables);
+            case "sort" -> ActionSort.build(actionConfig, resultTables);
             default -> throw new IllegalStateException("Unexpected value: " + actionConfig.type());
         };
 
