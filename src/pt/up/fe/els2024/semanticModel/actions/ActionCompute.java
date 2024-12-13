@@ -24,15 +24,21 @@ public class ActionCompute implements Action {
         for (var col: params.table().colInfo.entrySet()) {
             if (col.getValue().type == Integer.class) {
                 Double res = 0.0;
+                Table t;
                 switch (params.type()) {
-                    // TODO: figure out how exactly we are going to get a value
                     case "min":
+                        t = new ActionMin(new ActionMinParams(params.table(), col.getKey(),Map.of("saveRow", false))).run();
+                        res = (Double) t.getMatrix().get(0).get(0);
                         value.put(col.getValue().name, res);
                         break;
                     case "max":
+                        t = new ActionMax(new ActionMaxParams(params.table(), col.getKey(),Map.of("saveRow", false))).run();
+                        res = (Double) t.getMatrix().get(0).get(0);
                         value.put(col.getValue().name, res);
                         break;
                     case "average":
+                        t = new ActionAverage(new ActionAverageParams(params.table(), col.getKey())).run();
+                        res = (Double) t.getMatrix().get(0).get(0);
                         value.put(col.getValue().name, res);
                         break;
                     default:

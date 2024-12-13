@@ -3,10 +3,7 @@ package pt.up.fe.els2024.semanticModel.actions;
 import pt.up.fe.els2024.ir.ActionConfig;
 import pt.up.fe.els2024.semanticModel.Table;
 
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ActionSort implements Action {
     private final String type = "sort";
@@ -25,20 +22,74 @@ public class ActionSort implements Action {
         var keyList = params.table().getColumn(params.column());
 
         // TODO: sort original list
-        Map<Object, Integer> orderMap = new HashMap<>();
-        for (int i = 0; i < keyList.size(); i++) {
-            orderMap.put(keyList.get(i), i);
-        }
+        Class type = params.table().getColType(params.column());
+        List<Integer> sortedIndices = getSortedIndices(keyList, type);
 
         Map<String, List<Object>> res_map = new HashMap<>();
-        var matrix = params.table().getMatrix();
+        List<String> header = params.table().getHeader();
 
-        for (int i = 0; i < matrix.size(); i++) {
-            List<Object> list = matrix.get(i);
-            list.sort(Comparator.comparingInt(o -> orderMap.getOrDefault(o, Integer.MAX_VALUE)));
-            res_map.put(params.table().getHeader().get(i), list);
+        // Iterate over each entry in the map
+        for (var colName : header) {
+            List<Object> originalList = params.table().getColumn(colName);
+            List<Object> sortedList = new ArrayList<>(originalList.size());
+
+            // Reorder the list according to sorted indices
+            for (Integer index : sortedIndices) {
+                if (index < originalList.size()) {
+                    sortedList.add(originalList.get(index));
+                }
+            }
+
+            // Add the sorted list to the new map
+            res_map.put(colName, sortedList);
         }
+
         return Table.fromMap(res_map);
+    }
+
+    public static <T extends Comparable<T>> List<Integer> getSortedIndices(List<Object> list, Class<T> clazz) {     // Create a list of index-value pairs
+        List<IndexValuePair<T>> indexValuePairs = new ArrayList<>();
+
+        // Step 1: Create index-value pairs
+        for (int i = 0; i < list.size(); i++) {
+            Object obj = list.get(i);
+            // Check if the object is an instance of the specified class
+            if (clazz.isInstance(obj)) {
+                T value = clazz.cast(obj);  // Safe cast
+                indexValuePairs.add(new IndexValuePair<>(i, value));  // Pair index with value
+            } else {
+                throw new IllegalArgumentException("List contains elements that are not of type " + clazz.getName());
+            }
+        }
+
+        // Step 2: Sort the list of pairs by values (sorting based on value)
+        indexValuePairs.sort(Comparator.comparing(IndexValuePair::getValue));
+
+        // Step 3: Extract the sorted indices
+        List<Integer> sortedIndices = new ArrayList<>();
+        for (IndexValuePair<T> pair : indexValuePairs) {
+            sortedIndices.add(pair.getIndex());
+        }
+
+        return sortedIndices;
+    }
+
+    private static class IndexValuePair<T> {
+        private final int index;
+        private final T value;
+
+        public IndexValuePair(int index, T value) {
+            this.index = index;
+            this.value = value;
+        }
+
+        public int getIndex() {
+            return index;
+        }
+
+        public T getValue() {
+            return value;
+        }
     }
 
     public static Action build(ActionConfig actionConfig, Map<String, Table> resultTables) {

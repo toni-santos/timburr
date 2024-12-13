@@ -22,31 +22,16 @@ public class ActionTopX implements Action {
 
     @Override
     public Table run() {
-        var keyList = params.table().getColumn(params.column());
-
         // sorting
-        // TODO: sort original list
-        Map<Object, Integer> orderMap = new HashMap<>();
-        for (int i = 0; i < keyList.size(); i++) {
-            orderMap.put(keyList.get(i), i);
-        }
+        var sorted = new ActionSort(new ActionSortParams(params.table(), params.column(), false)).run();
 
-        Map<String, List<Object>> sort_map = new HashMap<>();
-        var matrix = params.table().getMatrix();
-
-        for (int i = 0; i < matrix.size(); i++) {
-            List<Object> list = matrix.get(i);
-            list.sort(Comparator.comparingInt(o -> orderMap.getOrDefault(o, Integer.MAX_VALUE)));
-            sort_map.put(params.table().getHeader().get(i), list);
-        }
-
-        // get sublist and kept columns
+        // get sublist of "kept" columns
         Map<String, List<Object>> sub_map = new HashMap<>();
-        for (Map.Entry<String, List<Object>> entry : sort_map.entrySet()) {
-            if (params.keep().contains(entry.getKey())) {
-                var subList = entry.getValue().subList(0, params.amount() - 1);
+        for (String colName : sorted.getHeader()) {
+            if (params.keep().contains(colName)) {
+                var subList = params.table().getColumn(colName).subList(0, params.amount() - 1);
                 if (params.reverse()) subList.reversed();
-                sub_map.put(entry.getKey(), subList);
+                sub_map.put(colName, subList);
             }
         }
 
@@ -54,13 +39,13 @@ public class ActionTopX implements Action {
         Map<String, List<Object>> res_map = new HashMap<>();
         if (params.reverse()) {
             for (int i = 0; i < params.amount(); i++) {
-                for (Map.Entry<String, List<Object>> entry : sort_map.entrySet()) {
+                for (Map.Entry<String, List<Object>> entry : sub_map.entrySet()) {
                     res_map.put(entry.getKey() + " #" + i, List.of(entry.getValue().get(i)));
                 }
             }
         } else {
             for (int i = params.amount() - 1; i > 0; i--) {
-                for (Map.Entry<String, List<Object>> entry : sort_map.entrySet()) {
+                for (Map.Entry<String, List<Object>> entry : sub_map.entrySet()) {
                     res_map.put(entry.getKey() + " #" + i + 1, List.of(entry.getValue().get(i)));
                 }
             }
