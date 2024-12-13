@@ -20,7 +20,6 @@ repositories {
     mavenCentral()
 }
 
-
 dependencies {
     testImplementation "junit:junit:4.11"
     implementation "org.json:json:20240303"
@@ -29,6 +28,7 @@ dependencies {
     implementation "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.18.0"
     implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.18.1'
     implementation "com.googlecode.json-simple:json-simple:1.1.1"
+    implementation group: 'org.eclipse.xtext', name: 'org.eclipse.xtext', version: '2.32.0'
 
 }
 
