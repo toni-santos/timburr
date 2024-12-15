@@ -1,5 +1,6 @@
 package pt.up.fe.els2024.semanticModel;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import pt.up.fe.els2024.frontend.ConfigJSONParser;
 import pt.up.fe.els2024.frontend.ConfigLoader;
 import pt.up.fe.els2024.frontend.ConfigParser;
@@ -10,6 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 public class ConfigBuilder {
     private ConfigSerializer serializer;
@@ -128,6 +130,12 @@ public class ConfigBuilder {
         return addAction("join", resultId, tableIds, options);
     }
 
+    public ConfigBuilder subConfig(Function<Void, Map<String, Object>> config) {
+        Map<String, Object> subConfig = config.apply(null);
+        serializer.addOption("subConfig", subConfig);
+        return this;
+    }
+
     public ConfigBuilder keepFileCol() {
         serializer.addOption("keepFileCol");
         return this;
@@ -135,6 +143,11 @@ public class ConfigBuilder {
 
     public ConfigBuilder convertFileToFolder() {
         serializer.addOption("convertFileToFolder");
+        return this;
+    }
+
+    public ConfigBuilder sourceBasis(String basis) {
+        serializer.addOption("sourceBasis", basis);
         return this;
     }
 
@@ -150,6 +163,10 @@ public class ConfigBuilder {
 
     public Map<String, Object> build(String outfile, boolean show) throws IOException {
         return serializer.build(outfile, show);
+    }
+
+    public Map<String, Object> stringify() throws JsonProcessingException {
+        return serializer.stringify();
     }
 
     public void run() throws IOException {

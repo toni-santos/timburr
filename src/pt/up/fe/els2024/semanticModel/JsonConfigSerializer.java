@@ -1,5 +1,6 @@
 package pt.up.fe.els2024.semanticModel;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
@@ -73,11 +74,28 @@ public class JsonConfigSerializer implements ConfigSerializer {
     }
 
     @Override
+    public void addOption(String option, String value) {
+        var options = getList("options");
+        options.add(createOption(option, value));
+    }
+
+    @Override
+    public void addOption(String option, Map<String, Object> value) {
+        var options = getList("options");
+        options.add(createOption(option, value));
+    }
+
+    @Override
     public Map<String, Object> build(String outfile, boolean show) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         if (outfile != null)
             mapper.writerWithDefaultPrettyPrinter().writeValue(new File("%s.json".formatted(outfile)), config);
         if (show) System.out.println(mapper.writerWithDefaultPrettyPrinter().writeValueAsString(config));
+        return config;
+    }
+
+    @Override
+    public Map<String, Object> stringify() throws JsonProcessingException {
         return config;
     }
 
@@ -166,6 +184,18 @@ public class JsonConfigSerializer implements ConfigSerializer {
     private Map<String, Object> createOption(String option) {
         Map<String, Object> option_map = new HashMap<>();
         option_map.put(option, true);
+        return option_map;
+    }
+
+    private Map<String, Object> createOption(String option, String value) {
+        Map<String, Object> option_map = new HashMap<>();
+        option_map.put(option, value);
+        return option_map;
+    }
+
+    private Map<String, Object> createOption(String option, Map<String, Object> value) {
+        Map<String, Object> option_map = new HashMap<>();
+        option_map.put(option, value);
         return option_map;
     }
 }
