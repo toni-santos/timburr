@@ -1,0 +1,15 @@
+Table params(src: "src", result:"chill_guy")
+Table table2
+Table table3
+
+action columnAverage(tableID: table, columnID: String) String ->
+    colavg = params.getColumn(columnId).avg()
+    Table joinedTable = params.join(tabl2,table3)
+
+    return colavg
+
+action printColumn(columnID: String) String ->
+    col = params.getColumn(columnId).avg()
+
+    print(col)
+    return col

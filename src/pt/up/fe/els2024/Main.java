@@ -66,36 +66,13 @@ public class Main {
 
 
         //new
-        conf.addSource("./src/resources/source_files/assignment_2/vitis-report.xml", "vitis")
-                .addSource("./src/resources/source_files/assignment_2/decision_tree.yaml", "dt")
-                .addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
+        conf.addSource("./src/resources/source_files/test.json", "ass3");
 
-        conf.addTarget("./result", List.of("csv", "html"), "result");
+        conf.addTarget("./result", List.of("csv","html"), "ass3");
 
-        conf.addTable("vitis")
-                .addColumnToTable("vitis", "all", "r", "AreaEstimates.Resources", "");
-
-        conf.addTable("prof")
-                .addColumnToTable("prof", "functions", "t", "functions", "");
-
-        conf.addTable("dt")
-                .addColumnToTable("dt", "Hello", "x", "", "")
-                .at("dt", "dt", 0, 0);
-
-        conf.select("params", "dt", List.of("params"))
-                .at("params", "params", 0, 0)
-                .filter("dtFiltered", "dt", List.of(Table.class), true);
-
-        conf.at("prof", "prof", 0, 0)
-                .filter("prof", "prof", List.of(Table.class), true)
-                .max("prof", "prof", "time%", true)
-                .select("prof", "prof", List.of("name", "time%"));
-
-        conf.join("result", List.of("vitis", "prof", "params", "dtFiltered"), Map.of("saveTable", true, "filename", "concat12", "filetype", "csv"))
-                .drop("result", "result", "File", Map.of())
-                .keepFileCol()
-                .convertFileToFolder()
-                .drop("result", "result", "File", Map.of());
+        conf.addTable("ass3")
+                .addColumnToTable("ass3", "Name", "name3", "", "")
+                .addColumnToTable("ass3", "Name2", "", "", "");
 
         conf.build("conf", false);
         conf.run();
@@ -103,7 +80,7 @@ public class Main {
 
     public static void testing() throws IOException {
         var conf = ConfigBuilder.exportAs("json")
-                .addSource("./src/resources/source_files/assignment_1", "dt1","dt2","dt3");
+                .addSource("./src/resources/source_files/assignment_3", "dt1","dt2","dt3");
 
 //        conf.addTarget("./result", List.of("csv", "html"), "dt1")
 //                .addTable("dt1")

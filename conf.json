@@ -1,139 +1,25 @@
 {
   "tables" : [ {
     "columns" : [ {
-      "name" : "all",
+      "name" : "Name",
       "default_" : "",
-      "id" : "r",
-      "value" : "AreaEstimates.Resources"
-    } ],
-    "id" : "vitis"
-  }, {
-    "columns" : [ {
-      "name" : "functions",
+      "id" : "name3",
+      "value" : ""
+    }, {
+      "name" : "Name2",
       "default_" : "",
-      "id" : "t",
-      "value" : "functions"
-    } ],
-    "id" : "prof"
-  }, {
-    "columns" : [ {
-      "name" : "Hello",
-      "default_" : "",
-      "id" : "x",
+      "id" : "",
       "value" : ""
     } ],
-    "id" : "dt"
+    "id" : "ass3"
   } ],
   "sources" : [ {
-    "path" : "./src/resources/source_files/assignment_2/vitis-report.xml",
-    "ids" : [ "vitis" ]
-  }, {
-    "path" : "./src/resources/source_files/assignment_2/decision_tree.yaml",
-    "ids" : [ "dt" ]
-  }, {
-    "path" : "./src/resources/source_files/assignment_2/profiling.json",
-    "ids" : [ "prof" ]
-  } ],
-  "options" : [ {
-    "keepFileCol" : true
-  }, {
-    "convertFileToFolder" : true
-  } ],
-  "actions" : [ {
-    "result_id" : "dt",
-    "type" : "at",
-    "params" : {
-      "y" : 0,
-      "x" : 0,
-      "table" : "dt"
-    }
-  }, {
-    "result_id" : "params",
-    "type" : "select",
-    "params" : {
-      "table" : "dt",
-      "columns" : [ "params" ]
-    }
-  }, {
-    "result_id" : "params",
-    "type" : "at",
-    "params" : {
-      "y" : 0,
-      "x" : 0,
-      "table" : "params"
-    }
-  }, {
-    "result_id" : "dtFiltered",
-    "type" : "filter",
-    "params" : {
-      "reverse" : true,
-      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ],
-      "table" : "dt"
-    }
-  }, {
-    "result_id" : "prof",
-    "type" : "at",
-    "params" : {
-      "y" : 0,
-      "x" : 0,
-      "table" : "prof"
-    }
-  }, {
-    "result_id" : "prof",
-    "type" : "filter",
-    "params" : {
-      "reverse" : true,
-      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ],
-      "table" : "prof"
-    }
-  }, {
-    "result_id" : "prof",
-    "type" : "max",
-    "params" : {
-      "column" : "time%",
-      "table_id" : "prof",
-      "options" : {
-        "saveRow" : true
-      }
-    }
-  }, {
-    "result_id" : "prof",
-    "type" : "select",
-    "params" : {
-      "table" : "prof",
-      "columns" : [ "name", "time%" ]
-    }
-  }, {
-    "result_id" : "result",
-    "type" : "join",
-    "params" : {
-      "options" : {
-        "filename" : "concat12",
-        "saveTable" : true,
-        "filetype" : "csv"
-      },
-      "tableList" : [ "vitis", "prof", "params", "dtFiltered" ]
-    }
-  }, {
-    "result_id" : "result",
-    "type" : "drop",
-    "params" : {
-      "column" : "File",
-      "table_id" : "result",
-      "options" : { }
-    }
-  }, {
-    "result_id" : "result",
-    "type" : "drop",
-    "params" : {
-      "column" : "File",
-      "table_id" : "result",
-      "options" : { }
-    }
+    "path" : "./src/resources/source_files/test.json",
+    "ids" : [ "ass3" ]
   } ],
   "targets" : [ {
     "path" : "./result",
     "extensions" : [ "csv", "html" ],
-    "id" : "result"
+    "id" : "ass3"
   } ]
 }
