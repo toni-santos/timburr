@@ -8,6 +8,10 @@ import pt.up.fe.els2024.ir.Options;
 import pt.up.fe.els2024.ir.Source;
 import pt.up.fe.els2024.ir.Target;
 import pt.up.fe.els2024.ir.ActionConfig;
+import pt.up.fe.els2024.semanticModel.actions.ActionAt;
+import pt.up.fe.els2024.semanticModel.actions.ActionAtParams;
+import pt.up.fe.els2024.semanticModel.actions.ActionJoin;
+import pt.up.fe.els2024.semanticModel.actions.ActionJoinParams;
 import pt.up.fe.els2024.semanticModel.runners.ActionsRunner;
 import pt.up.fe.els2024.semanticModel.runners.SourcesRunner;
 import pt.up.fe.els2024.semanticModel.runners.TablesRunner;
@@ -15,6 +19,7 @@ import pt.up.fe.els2024.semanticModel.runners.TargetsRunner;
 
 import java.io.IOException;
 import java.util.*;
+import java.util.stream.Collectors;
 
 
 public class Config {
@@ -74,17 +79,51 @@ public class Config {
             Config subConfig = new ConfigLoader(Map.of("json", new ConfigJSONParser())).load(options.subConfig(), "json");
             var temp_res = subConfig.subrun();
             // TODO: GET THE FINAL TABLE, SHOULD ALWAYS BE A SINGLE TABLE IF IT'S NOT THEN NOT OUR PROBLEM
-            result_tables.put(this.tables.get(0).getId(), temp_res.get("a1_64"));
+            result_tables.put(this.tables.get(0).getId(), temp_res);
         }
 
         Map<String, Table> actions_tables = new ActionsRunner(options).run(this.actions, result_tables);
         new TargetsRunner(options).run(this.targets, actions_tables);
     }
 
-    private Map<String, Table> subrun() throws IOException {
+    private Table subrun() throws IOException {
         Map<String, String> source_maps = new SourcesRunner(options).run(this.sources);
         Map<String, Table> result_tables = new TablesRunner(options).run(this.tables, source_maps);
-        Map<String, Table> actions_tables = new ActionsRunner(options).run(this.actions, result_tables);
-        return actions_tables;
+
+        /*
+        * result_table ids are of formaat x_number, where x is the defined name by the user and number the order number
+        * of the folder that was read, hence given different x's (a, b, and c) they are correlated by their _number
+        *
+        * we then need to group each of them together as if they were their own result_tables to pass them on to the
+        * ActionsRunner
+        *
+        * we expect for the final table result to be stored on a final called "final", it is what it is, if this isn't
+        * true it breaks :shrug:
+        * */
+        Map<String, Map<String, Table>> grouped = result_tables.entrySet().stream()
+                .collect(Collectors.groupingBy(
+                        entry -> entry.getKey().split("_")[1],
+                        Collectors.toMap(
+                                entry -> entry.getKey().split("_")[0],
+                                Map.Entry::getValue
+                        )
+                ));
+
+//        grouped.forEach((number, subMap) -> {
+//            System.out.println("NUMBER: " + number);
+//            subMap.forEach((id, table) ->
+//                    System.out.println("  ID: " + id + ", Table: " + table));
+//        });
+
+        Map<String, Table> actions_tables = new HashMap<>();
+        for (Map.Entry<String, Map<String, Table>> entry : grouped.entrySet()) {
+            Map<String, Table> res = new ActionsRunner(options).run(this.actions, entry.getValue());
+            for (var val : entry.getValue().entrySet()) {
+                actions_tables.put(val.getKey() + "_" + entry.getKey(), res.get("final"));
+            }
+        }
+
+        Table t = new ActionJoin(new ActionJoinParams(actions_tables.values().stream().toList(), Map.of("axis", 0))).run();
+        return t;
     }
 }

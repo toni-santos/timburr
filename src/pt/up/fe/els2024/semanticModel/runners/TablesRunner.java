@@ -113,7 +113,6 @@ public class TablesRunner extends Runner {
                     source_path = f.getPath() + "\\" + source_maps.get(table.getId());
                     Table t = this.resultTables(locations, full_locations, names, source_path);
                     result_tables.put(table.getId() + "_" + i, t);
-                    result_tables.get(table.getId() + "_" + i).printTable();
                 }
             } else {
                 source_path = source_maps.get(table.getId());

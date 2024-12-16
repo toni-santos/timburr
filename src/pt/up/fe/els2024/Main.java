@@ -160,6 +160,9 @@ public class Main {
             subConfig.sourceBasis("./src/resources/source_files/assignment_3");
             subConfig.addTable("a1")
                 .addColumnToTable("a1", "test", "t", "total.results.dynamic.", "");
+            subConfig.at("final", "a1", 0, 0);
+            // TODO: there's a bug with this :P
+            subConfig.convertFileToFolder();
             /* DEPENDS ON USER CONFIG */
 
             try {
