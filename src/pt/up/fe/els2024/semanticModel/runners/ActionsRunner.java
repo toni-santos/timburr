@@ -34,9 +34,9 @@ public class ActionsRunner extends Runner {
     }
 
     private Action configToAction(ActionConfig actionConfig, Map<String, Table> resultTables) {
-        System.out.println(actionConfig.result_id());
         return switch (actionConfig.type()) {
             case "average" -> ActionAverage.build(actionConfig, resultTables);
+            case "sum" -> ActionSum.build(actionConfig, resultTables);
             case "max" -> ActionMax.build(actionConfig, resultTables);
             case "min" -> ActionMin.build(actionConfig, resultTables);
             case "join" -> ActionJoin.build(actionConfig, resultTables);
