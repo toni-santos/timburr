@@ -1,5 +1,6 @@
-Table params(src: "src", result:"chill_guy")
-Table table2
+Source source("./src/resources/source_files/test.json": String, "table2": String, "table3": String)
+Target tar("./result":String, [csv,html]:List, "table2":String)
+Table table2(["Num", "num", ".num"]:Column, ["Num2", "num2", ".num2"]:Column, ["Num3", "num3", ".num3"]:Column)
 Table table3
 
 action columnAverage(tableID: table, columnID: String) String ->

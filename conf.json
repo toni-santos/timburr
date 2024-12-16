@@ -1,25 +1,33 @@
 {
   "tables" : [ {
     "columns" : [ {
-      "name" : "Name",
+      "name" : "Num",
       "default_" : "",
-      "id" : "name3",
-      "value" : ""
+      "id" : "num",
+      "value" : ".num"
     }, {
-      "name" : "Name2",
+      "name" : "Num2",
       "default_" : "",
-      "id" : "",
-      "value" : ""
+      "id" : "num2",
+      "value" : ".num2"
+    }, {
+      "name" : "Num3",
+      "default_" : "",
+      "id" : "num3",
+      "value" : ".num3"
     } ],
-    "id" : "ass3"
+    "id" : "table2"
+  }, {
+    "columns" : [ ],
+    "id" : "table3"
   } ],
   "sources" : [ {
     "path" : "./src/resources/source_files/test.json",
-    "ids" : [ "ass3" ]
+    "ids" : [ "table2", "table3" ]
   } ],
   "targets" : [ {
     "path" : "./result",
     "extensions" : [ "csv", "html" ],
-    "id" : "ass3"
+    "id" : "table2"
   } ]
 }

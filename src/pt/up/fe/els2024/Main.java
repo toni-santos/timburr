@@ -66,13 +66,14 @@ public class Main {
 
 
         //new
-        conf.addSource("./src/resources/source_files/test.json", "ass3");
+        conf.addSource("./src/resources/source_files/test.json", "table2","table3");
 
-        conf.addTarget("./result", List.of("csv","html"), "ass3");
+        conf.addTarget("./result", List.of("csv","html"), "table2");
 
-        conf.addTable("ass3")
-                .addColumnToTable("ass3", "Name", "name3", "", "")
-                .addColumnToTable("ass3", "Name2", "", "", "");
+        conf.addTable("table2")
+                .addColumnToTable("table2", "num", "num", ".num", "")
+                .addColumnToTable("table2", "name", "name_k", ".name_k", "");
+    conf.addTable("table3");
 
         conf.build("conf", false);
         conf.run();

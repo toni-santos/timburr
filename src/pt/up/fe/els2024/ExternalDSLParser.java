@@ -1,0 +1,265 @@
+package pt.up.fe.els2024;
+
+import com.google.inject.Inject;
+import org.eclipse.emf.common.util.URI;
+import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
+import org.eclipse.xtext.parser.IParser;
+import pt.up.fe.els2024.g7.tabledsl.TableDslStandaloneSetup;
+import pt.up.fe.els2024.g7.tabledsl.tableDsl.Source;
+import pt.up.fe.els2024.g7.tabledsl.tableDsl.Table;
+import pt.up.fe.els2024.g7.tabledsl.tableDsl.Target;
+
+import java.io.IOException;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.*;
+import java.util.stream.Collectors;
+
+import javax.tools.*;
+import java.io.*;
+import java.lang.reflect.*;
+
+public class ExternalDSLParser {
+
+    @Inject
+    private IParser parser;
+
+    public ExternalDSLParser() {
+        // EMF Registration is important,
+        // otherwise cross-references (e.g., type.getSuperType()) will always return null
+        var injector = new TableDslStandaloneSetup().createInjectorAndDoEMFRegistration();
+        injector.injectMembers(this);
+    }
+
+    public static void main(String[] args) {
+
+        // File extension is important!
+        // If it is not the same as defined in the xtext configuration, it will not find it
+        var code = new ExternalDSLParser().parse("example.tabledsl");
+        try {
+            executeJavaCode(code);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    public String parse(String filePath) {
+
+        ResourceSet resourceSet = new ResourceSetImpl();
+        Resource resource = resourceSet.createResource(URI.createFileURI(filePath));
+        try {
+            resource.load(Collections.emptyMap());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        var errors = resource.getErrors();
+        if (!errors.isEmpty()) {
+            var message = "There were errors:\n" + errors.stream()
+                    .map(Object::toString)
+                    .collect(Collectors.joining("\n- ", "- ", "\n"));
+            throw new RuntimeException(message);
+        }
+
+        LinkedHashMap<String, String> sourceMap = new LinkedHashMap<>();
+        LinkedHashMap<String, Object> targetMap = new LinkedHashMap<>();
+        LinkedHashMap<String, Object> tableMap = new LinkedHashMap<>();
+
+        var treeIterator = resource.getAllContents();
+        while(treeIterator.hasNext()) {
+            var element = treeIterator.next();
+
+            if (element instanceof Source source) {
+                System.out.println("\n\nFound source: " + source.getName());
+                if (!source.getParams().isEmpty()) {
+                    for (var param : source.getParams()) {
+                        String mapKey = param.getName();
+                        String  mapValue = param.getValues().toString().replaceAll("[\\[\\]]", "");
+                        sourceMap.put(mapKey, mapValue);
+                    }
+                }
+                System.out.println("Source Map: " + sourceMap);
+            }
+
+            if (element instanceof Target target) {
+                System.out.println("\n\nFound target: " + target.getName());
+                if (!target.getParams().isEmpty()) {
+                    for (var param : target.getParams()) {
+                        String paramName = param.getName();
+                        switch (param.getValues().getFirst()) {
+                            case "String":
+                                targetMap.put(paramName, param.getValues());
+                                break;
+                            case "List":
+                                String listItems = param.getList().getItems().toString();
+                                paramName = String.valueOf(param.getValues());
+                                targetMap.put(listItems, paramName); // Key: list, Value: type
+                                break;
+                            default:
+                                System.out.println("Unexpected value type for param: " + paramName);
+                                break;
+                        }
+                    }
+                }
+                System.out.println("Target Map: " + targetMap);
+            }
+
+            if (element instanceof Table table) {
+                System.out.println("\nFound table: " + table.getName());
+                LinkedHashMap thisTableMap = new LinkedHashMap();
+                if (!table.getParams().isEmpty()) {
+                    for (var param : table.getParams()) {
+                        String paramName = param.getValues().getFirst();
+                        switch (paramName) {
+                            case "String":
+                                tableMap.put(paramName, param.getValues());
+                                break;
+                            case "Column":
+                                String listItems = param.getList().getItems().toString();
+                                thisTableMap.put(listItems, paramName);
+                                break;
+                            default:
+                                System.out.println("Unexpected value type for param: " + paramName);
+                                break;
+                        }
+                    }
+                }
+                tableMap.put(table.getName(), thisTableMap); // Key: name, Value: Map ( Key: list, Value: type )
+                System.out.println("Table Map: " + tableMap);
+            }
+        }
+        return generateJavaCode(sourceMap, targetMap, tableMap);
+    }
+
+    public String generateJavaCode(
+            LinkedHashMap<String, String> sourceMap,
+            LinkedHashMap<String, Object> targetMap,
+            LinkedHashMap<String, Object> tableMap
+    ) {
+
+        System.out.println("\nGenerating Java code...\n");
+
+        StringBuilder code = new StringBuilder();
+
+        code.append("var conf = ConfigBuilder.exportAs(\"json\");\n\n");
+
+        /* SOURCE */
+        StringBuilder sources = new StringBuilder();
+        for (String sourceKey : sourceMap.keySet()) {
+            if (!sources.isEmpty()) sources.append(", ");
+            sources.append("\"").append(sourceKey).append("\"");
+        }
+
+        code.append("conf.addSource(")
+                .append(sources)
+                .append(");\n\n");
+
+        /* TARGET */
+        StringBuilder targetParams = new StringBuilder();
+        for (String targetKey : targetMap.keySet()) {
+            if (!targetParams.isEmpty()) targetParams.append(", ");
+            if (targetKey.startsWith("[") && targetKey.endsWith("]")) {
+                targetKey = targetKey.substring(1, targetKey.length() - 1);
+                targetParams.append("List.of(")
+                        .append("\"")
+                        .append(targetKey.replace(", ", "\",\""))
+                        .append("\"")
+                        .append(")");
+            } else {
+                targetParams.append("\"").append(targetKey).append("\"");
+            }
+        }
+        code.append("conf.addTarget(")
+                .append(targetParams)
+                .append(");\n\n");
+
+        /* TABLES */
+            for (String tableName : tableMap.keySet()) {
+                code.append("conf.addTable(\"")
+                        .append(tableName)
+                        .append("\")");
+
+                Map<String, String> columns = (Map<String, String>) tableMap.get(tableName);
+                if (columns != null && !columns.isEmpty()) {
+                    for (Map.Entry<String, String> column : columns.entrySet()) {
+                        String columnName = column.getKey();
+                        String columnType = column.getValue();
+
+                        if ("Column".equals(columnType)) {
+                            StringBuilder columnParameters = new StringBuilder();
+
+                            if (columnName.startsWith("[") && columnName.endsWith("]")) {
+                                String[] listItems = columnName.substring(1, columnName.length() - 1).split(",\\s*");
+                                for (String item : listItems) {
+                                    if (!columnParameters.isEmpty()) columnParameters.append(", ");
+                                    columnParameters.append("\"").append(item).append("\"");
+                                }
+                            } else {
+                                if (!columnParameters.isEmpty()) columnParameters.append(", ");
+                                columnParameters.append("\"").append(columnName).append("\"");
+                            }
+
+                            if (!columnParameters.isEmpty()) {
+                                code.append("\n\t.addColumnToTable(\"")
+                                        .append(tableName)
+                                        .append("\", ")
+                                        .append(columnParameters)
+                                        .append(", \"\")");
+                            }
+                        }
+                    }
+                }
+        code.append(";\n");
+        }
+
+        code.append("conf.build(\"conf\", true);\n" + "conf.run();\n");
+        return code.toString();
+    }
+
+    public static void executeJavaCode(String code) throws Exception {
+        String codePrefix =
+                "package pt.up.fe.els2024;\n\n" +
+                        "import pt.up.fe.els2024.semanticModel.ConfigBuilder;\n" +
+                        "import pt.up.fe.els2024.semanticModel.Table;\n" +
+                        "import pt.up.fe.specs.util.SpecsIo;\n\n" +
+                        "import java.io.IOException;\n" +
+                        "import java.util.List;\n" +
+                        "import java.util.Map;\n" +
+                        "import java.util.function.Function;\n\n" +
+                        "public class executableConfig {\n\n" +
+                        "    static Function<String, Function<String, String>> fileContentDir = (dir) -> (path) -> SpecsIo.getResource(dir + path);\n" +
+                        "    static String directory = \"resources/source_files/\";\n" +
+                        "    static Function<String, String> fromSources = fileContentDir.apply(directory);\n\n" +
+                        "    public static void main(String[] args) throws Exception {\n";
+
+        String codeSuffix = "\n    }\n}";
+
+        code = codePrefix + code + codeSuffix;
+
+        String fileName = "src/pt/up/fe/els2024/executableConfig.java";
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
+            writer.write(code);
+        }
+
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        int compileResult = compiler.run(null, null, null, fileName);
+        if (compileResult != 0) {
+            throw new RuntimeException("Compilation failed");
+        }
+
+        String className = "pt.up.fe.els2024.executableConfig";
+        URL[] classLoaderUrls = new URL[]{new File("src").toURI().toURL()};
+        URLClassLoader classLoader = new URLClassLoader(classLoaderUrls);
+
+        Class<?> cls = Class.forName(className, true, classLoader);
+
+        Method method = cls.getMethod("main", String[].class);
+        method.invoke(null, (Object) new String[]{});
+
+        new File(fileName).delete();
+        new File("src/pt/up/fe/els2024/executableConfig.class").delete();
+    }
+}

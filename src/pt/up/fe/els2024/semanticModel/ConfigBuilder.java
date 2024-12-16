@@ -56,7 +56,7 @@ public class ConfigBuilder {
             throw new IllegalArgumentException("Table with id '" + tableId + "' does not exist.");
         }
         Map<String, String> columns = tables.get(tableId);
-        //columns.put(columnId, name);
+        columns.put(columnId, name);
         serializer.addColumnToTable(tableId, name, columnId, value, defaultValue);
         return this;
     }
