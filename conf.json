@@ -1,33 +1,54 @@
 {
   "tables" : [ {
     "columns" : [ {
-      "name" : "Num",
+      "name" : "CCP Alpha",
       "default_" : "",
-      "id" : "num",
-      "value" : ".num"
+      "id" : "ccp",
+      "value" : "params.ccp_alpha"
     }, {
-      "name" : "Num2",
+      "name" : "Min Samples Split",
       "default_" : "",
-      "id" : "num2",
-      "value" : ".num2"
-    }, {
-      "name" : "Num3",
-      "default_" : "",
-      "id" : "num3",
-      "value" : ".num3"
+      "id" : "split",
+      "value" : "params.min_samples_split"
     } ],
-    "id" : "table2"
-  }, {
-    "columns" : [ ],
-    "id" : "table3"
+    "id" : "dt1"
   } ],
   "sources" : [ {
-    "path" : "./src/resources/source_files/test.json",
-    "ids" : [ "table2", "table3" ]
+    "path" : "./src/resources/source_files/assignment_1",
+    "ids" : [ "dt1", "dt2" ]
+  } ],
+  "options" : [ {
+    "keepFileCol" : true
+  }, {
+    "convertFileToFolder" : true
+  } ],
+  "actions" : [ {
+    "result_id" : "dt1",
+    "type" : "drop",
+    "params" : {
+      "column" : "CCP Alpha",
+      "table_id" : "dt1",
+      "options" : {
+        "filename" : "dropppp",
+        "saveTable" : true,
+        "filetype" : "csv"
+      }
+    }
+  }, {
+    "result_id" : "min_join",
+    "type" : "join",
+    "params" : {
+      "options" : {
+        "filename" : "concat12",
+        "saveTable" : true,
+        "filetype" : "csv"
+      },
+      "tableList" : [ "dt1", "dt2" ]
+    }
   } ],
   "targets" : [ {
     "path" : "./result",
     "extensions" : [ "csv", "html" ],
-    "id" : "table2"
+    "id" : "dt1"
   } ]
 }

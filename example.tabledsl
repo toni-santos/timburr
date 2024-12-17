@@ -1,16 +1,10 @@
-Source source("./src/resources/source_files/test.json": String, "table2": String, "table3": String)
-Target tar("./result":String, [csv,html]:List, "table2":String)
-Table table2(["Num", "num", ".num"]:Column, ["Num2", "num2", ".num2"]:Column, ["Num3", "num3", ".num3"]:Column)
-Table table3
+Source source("./src/resources/source_files/assignment_1": String, "dt1": String, "dt2": String)
+Target tar("./result":String, [csv,html]:List, "dt1":String)
+Table dt1(["CCP Alpha", "ccp", "params.ccp_alpha"]:Column, ["Min Samples Split", "split", "params.min_samples_split"]:Column)
 
-action columnAverage(tableID: table, columnID: String) String ->
-    colavg = params.getColumn(columnId).avg()
-    Table joinedTable = params.join(tabl2,table3)
+action drop("dt1": String, "dt1": String, "CCP Alpha": String, {"saveTable": true, "filename": "dropppp", "filetype": "csv"}: Map) Table ->
 
-    return colavg
+action join("min_join": String, ["dt1","dt2"]: List, {"saveTable": true, "filename": "concat12", "filetype": "csv"}: Map) Table ->
 
-action printColumn(columnID: String) String ->
-    col = params.getColumn(columnId).avg()
-
-    print(col)
-    return col
+action keepFileCol() void ->
+action convertFileToFolder() void ->

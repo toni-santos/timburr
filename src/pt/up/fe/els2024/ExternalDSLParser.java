@@ -1,5 +1,6 @@
 package pt.up.fe.els2024;
 
+import com.google.errorprone.annotations.Var;
 import com.google.inject.Inject;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -7,14 +8,16 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.xtext.parser.IParser;
 import pt.up.fe.els2024.g7.tabledsl.TableDslStandaloneSetup;
-import pt.up.fe.els2024.g7.tabledsl.tableDsl.Source;
-import pt.up.fe.els2024.g7.tabledsl.tableDsl.Table;
-import pt.up.fe.els2024.g7.tabledsl.tableDsl.Target;
+import pt.up.fe.els2024.g7.tabledsl.tableDsl.*;
+import pt.up.fe.els2024.g7.tabledsl.tableDsl.impl.ExpressionImpl;
+import pt.up.fe.els2024.g7.tabledsl.tableDsl.impl.VariableReferenceImpl;
 
 import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.*;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import javax.tools.*;
@@ -67,13 +70,14 @@ public class ExternalDSLParser {
         LinkedHashMap<String, String> sourceMap = new LinkedHashMap<>();
         LinkedHashMap<String, Object> targetMap = new LinkedHashMap<>();
         LinkedHashMap<String, Object> tableMap = new LinkedHashMap<>();
+        LinkedList<LinkedHashMap<String, Object>> actionList = new LinkedList<>();
 
         var treeIterator = resource.getAllContents();
         while(treeIterator.hasNext()) {
             var element = treeIterator.next();
 
             if (element instanceof Source source) {
-                System.out.println("\n\nFound source: " + source.getName());
+                System.out.println("\nFound source: " + source.getName());
                 if (!source.getParams().isEmpty()) {
                     for (var param : source.getParams()) {
                         String mapKey = param.getName();
@@ -85,7 +89,7 @@ public class ExternalDSLParser {
             }
 
             if (element instanceof Target target) {
-                System.out.println("\n\nFound target: " + target.getName());
+                System.out.println("\nFound target: " + target.getName());
                 if (!target.getParams().isEmpty()) {
                     for (var param : target.getParams()) {
                         String paramName = param.getName();
@@ -130,14 +134,189 @@ public class ExternalDSLParser {
                 tableMap.put(table.getName(), thisTableMap); // Key: name, Value: Map ( Key: list, Value: type )
                 System.out.println("Table Map: " + tableMap);
             }
+
+
+//            if (element instanceof Action action) {
+//                System.out.println("\nFound action: " + action.getName());
+//                for (var param : action.getParameters()) {
+//                    System.out.println("\tparams: " + param.getName());
+//                }
+//                System.out.println("-> " + action.getReturnType());
+//                System.out.println("\t{");
+//                for (var statement : action.getStatements()) {
+//                    if (statement instanceof Assignment a) {
+//                        if(a.getType() != null) System.out.println("\n\t\tA-type: " + a.getType());
+//                        else System.out.println("\n\t\tA-type: Not specificed");
+//                        System.out.println("\t\tA-variables: "+ a.getVariable());
+//                        var exp = a.getExpression();
+//                        if (exp instanceof ActionAccess){
+//                            System.out.println("\t\tA-methods: "+((ActionAccess) exp).getMethod());
+//                            System.out.println("\t\tA-caller: "+((ActionAccess) exp).getTable());
+//                            var args = ((ActionAccess) exp).getArguments();
+//                            for(var arg : args) {
+//                                if (arg instanceof VariableReferenceImpl vr)
+//                                    System.out.println("\t\tA-arg: " + vr.getName());
+//                                else System.out.println("\t\tA-arg: undefined argument");
+//                            }
+//                        }
+//
+//                    }
+//                    // TODO: Will this be used?
+//                    //if (statement instanceof FunctionCall fc) {
+//                    //    System.out.println("\tFC: " + fc.getName() +"("+ fc.getArguments() +")");
+//                    //}
+//                    if (statement instanceof ReturnStatement rs) {
+//                        if (rs.getExpression() instanceof VariableReferenceImpl vr)
+//                            System.out.println("\t\tA-return: " + vr.getName());
+//                        else System.out.println("\t\tA-return: undefined variable");
+//                    }
+//                }
+//                System.out.println("\t}");
+//            }
+
+            if (element instanceof Action action) {
+                System.out.println("\nFound action: " + action.getName());
+                LinkedHashMap<String, Object> actionMap = new LinkedHashMap<>();
+                actionMap.put("name", action.getName());
+                ArrayList<Object> paramsList = new ArrayList<>();
+
+                for (var param : action.getParameters()) {
+                    // handle Map parameters
+                    if (param.getMap() != null) {
+                        System.out.println("\t" + param.getMap().getItems() +": "+param.getValues().getFirst());
+                        List<String> flatMapItems = param.getMap().getItems().stream().toList();
+                        StringBuilder mapBuilder = new StringBuilder("Map.of(");
+
+                        for (int i = 0; i < flatMapItems.size(); i += 2) {
+                            Object key = flatMapItems.get(i);
+                            Object value = flatMapItems.get(i + 1);
+
+                            if ("true".equalsIgnoreCase(key.toString()) || "false".equalsIgnoreCase(key.toString())) {
+                                mapBuilder.append(Boolean.parseBoolean(key.toString()));
+                            } else {
+                                mapBuilder.append("\"").append(key).append("\"");
+                            }
+
+                            mapBuilder.append(", ");
+
+                            if ("true".equalsIgnoreCase(value.toString()) || "false".equalsIgnoreCase(value.toString())) {
+                                mapBuilder.append(Boolean.parseBoolean(value.toString()));
+                            } else {
+                                mapBuilder.append("\"").append(value).append("\"");
+                            }
+
+                            if (i + 2 < flatMapItems.size()) {
+                                mapBuilder.append(", ");
+                            }
+                        }
+
+                        mapBuilder.append(")");
+                        paramsList.add(mapBuilder);
+
+                    } else if (param.getList() != null) {
+                        // handle List parameters
+                        System.out.println("LIST: " + param.getList().getItems());
+                        List<String> listItems = param.getList().getItems();
+                        StringBuilder listBuilder = new StringBuilder("List.of(");
+                        for (var item : listItems) {
+                                listBuilder.append("\"").append(item).append("\",");
+
+
+                        }
+                        // remove trailing comma
+                        listBuilder.deleteCharAt(listBuilder.length() - 1);
+                        listBuilder.append(")");
+                        paramsList.add(listBuilder);
+
+                    } else {
+                        // handle simple parameters
+                        System.out.println("\t" + param.getName() + ": " + param.getValues().getFirst());
+
+                        if ("Bool".equals(param.getValues().getFirst())) {
+                            boolean boolValue = Boolean.parseBoolean(param.getName());
+                            paramsList.add(boolValue);
+                        } else {
+                            paramsList.add(param.getName());
+                        }
+                    }
+                }
+                actionMap.put("params", paramsList);
+
+                String returnType = action.getReturnType();
+                actionMap.put("returnType", returnType);
+                System.out.println("-> " + returnType);
+
+                System.out.println("\t{");
+                List<Map<String, Object>> statementList = new ArrayList<>();
+
+                for (var statement : action.getStatements()) {
+                    Map<String, Object> statementMap = new LinkedHashMap<>();
+
+                    if (statement instanceof Assignment a) {
+                        if (a.getType() != null) {
+                            statementMap.put("type", a.getType());
+                            System.out.println("\n\t\tA-type: " + a.getType());
+                        } else {
+                            statementMap.put("type", "Not specified");
+                            System.out.println("\n\t\tA-type: Not specified");
+                        }
+
+                        statementMap.put("variable", a.getVariable());
+                        System.out.println("\t\tA-variables: " + a.getVariable());
+
+                        var exp = a.getExpression();
+                        if (exp instanceof ActionAccess) {
+                            List<String> methods = ((ActionAccess) exp).getMethod();
+                            statementMap.put("methods", methods);
+                            System.out.println("\t\tA-methods: " + methods);
+
+                            String caller = ((ActionAccess) exp).getTable();
+                            statementMap.put("caller", caller);
+                            System.out.println("\t\tA-caller: " + caller);
+
+                            List<String> arguments = new ArrayList<>();
+                            var args = ((ActionAccess) exp).getArguments();
+                            for (var arg : args) {
+                                if (arg instanceof VariableReferenceImpl vr) {
+                                    arguments.add(vr.getName());
+                                    System.out.println("\t\tA-arg: " + vr.getName());
+                                } else {
+                                    arguments.add("undefined argument");
+                                    System.out.println("\t\tA-arg: undefined argument");
+                                }
+                            }
+                            statementMap.put("arguments", arguments);
+                        }
+                    }
+
+                    if (statement instanceof ReturnStatement rs) {
+                        String returnValue = "undefined variable";
+                        if (rs.getExpression() instanceof VariableReferenceImpl vr) {
+                            returnValue = vr.getName();
+                        }
+                        statementMap.put("return", returnValue);
+                        System.out.println("\t\tA-return: " + returnValue);
+                    }
+
+                    statementList.add(statementMap);
+                }
+
+                actionMap.put("statements", statementList);
+                System.out.println("\t}");
+
+                actionList.add(actionMap);
+            }
+
         }
-        return generateJavaCode(sourceMap, targetMap, tableMap);
+        return generateJavaCode(sourceMap, targetMap, tableMap, actionList);
+        //return String.valueOf("Done.");
     }
 
     public String generateJavaCode(
             LinkedHashMap<String, String> sourceMap,
             LinkedHashMap<String, Object> targetMap,
-            LinkedHashMap<String, Object> tableMap
+            LinkedHashMap<String, Object> tableMap,
+            LinkedList<LinkedHashMap<String, Object>> actionList
     ) {
 
         System.out.println("\nGenerating Java code...\n");
@@ -215,7 +394,35 @@ public class ExternalDSLParser {
         code.append(";\n");
         }
 
+        /* ACTIONS */
+        for (LinkedHashMap<String, Object> action : actionList) {
+            String actionName = (String) action.get("name");
+            List<Object> params = (List<Object>) action.get("params");
+
+            code.append("\nconf.")
+                    .append(actionName)
+                    .append("(");
+
+            StringBuilder paramList = new StringBuilder();
+            for (Object param : params) {
+                if (param instanceof String) {
+                    paramList.append("\"").append(param).append("\"");
+                } else {
+                    paramList.append(param);
+                }
+                paramList.append(", ");
+            }
+
+            if (paramList.length() > 0) {
+                paramList.setLength(paramList.length() - 2); // Remove trailing ", "
+            }
+
+            code.append(paramList)
+                    .append(");\n");
+        }
+
         code.append("conf.build(\"conf\", true);\n" + "conf.run();\n");
+        System.out.println(code);
         return code.toString();
     }
 
