@@ -7,22 +7,23 @@ subconfig {
     Source source("analysis.xml": String, "a1": String)
     Source source("analysis.yaml": String, "a2": String)
     Source source("profiling.json": String, "p1": String)
-    Target tar("./test":String, [csv,html]:List, "a1":String)
+    Target tar("./test":String, ["csv","html"]:List, "a1":String)
 
-    action sourceBasis("./src/resources/source_files/assignment_3/": String) void ->
+    // not needed
+    // action sourceBasis("./src/resources/source_files/assignment_3/": String) void ->
 
     Table a1(["test", "t", "total.results.static."]:Column)
     action at("a1": String, "a1": String, 3: int, 3: int) Table ->
-    action suffixColumns("final": String, "a1": String, [nodes, functions]: List, "(Static)": String) Table ->
+    action suffixColumns("final": String, "a1": String, ["nodes", "functions"]: List, "(Static)": String) Table ->
 
     Table a2(["test", "t", "total.results.dynamic."]:Column)
     action at("a2": String, "a2": String, 3: int, 3: int) Table ->
     action drop("a2": String, "a2": String, "File": String, {saveTable: false}: Map) Table ->
-    action suffixColumns("final": String, "a2": String, [calls, interaction]: List, "(Dynamic)": String) Table ->
+    action suffixColumns("final": String, "a2": String, ["calls", "interaction"]: List, "(Dynamic)": String) Table ->
 
     Table p1(["test", "t", "functions"]:Column)
     action at("p1": String, "p1": String, 3: int, 3: int) Table ->
-    action getTopX("p1": String, "p1": String, "time%": String, 3: int, [time%, name]: List) Table ->
+    action getTopX("p1": String, "p1": String, "time%": String, 3: int, ["time%", "name"]: List, false: Bool) Table ->
     action join("final": String, [a1, a2, a3]: List, {saveTable: false}: Map) Table ->
 }
 
