@@ -45,15 +45,15 @@
         "ids" : [ "p1" ]
       } ],
       "options" : [ {
-        "sourceBasis" : "./src/resources/source_files/assignment_3"
+        "sourceBasis" : "./src/resources/source_files/assignment_3/"
       } ],
       "actions" : [ {
         "result_id" : "a1",
         "type" : "at",
         "params" : {
-          "x" : 0,
           "y" : 0,
-          "table" : "a1"
+          "table" : "a1",
+          "x" : 0
         }
       }, {
         "result_id" : "final",
@@ -68,19 +68,19 @@
         "result_id" : "a2",
         "type" : "at",
         "params" : {
-          "x" : 0,
           "y" : 0,
-          "table" : "a2"
+          "table" : "a2",
+          "x" : 0
         }
       }, {
         "result_id" : "a2",
         "type" : "drop",
         "params" : {
+          "table_id" : "a2",
+          "column" : "File",
           "options" : {
             "saveTable" : false
-          },
-          "table_id" : "a2",
-          "column" : "File"
+          }
         }
       }, {
         "result_id" : "final",
@@ -95,28 +95,28 @@
         "result_id" : "p1",
         "type" : "at",
         "params" : {
-          "x" : 0,
           "y" : 0,
-          "table" : "p1"
+          "table" : "p1",
+          "x" : 0
         }
       }, {
         "result_id" : "p1",
         "type" : "topx",
         "params" : {
-          "reverse" : false,
-          "keep" : [ "time%", "name" ],
           "amount" : 3,
           "table_id" : "p1",
-          "column" : "time%"
+          "column" : "time%",
+          "reverse" : false,
+          "keep" : [ "time%", "name" ]
         }
       }, {
         "result_id" : "final",
         "type" : "join",
         "params" : {
-          "tableList" : [ "a1", "a2", "p1" ],
           "options" : {
             "saveTable" : false
-          }
+          },
+          "tableList" : [ "a1", "a2", "p1" ]
         }
       } ],
       "targets" : [ {
@@ -130,8 +130,8 @@
     "result_id" : "ass3",
     "type" : "compute",
     "params" : {
-      "table_id" : "ass3",
-      "types" : [ "average", "sum" ]
+      "types" : [ "average", "sum" ],
+      "table_id" : "ass3"
     }
   } ],
   "targets" : [ {

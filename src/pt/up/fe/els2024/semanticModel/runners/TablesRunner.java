@@ -110,7 +110,7 @@ public class TablesRunner extends Runner {
                 File basis = new File(options.sourceBasis());
                 for (int i = 0; i < basis.listFiles(File::isDirectory).length; i++) {
                     File f = basis.listFiles(File::isDirectory)[i];
-                    source_path = f.getPath() + "\\" + source_maps.get(table.getId());
+                    source_path = f.getPath() + "/" + source_maps.get(table.getId());
                     Table t = this.resultTables(locations, full_locations, names, source_path);
                     result_tables.put(table.getId() + "_" + i, t);
                 }

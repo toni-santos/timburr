@@ -1,10 +1,29 @@
-Source source("./src/resources/source_files/assignment_1": String, "dt1": String, "dt2": String)
-Target tar("./result":String, [csv,html]:List, "dt1":String)
-Table dt1(["CCP Alpha", "ccp", "params.ccp_alpha"]:Column, ["Min Samples Split", "split", "params.min_samples_split"]:Column)
+Source source("./src/resources/source_files/assignment_3": String, "ass3": String)
+Target tar("./exp":String, [csv,html]:List, "ass3":String)
 
-action drop("dt1": String, "dt1": String, "CCP Alpha": String, {"saveTable": true, "filename": "dropppp", "filetype": "csv"}: Map) Table ->
+Table ass3()
 
-action join("min_join": String, ["dt1","dt2"]: List, {"saveTable": true, "filename": "concat12", "filetype": "csv"}: Map) Table ->
+subconfig {
+    Source source("analysis.xml": String, "a1": String)
+    Source source("analysis.yaml": String, "a2": String)
+    Source source("profiling.json": String, "p1": String)
+    Target tar("./test":String, [csv,html]:List, "a1":String)
 
-action keepFileCol() void ->
-action convertFileToFolder() void ->
+    action sourceBasis("./src/resources/source_files/assignment_3/": String) void ->
+
+    Table a1(["test", "t", "total.results.static."]:Column)
+    action at("a1": String, "a1": String, 3: int, 3: int) Table ->
+    action suffixColumns("final": String, "a1": String, [nodes, functions]: List, "(Static)": String) Table ->
+
+    Table a2(["test", "t", "total.results.dynamic."]:Column)
+    action at("a2": String, "a2": String, 3: int, 3: int) Table ->
+    action drop("a2": String, "a2": String, "File": String, {saveTable: false}: Map) Table ->
+    action suffixColumns("final": String, "a2": String, [calls, interaction]: List, "(Dynamic)": String) Table ->
+
+    Table p1(["test", "t", "functions"]:Column)
+    action at("p1": String, "p1": String, 3: int, 3: int) Table ->
+    action getTopX("p1": String, "p1": String, "time%": String, 3: int, [time%, name]: List) Table ->
+    action join("final": String, [a1, a2, a3]: List, {saveTable: false}: Map) Table ->
+}
+
+action compute ("ass3": String, "ass3": String, [average, sum]: List) Table ->

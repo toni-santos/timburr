@@ -137,7 +137,7 @@ public class Main {
             subConfig.addSource("analysis.yaml", "a2");
             subConfig.addSource("profiling.json", "p1");
             subConfig.addTarget("./test", List.of("csv", "html"), "a1");
-            subConfig.sourceBasis("./src/resources/source_files/assignment_3");
+            subConfig.sourceBasis("./src/resources/source_files/assignment_3/");
 
             subConfig.addTable("a1")
                 .addColumnToTable("a1", "test", "t", "total.results.static.", "");

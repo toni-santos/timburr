@@ -1,139 +1,38 @@
 {
   "tables" : [ {
     "columns" : [ {
-      "name" : "all",
+      "name" : "CCP Alpha",
       "default_" : "",
-      "id" : "r",
-      "value" : "AreaEstimates.Resources"
-    } ],
-    "id" : "vitis"
-  }, {
-    "columns" : [ {
-      "name" : "functions",
+      "id" : "ccp",
+      "value" : "params.ccp_alpha"
+    }, {
+      "name" : "Min Samples Split",
       "default_" : "",
-      "id" : "t",
-      "value" : "functions"
+      "id" : "split",
+      "value" : "params.min_samples_split"
     } ],
-    "id" : "prof"
-  }, {
-    "columns" : [ {
-      "name" : "Hello",
-      "default_" : "",
-      "id" : "x",
-      "value" : ""
-    } ],
-    "id" : "dt"
+    "id" : "dt1"
   } ],
   "sources" : [ {
-    "path" : "./src/resources/source_files/assignment_2/vitis-report.xml",
-    "ids" : [ "vitis" ]
-  }, {
-    "path" : "./src/resources/source_files/assignment_2/decision_tree.yaml",
-    "ids" : [ "dt" ]
-  }, {
-    "path" : "./src/resources/source_files/assignment_2/profiling.json",
-    "ids" : [ "prof" ]
-  } ],
-  "options" : [ {
-    "keepFileCol" : true
-  }, {
-    "convertFileToFolder" : true
+    "path" : "./src/resources/source_files/assignment_1",
+    "ids" : [ "dt1", "dt2", "analysis.xml", "a1", "analysis.yaml", "a2", "profiling.json", "p1" ]
   } ],
   "actions" : [ {
-    "result_id" : "dt",
-    "type" : "at",
-    "params" : {
-      "table" : "dt",
-      "x" : 0,
-      "y" : 0
-    }
-  }, {
-    "result_id" : "params",
-    "type" : "select",
-    "params" : {
-      "columns" : [ "params" ],
-      "table" : "dt"
-    }
-  }, {
-    "result_id" : "params",
-    "type" : "at",
-    "params" : {
-      "table" : "params",
-      "x" : 0,
-      "y" : 0
-    }
-  }, {
-    "result_id" : "dtFiltered",
-    "type" : "filter",
-    "params" : {
-      "table" : "dt",
-      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ],
-      "reverse" : true
-    }
-  }, {
-    "result_id" : "prof",
-    "type" : "at",
-    "params" : {
-      "table" : "prof",
-      "x" : 0,
-      "y" : 0
-    }
-  }, {
-    "result_id" : "prof",
-    "type" : "filter",
-    "params" : {
-      "table" : "prof",
-      "keep" : [ "pt.up.fe.els2024.semanticModel.Table" ],
-      "reverse" : true
-    }
-  }, {
-    "result_id" : "prof",
-    "type" : "max",
+    "result_id" : "dt1",
+    "type" : "drop",
     "params" : {
       "options" : {
-        "saveRow" : true
-      },
-      "table_id" : "prof",
-      "column" : "time%"
-    }
-  }, {
-    "result_id" : "prof",
-    "type" : "select",
-    "params" : {
-      "columns" : [ "name", "time%" ],
-      "table" : "prof"
-    }
-  }, {
-    "result_id" : "result",
-    "type" : "join",
-    "params" : {
-      "tableList" : [ "vitis", "prof", "params", "dtFiltered" ],
-      "options" : {
-        "filetype" : "csv",
+        "filename" : "dropppp",
         "saveTable" : true,
-        "filename" : "concat12"
-      }
-    }
-  }, {
-    "result_id" : "result",
-    "type" : "drop",
-    "params" : {
-      "options" : { },
-      "table_id" : "result",
-      "column" : "File"
-    }
-  }, {
-    "result_id" : "result",
-    "type" : "drop",
-    "params" : {
-      "options" : { },
-      "table_id" : "result",
-      "column" : "File"
+        "filetype" : "csv"
+      },
+      "column" : "CCP Alpha",
+      "table_id" : "dt1"
     }
   } ],
   "targets" : [ {
     "path" : "./result",
     "extensions" : [ "csv", "html" ],
-    "id" : "result"
+    "id" : "dt1"
   } ]
 }

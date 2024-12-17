@@ -1,7 +1,7 @@
-min samples split,folder
-3,./src/resources/source_files/assignment_1
-4,./src/resources/source_files/assignment_1
-3,./src/resources/source_files/assignment_1
-4,./src/resources/source_files/assignment_1
-2,./src/resources/source_files/assignment_1
-2,./src/resources/source_files/assignment_1
+min samples split
+3
+4
+3
+4
+2
+2
