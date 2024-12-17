@@ -21,6 +21,10 @@ public class TargetsRunner extends Runner {
     public void run(List<Target> targets, Map<String, Table> result_tables) {
 
         for (var target : targets) {
+            System.out.println(target.getId());
+            System.out.println(result_tables.get(target.getId()));
+            System.out.println(result_tables.size());
+
             Table result = result_tables.get(target.getId());
 
             // Licensa para hackear

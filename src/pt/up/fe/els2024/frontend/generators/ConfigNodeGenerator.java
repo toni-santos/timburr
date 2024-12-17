@@ -42,7 +42,7 @@ public class ConfigNodeGenerator implements NodeGenerator<Config> {
         if (configNode.options() == null) {
             options = new Options(Map.of());
         } else {
-            Map options_map = new HashMap();
+            Map<String, Object> options_map = new HashMap<>();
             for (var option: configNode.options()) {
                 options_map.put(option.keySet().stream().findFirst().get(), option.values().stream().findFirst().get());
             }

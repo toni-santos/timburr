@@ -93,35 +93,44 @@ public class TablesRunner extends Runner {
                     names.add("File");
                 }
             }
-            String source_path = source_maps.get(table.getId());
 
             for (Column column: table.getColumns()) {
                 locations.add(getLocation(column.getValue()));
+                System.out.println(getLocation(column.getValue()));
                 full_locations.add(column.getValue());
                 names.add(column.getName());
             }
 
-            File file = new File(source_path);
-            Map<String, List<Table>> tables_ = new HashMap<>();
-            Map<String, Table> new_tables;
-            if (file.isDirectory()) {
-                for (var f: file.listFiles()) {
-                    new_tables = createTables(f.getPath(), locations);
-                    for (var key: new_tables.keySet()) {
-                        List<Table> temp = tables_.get(key);
-                        if (temp != null) {
-                            temp.add(new_tables.get(key));
-                            tables_.put(key, temp);
-                        } else {
-                            List<Table> new_list = new ArrayList<>();
-                            new_list.add(new_tables.get(key));
-                            tables_.put(key, new_list);
-                        }
-                    }
+            String source_path;
+            if (options.sourceBasis() != null) {
+                /*
+                * Each input will always be a file, so it all just kinda works out and generates a result_tables
+                * with one table for each subfolder. :+1:
+                * */
+                File basis = new File(options.sourceBasis());
+                for (int i = 0; i < basis.listFiles(File::isDirectory).length; i++) {
+                    File f = basis.listFiles(File::isDirectory)[i];
+                    source_path = f.getPath() + "\\" + source_maps.get(table.getId());
+                    Table t = this.resultTables(locations, full_locations, names, source_path);
+                    result_tables.put(table.getId() + "_" + i, t);
                 }
             } else {
-                new_tables = createTables(file.getPath(), locations);
+                source_path = source_maps.get(table.getId());
+                Table t = this.resultTables(locations, full_locations, names, source_path);
+                result_tables.put(table.getId(), t);
+            }
+        }
+        return result_tables;
+    }
 
+    private Table resultTables(Set<String> locations, Queue<String> full_locations, List<String> names, String source_path) throws IOException {
+
+        File file = new File(source_path);
+        Map<String, List<Table>> tables_ = new HashMap<>();
+        Map<String, Table> new_tables;
+        if (file.isDirectory()) {
+            for (var f: file.listFiles()) {
+                new_tables = createTables(f.getPath(), locations);
                 for (var key: new_tables.keySet()) {
                     List<Table> temp = tables_.get(key);
                     if (temp != null) {
@@ -134,48 +143,64 @@ public class TablesRunner extends Runner {
                     }
                 }
             }
+        } else {
+            new_tables = createTables(file.getPath(), locations);
 
-            Map<String, Table> join_tables = new HashMap<>();
-
-            for (var key: tables_.keySet()) {
-                join_tables.put(key, Table.union(tables_.get(key)));
-            }
-
-            List<List<Object>> columns = new ArrayList<>();
-            String lkey = "";
-            int largest = 0;
-            for(var key: join_tables.keySet()) {
-                if (join_tables.get(key).getColumn("File").size() > largest) {
-                    lkey = key;
-                    largest = join_tables.get(key).getColumn("File").size();
+            for (var key: new_tables.keySet()) {
+                List<Table> temp = tables_.get(key);
+                if (temp != null) {
+                    temp.add(new_tables.get(key));
+                    tables_.put(key, temp);
+                } else {
+                    List<Table> new_list = new ArrayList<>();
+                    new_list.add(new_tables.get(key));
+                    tables_.put(key, new_list);
                 }
             }
-            if (options.keepFileCol()) {
-                System.out.println("keeping file col");
-                List<Object> fileValue = join_tables.get(lkey).getColumn("File");
-                if (options.convertFileToFolder()) {
-                    System.out.println("converting to folder");
-                    fileValue = join_tables.get(lkey).getColumn("File").stream().map(f -> (Object)(new File((String)f).getParent())).toList();
-                }
-                columns.add(fileValue);
-            }
 
-            for (var full: full_locations) {
-                String key = getLocation(full);
-
-                Table target_table = join_tables.get(key);
-                if (target_table != null) {
-                    // TODO: perguntar Toni
-                    if (target_table.hasColumn(getColumnFromLocation(full))) {
-                        columns.add(target_table.getColumn(getColumnFromLocation(full)));
-                    }
-                    else{
-                        columns.add(List.of(target_table));
-                    }
-                }
-            }
-            result_tables.put(table.getId(), Table.tableFromColumns(names, columns));
         }
-        return result_tables;
+
+        Map<String, Table> join_tables = new HashMap<>();
+
+        for (var key: tables_.keySet()) {
+            join_tables.put(key, Table.union(tables_.get(key)));
+        }
+
+        List<List<Object>> columns = new ArrayList<>();
+        String lkey = "";
+        int largest = 0;
+        for(var key: join_tables.keySet()) {
+            if (join_tables.get(key).getColumn("File").size() > largest) {
+                lkey = key;
+                largest = join_tables.get(key).getColumn("File").size();
+            }
+        }
+        if (options.keepFileCol()) {
+            System.out.println("keeping file col");
+            List<Object> fileValue = join_tables.get(lkey).getColumn("File");
+            if (options.convertFileToFolder()) {
+                System.out.println("converting to folder");
+                fileValue = join_tables.get(lkey).getColumn("File").stream().map(f -> (Object)(new File((String)f).getParent())).toList();
+            }
+            columns.add(fileValue);
+        }
+
+        for (var full: full_locations) {
+            String key = getLocation(full);
+
+            Table target_table = join_tables.get(key);
+            if (target_table != null) {
+                // TODO: perguntar Toni
+                if (target_table.hasColumn(getColumnFromLocation(full))) {
+                    columns.add(target_table.getColumn(getColumnFromLocation(full)));
+                }
+                else{
+                    columns.add(List.of(target_table));
+                }
+            }
+        }
+
+        return Table.tableFromColumns(names, columns);
     }
 }
+

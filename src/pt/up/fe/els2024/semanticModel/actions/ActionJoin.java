@@ -26,7 +26,11 @@ public class ActionJoin implements Action {
         Table result = tables.get(0);
 
         for (int i = 1; i < tables.size(); i++) {
-            result = result.concat(tables.get(i), i, 1);
+            if (this.params.options().get("axis") != null) {
+                result = result.concat(tables.get(i), i, (int) this.params.options().get("axis"));
+            } else {
+                result = result.concat(tables.get(i), i, 1);
+            }
             if (result == null) return null;
         }
 

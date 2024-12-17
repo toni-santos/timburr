@@ -1,6 +1,7 @@
 package pt.up.fe.els2024;
 
 
+import pt.up.fe.els2024.semanticModel.Config;
 import pt.up.fe.els2024.semanticModel.ConfigBuilder;
 import pt.up.fe.els2024.semanticModel.Table;
 import pt.up.fe.specs.util.SpecsIo;
@@ -18,7 +19,7 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
 
-        boolean TESTING =false;
+        boolean TESTING = true;
 
         if (TESTING) {
             experiment();
@@ -116,7 +117,6 @@ public class Main {
                 .addColumnToTable("dt3", "CCP Alpha", "ccp", "params.ccp_alpha", "");
 
         conf.join("min_join", List.of("dt1", "dt2", "dt3"), Map.of("saveTable", true, "filename", "concat123", "filetype", "csv"));
-
         conf.keepFileCol();
         conf.convertFileToFolder();
         conf.build("conf", false);
@@ -126,30 +126,75 @@ public class Main {
     public static void experiment() throws IOException {
 
         var conf = ConfigBuilder.exportAs("json");
+        conf.addSource("./src/resources/source_files/assignment_3", "ass3");
+        conf.addTarget("./exp", List.of("csv", "html"), "ass3");
+        conf.addTable("ass3");
+        conf.subConfig(o -> {
+            var subConfig = ConfigBuilder.exportAs("json");
 
-        conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
+            /* DEPENDS ON USER CONFIG */
+            subConfig.addSource("analysis.xml", "a1");
+            subConfig.addSource("analysis.yaml", "a2");
+            subConfig.addSource("profiling.json", "p1");
+            subConfig.addTarget("./test", List.of("csv", "html"), "a1");
+            subConfig.sourceBasis("./src/resources/source_files/assignment_3");
 
-        conf.addTarget("./result", List.of("csv", "html"), "prof");
+            subConfig.addTable("a1")
+                .addColumnToTable("a1", "test", "t", "total.results.static.", "");
+            subConfig.at("a1", "a1", 0, 0);
+            subConfig.suffixColumns("final", "a1", List.of("nodes", "functions"), "(Static)");
 
-        conf.addTable("prof")
-                .addColumnToTable("prof", "functions", "t", "functions", "");
+            subConfig.addTable("a2")
+                    .addColumnToTable("a2", "test", "t", "total.results.dynamic.", "");
+            subConfig.at("a2", "a2", 0, 0);
+            subConfig.drop("a2", "a2", "File", Map.of("saveTable", false));
+            subConfig.suffixColumns("final", "a2", List.of("calls", "iterations"), "(Dynamic)");
 
-        /// conf.addAction("read","dt",);
-        // conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
+            subConfig.addTable("p1")
+                    .addColumnToTable("p1", "test1", "t", "functions", "");
+            subConfig.at("p1", "p1", 0, 0);
+            subConfig.getTopX("p1", "p1", "time%", 3, List.of("time%", "name"), false);
+            subConfig.join("final", List.of("a1", "a2", "p1"), Map.of("saveTable", false));//, Map.of("saveTable", false, "filename", "concat123", "filetype", "csv"));
 
-//         conf.addAction("at","prof",Map.of("table","prof","x",0,"y",0));
-//            conf.addAction("filter", "prof", Map.of("table", "prof", "keep", List.of(Table.class), "reverse",true));
-//            conf.addAction("max","prof","prof","time%",Map.of("saveRow",true));
-//         conf.addAction("select","prof",Map.of("table","prof","columns",List.of("name","time%")));
+            // TODO: there's a bug with this :P
+            // subConfig.convertFileToFolder();
+            /* DEPENDS ON USER CONFIG */
 
-        conf.at("prof", "prof", 0, 0)
-                .filter("prof", "prof", List.of(Table.class), true)
-                .max("prof", "prof", "time%", true)
-                .select("prof", "prof", List.of("name", "time%"));
-
-//        conf.convertFileToFolder();
-        conf.build("conf",false);
+            try {
+                return subConfig.stringify();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+        conf.compute("ass3", "ass3", List.of("average", "sum"));
+        conf.build("subTest", false);
         conf.run();
+
+//        var conf = ConfigBuilder.exportAs("json");
+//
+//        conf.addSource("./src/resources/source_files/assignment_2/profiling.json", "prof");
+//
+//        conf.addTarget("./result", List.of("csv", "html"), "prof");
+//
+//        conf.addTable("prof")
+//                .addColumnToTable("prof", "functions", "t", "functions", "");
+//
+//        /// conf.addAction("read","dt",);
+//        // conf.addAction("filter","prof",Map.of("table","prof","keep",List.of(Table.class),"reverse",true));
+//
+////         conf.addAction("at","prof",Map.of("table","prof","x",0,"y",0));
+////            conf.addAction("filter", "prof", Map.of("table", "prof", "keep", List.of(Table.class), "reverse",true));
+////            conf.addAction("max","prof","prof","time%",Map.of("saveRow",true));
+////         conf.addAction("select","prof",Map.of("table","prof","columns",List.of("name","time%")));
+//
+//        conf.at("prof", "prof", 0, 0)
+//                .filter("prof", "prof", List.of(Table.class), true)
+//                .max("prof", "prof", "time%", true)
+//                .select("prof", "prof", List.of("name", "time%"));
+//
+////        conf.convertFileToFolder();
+//        conf.build("conf",false);
+//        conf.run();
 
     }
 

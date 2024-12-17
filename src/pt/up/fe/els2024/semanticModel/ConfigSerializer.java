@@ -1,5 +1,7 @@
 package pt.up.fe.els2024.semanticModel;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +18,9 @@ public interface ConfigSerializer {
     //with options, multiple tables
     void addAction(String type, String resultId, List<String> tableList, Map<?, ?> options);
     void addAction(String type, String resultId, Map<String,Object>params);
+    void addOption(String option, String value);
+    void addOption(String option, Map<String, Object> value);
     void addOption(String option);
     Map<String, Object> build(String outfile, boolean show) throws IOException;
+    Map<String, Object> stringify() throws JsonProcessingException;
 }

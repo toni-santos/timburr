@@ -1,7 +1,2 @@
-folder,min samples split
-./src/resources/source_files/assignment_1,3
-./src/resources/source_files/assignment_1,4
-./src/resources/source_files/assignment_1,3
-./src/resources/source_files/assignment_1,4
-./src/resources/source_files/assignment_1,2
-./src/resources/source_files/assignment_1,2
+folder,all,n classes ,n features ,meta,max features ,n outputs ,criterion,ccp alpha,min impurity split,max depth,min samples split,min impurity decrease,min weight fraction leaf,random state,splitter,min samples leaf,max features,max leaf nodes,class weight,name,time%
+.\src\resources\source_files\assignment_2,pt.up.fe.els2024.semanticModel.Table@7a419da4,2,16,"""decision-tree-1""",16,1,"""gini""",0,null,null,2,0,0,null,"""best""",1,null,null,null,"""matrix_mulv3_tdtdptd""",99.39

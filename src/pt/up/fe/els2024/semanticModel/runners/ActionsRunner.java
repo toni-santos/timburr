@@ -34,9 +34,9 @@ public class ActionsRunner extends Runner {
     }
 
     private Action configToAction(ActionConfig actionConfig, Map<String, Table> resultTables) {
-        System.out.println(actionConfig.result_id());
         return switch (actionConfig.type()) {
             case "average" -> ActionAverage.build(actionConfig, resultTables);
+            case "sum" -> ActionSum.build(actionConfig, resultTables);
             case "max" -> ActionMax.build(actionConfig, resultTables);
             case "min" -> ActionMin.build(actionConfig, resultTables);
             case "join" -> ActionJoin.build(actionConfig, resultTables);
@@ -44,6 +44,10 @@ public class ActionsRunner extends Runner {
             case "select" -> ActionSelect.build(actionConfig,resultTables);
             case "at" -> ActionAt.build(actionConfig,resultTables);
             case "drop" -> ActionDrop.build(actionConfig, resultTables);
+            case "compute" -> ActionCompute.build(actionConfig, resultTables);
+            case "rename" -> ActionRename.build(actionConfig, resultTables);
+            case "topx" -> ActionTopX.build(actionConfig, resultTables);
+            case "sort" -> ActionSort.build(actionConfig, resultTables);
             default -> throw new IllegalStateException("Unexpected value: " + actionConfig.type());
         };
 

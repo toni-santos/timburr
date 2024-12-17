@@ -1,0 +1,20 @@
+{
+  "tables" : [ {
+    "columns" : [ {
+      "name" : "test",
+      "default_" : "",
+      "id" : "t",
+      "value" : "root.results.dynamic"
+    } ],
+    "id" : "a1"
+  } ],
+  "sources" : [ {
+    "path" : "./analysis.xml",
+    "ids" : [ "a1" ]
+  } ],
+  "targets" : [ {
+    "path" : "./test",
+    "extensions" : [ "csv", "html" ],
+    "id" : "a1"
+  } ]
+}

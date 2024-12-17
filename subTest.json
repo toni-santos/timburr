@@ -1,0 +1,142 @@
+{
+  "tables" : [ {
+    "columns" : [ ],
+    "id" : "ass3"
+  } ],
+  "sources" : [ {
+    "path" : "./src/resources/source_files/assignment_3",
+    "ids" : [ "ass3" ]
+  } ],
+  "options" : [ {
+    "subConfig" : {
+      "tables" : [ {
+        "columns" : [ {
+          "name" : "test",
+          "default_" : "",
+          "id" : "t",
+          "value" : "total.results.static."
+        } ],
+        "id" : "a1"
+      }, {
+        "columns" : [ {
+          "name" : "test",
+          "default_" : "",
+          "id" : "t",
+          "value" : "total.results.dynamic."
+        } ],
+        "id" : "a2"
+      }, {
+        "columns" : [ {
+          "name" : "test1",
+          "default_" : "",
+          "id" : "t",
+          "value" : "functions"
+        } ],
+        "id" : "p1"
+      } ],
+      "sources" : [ {
+        "path" : "analysis.xml",
+        "ids" : [ "a1" ]
+      }, {
+        "path" : "analysis.yaml",
+        "ids" : [ "a2" ]
+      }, {
+        "path" : "profiling.json",
+        "ids" : [ "p1" ]
+      } ],
+      "options" : [ {
+        "sourceBasis" : "./src/resources/source_files/assignment_3"
+      } ],
+      "actions" : [ {
+        "result_id" : "a1",
+        "type" : "at",
+        "params" : {
+          "x" : 0,
+          "y" : 0,
+          "table" : "a1"
+        }
+      }, {
+        "result_id" : "final",
+        "type" : "rename",
+        "params" : {
+          "type" : "suffix",
+          "name" : "(Static)",
+          "table_id" : "a1",
+          "columns" : [ "nodes", "functions" ]
+        }
+      }, {
+        "result_id" : "a2",
+        "type" : "at",
+        "params" : {
+          "x" : 0,
+          "y" : 0,
+          "table" : "a2"
+        }
+      }, {
+        "result_id" : "a2",
+        "type" : "drop",
+        "params" : {
+          "options" : {
+            "saveTable" : false
+          },
+          "table_id" : "a2",
+          "column" : "File"
+        }
+      }, {
+        "result_id" : "final",
+        "type" : "rename",
+        "params" : {
+          "type" : "suffix",
+          "name" : "(Dynamic)",
+          "table_id" : "a2",
+          "columns" : [ "calls", "iterations" ]
+        }
+      }, {
+        "result_id" : "p1",
+        "type" : "at",
+        "params" : {
+          "x" : 0,
+          "y" : 0,
+          "table" : "p1"
+        }
+      }, {
+        "result_id" : "p1",
+        "type" : "topx",
+        "params" : {
+          "reverse" : false,
+          "keep" : [ "time%", "name" ],
+          "amount" : 3,
+          "table_id" : "p1",
+          "column" : "time%"
+        }
+      }, {
+        "result_id" : "final",
+        "type" : "join",
+        "params" : {
+          "tableList" : [ "a1", "a2", "p1" ],
+          "options" : {
+            "saveTable" : false
+          }
+        }
+      } ],
+      "targets" : [ {
+        "path" : "./test",
+        "extensions" : [ "csv", "html" ],
+        "id" : "a1"
+      } ]
+    }
+  } ],
+  "actions" : [ {
+    "result_id" : "ass3",
+    "type" : "compute",
+    "params" : {
+      "table_id" : "ass3",
+      "types" : [ "average", "sum" ]
+    }
+  } ],
+  "targets" : [ {
+    "path" : "./exp",
+    "extensions" : [ "csv", "html" ],
+    "id" : "ass3"
+  } ]
+}

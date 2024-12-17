@@ -1,5 +1,6 @@
 package pt.up.fe.els2024.semanticModel;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import pt.up.fe.els2024.frontend.ConfigJSONParser;
 import pt.up.fe.els2024.frontend.ConfigLoader;
 import pt.up.fe.els2024.frontend.ConfigParser;
@@ -10,6 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 public class ConfigBuilder {
     private ConfigSerializer serializer;
@@ -128,6 +130,37 @@ public class ConfigBuilder {
         return addAction("join", resultId, tableIds, options);
     }
 
+    public ConfigBuilder suffixColumns(String resultId, String tableId, List<String> columns, String suffix) {
+        return addAction("rename", resultId, Map.of("table_id", tableId, "columns", columns, "name", suffix, "type", "suffix"));
+    }
+
+    public ConfigBuilder prefixColumns(String resultId, String tableId, List<String> columns, String prefix) {
+        return addAction("rename", resultId, Map.of("table_id", tableId, "columns", columns, "name", prefix, "type", "prefix"));
+    }
+
+    public ConfigBuilder getTopX(String resultId, String tableId, String column, Integer amount, List<String> keepColumns, Boolean reverse) {
+        return addAction("topx", resultId, Map.of("table_id", tableId, "column", column, "amount", amount, "keep", keepColumns, "reverse", reverse));
+    }
+
+    public ConfigBuilder computeAverage(String resultId, String tableId) {
+        return addAction("compute", resultId, Map.of("table_id", tableId, "types", List.of("average")));
+    }
+
+    public ConfigBuilder computeSum(String resultId, String tableId) {
+        return addAction("compute", resultId, Map.of("table_id", tableId, "types", List.of("sum")));
+    }
+
+    public ConfigBuilder compute(String resultId, String tableId, List<String> types) {
+        return addAction("compute", resultId, Map.of("table_id", tableId, "types", types));
+    }
+
+
+    public ConfigBuilder subConfig(Function<Void, Map<String, Object>> config) {
+        Map<String, Object> subConfig = config.apply(null);
+        serializer.addOption("subConfig", subConfig);
+        return this;
+    }
+
     public ConfigBuilder keepFileCol() {
         serializer.addOption("keepFileCol");
         return this;
@@ -135,6 +168,11 @@ public class ConfigBuilder {
 
     public ConfigBuilder convertFileToFolder() {
         serializer.addOption("convertFileToFolder");
+        return this;
+    }
+
+    public ConfigBuilder sourceBasis(String basis) {
+        serializer.addOption("sourceBasis", basis);
         return this;
     }
 
@@ -150,6 +188,10 @@ public class ConfigBuilder {
 
     public Map<String, Object> build(String outfile, boolean show) throws IOException {
         return serializer.build(outfile, show);
+    }
+
+    public Map<String, Object> stringify() throws JsonProcessingException {
+        return serializer.stringify();
     }
 
     public void run() throws IOException {

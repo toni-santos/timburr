@@ -5,6 +5,7 @@ import pt.up.fe.els2024.semanticModel.Table;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class ActionAt implements Action {
     private final String type = "at";
@@ -28,9 +29,6 @@ public class ActionAt implements Action {
         var x = this.params.x();
         var y = this.params.y();
 
-        if (table == null) {
-            return new Table();
-        }
         var header = table.getHeader();
         if (x > header.size()) {
             return new Table();
@@ -54,7 +52,7 @@ public class ActionAt implements Action {
         int x = (int) actionConfig.params().get("x");
         int y = (int) actionConfig.params().get("y");
 
-        if (table == null) {
+        if (table == null || x < 0 || y < 0 ) {
             return null;
         }
         return new ActionAt(new ActionAtParams(table, x, y));
