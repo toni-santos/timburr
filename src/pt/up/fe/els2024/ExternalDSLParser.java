@@ -7,9 +7,9 @@ import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.xtext.parser.IParser;
-import pt.up.fe.els2024.g7.tabledsl.TableDslStandaloneSetup;
-import pt.up.fe.els2024.g7.tabledsl.tableDsl.*;
-import pt.up.fe.els2024.g7.tabledsl.tableDsl.impl.VariableReferenceImpl;
+import pt.up.fe.els2024.g7.timburr.timburr.*;
+import pt.up.fe.els2024.g7.timburr.TimburrStandaloneSetup;
+import pt.up.fe.els2024.g7.timburr.timburr.impl.VariableReferenceImpl;
 
 import java.io.IOException;
 import java.net.URL;
@@ -50,7 +50,7 @@ public class ExternalDSLParser {
     public ExternalDSLParser() {
         // EMF Registration is important,
         // otherwise cross-references (e.g., type.getSuperType()) will always return null
-        var injector = new TableDslStandaloneSetup().createInjectorAndDoEMFRegistration();
+        var injector = new TimburrStandaloneSetup().createInjectorAndDoEMFRegistration();
         injector.injectMembers(this);
     }
 
@@ -72,7 +72,7 @@ public class ExternalDSLParser {
 
         // File extension is important!
         // If it is not the same as defined in the xtext configuration, it will not find it
-        var code = new ExternalDSLParser().parse("example.tabledsl");
+        var code = new ExternalDSLParser().parse("example.tbr");
         try {
             executeJavaCode(code);
         } catch (Exception e) {
