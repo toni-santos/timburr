@@ -26,6 +26,7 @@ import java.lang.reflect.*;
 
 public class ExternalDSLParser {
 
+    // helper class to represent parsed entities from Timburr files
     public class ParsedObject {
         List<List<String>> sourceMap;
         LinkedHashMap<String, Object> targetMap;
@@ -46,10 +47,9 @@ public class ExternalDSLParser {
     private IParser parser;
     ParsedObject parsedObject = new ParsedObject();
     int currentId = 1;
+    String rootConf;
 
     public ExternalDSLParser() {
-        // EMF Registration is important,
-        // otherwise cross-references (e.g., type.getSuperType()) will always return null
         var injector = new TimburrStandaloneSetup().createInjectorAndDoEMFRegistration();
         injector.injectMembers(this);
     }
@@ -70,9 +70,8 @@ public class ExternalDSLParser {
 
     public static void main(String[] args) {
 
-        // File extension is important!
-        // If it is not the same as defined in the xtext configuration, it will not find it
-        var code = new ExternalDSLParser().parse("example.tbr");
+        var timburr_file = "example.tbr";
+        var code = new ExternalDSLParser().parse(timburr_file);
         try {
             executeJavaCode(code);
         } catch (Exception e) {
@@ -112,7 +111,7 @@ public class ExternalDSLParser {
     public void visit(EObject element, ParsedObject parsedRef){
 
         switch (element) {
-            case Domainmodel domainmodel -> {
+            case Domainmodel d -> {
                 for (var child : element.eContents()) {
                     visit(child, parsedObject);
                 }
@@ -231,17 +230,21 @@ public class ExternalDSLParser {
                         paramsList.add(listBuilder);
                     } else {
                         // handle simple parameters
-                        System.out.println("\t" + param.getName() + ": " + param.getValues().getFirst());
                         switch (param.getValues().getFirst()) {
                             case "Bool" -> {
                                 boolean boolValue = Boolean.parseBoolean(param.getName());
+                                System.out.println("\t" + param.getName() + ": " + param.getValues().getFirst());
                                 paramsList.add(boolValue);
                             }
                             case "float" -> {
                                 float floatValue = Float.parseFloat(param.getDec());
+                                System.out.println("\t" + param.getDec() + ": " + param.getValues().getFirst());
                                 paramsList.add(floatValue);
                             }
-                            case "int" -> paramsList.add(param.getNum());
+                            case "int" -> {
+                                System.out.println("\t" + param.getName() + ": " + param.getValues().getFirst());
+                                paramsList.add(param.getNum());
+                            }
                             case null, default -> paramsList.add(param.getName());
                         }
                     }
@@ -444,7 +447,7 @@ public class ExternalDSLParser {
             var newConf = nextConf();
             code.append("\n").append(processTabs(conf, conf)).append(".subConfig(o -> {\n");
             code.append(generateJavaCode(sc.sourceMap, sc.targetMap, sc.tableMap, sc.actionList, sc.subConfigList, newConf));
-            code.append(processTabs(conf,"")).append("\ntry {\n").append(processTabs(conf,"")).append("return ").append(newConf).append(".stringify();\n").append("} catch (IOException e) {\n").append(processTabs(conf,"")).append("throw new RuntimeException(e);\n").append("}\n").append("});");
+            code.append(processTabs(conf,"")).append("\n\t\ttry {\n").append(processTabs(conf,"")).append("\t\t\treturn ").append(newConf).append(".stringify();\n").append("\t\t} catch (IOException e) {\n").append(processTabs(conf,"")).append("\t\t\tthrow new RuntimeException(e);\n").append("\t\t}\n").append("\t});");
         }
 
         return code.toString();
@@ -463,7 +466,12 @@ public class ExternalDSLParser {
                 "public class executableConfig {\n" +
                 "\npublic static void main(String[] args) throws Exception {\n";
 
-        String codeSuffix = "\n}\n}";
+        // conf1 here is static has it is always the root (global) configuration
+        String codeSuffix = """
+                \tconf1.build("subTest", false);
+                \tconf1.run();
+                \t}
+                }""";
 
         code = codePrefix + code + codeSuffix;
 

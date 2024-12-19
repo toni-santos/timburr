@@ -27,21 +27,21 @@ public class ActionDrop implements Action {
         var result = this.params.table();
         result.removeColumn(this.params.column());
 
-        if (this.params.options().get("saveTable") == null) {
-            return result;
-        }
-        if (this.params.options().get("filename") != null && this.params.options().get("filetype") != null) {
-            WriterCSV writerCSV = new WriterCSV();
-            var new_t = writerCSV.write(result);
-            var filename = "%s.%s".formatted(this.params.options().get("filename"), this.params.options().get("filetype"));
-            if(this.params.options().get("filetype").equals("csv")) {
-                try (FileWriter writer = new FileWriter(filename)) {
-                    writer.write(new_t);
-                } catch (IOException e) {
-                    System.err.println("Error writing to file: " + e.getMessage());
+        if(this.params.options().get("saveTable") == null) return result;
+        else{
+            if (this.params.options().get("filename") != null && this.params.options().get("filetype") != null) {
+                WriterCSV writerCSV = new WriterCSV();
+                var new_t = writerCSV.write(result);
+                var filename = "%s.%s".formatted(this.params.options().get("filename"), this.params.options().get("filetype"));
+                if(this.params.options().get("filetype").equals("csv")) {
+                    try (FileWriter writer = new FileWriter(filename)) {
+                        writer.write(new_t);
+                    } catch (IOException e) {
+                        System.err.println("Error writing to file: " + e.getMessage());
+                    }
                 }
             }
-        }else System.err.println("Ensure the filename and filetype are set, to be able to save the join result.");
+        }
 
         System.out.println();
         result.printTable();

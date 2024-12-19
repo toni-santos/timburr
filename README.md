@@ -8,6 +8,133 @@
 
 ___
 
+## Assignment 3
+
+## Assignment 3: External DSL - Timburr (.tbr)
+
+```                                     
+                              ████                              
+                           █░░░░░░░░░░░░░█                      
+                        ▒▒░░░░░░░░░░░░░░░░░░░░█                 
+                       ▒▒▒░░░░░░░░░░░░░░░░░░░░░░░░              
+                      ▒▒▒▓░░░░░░░░░░░░░░░░░░░░░░░░░░█           
+                     ░█▒▒█░░░░░░░░░░░░░░░░░░░░░░░░░░█           
+                   ▒▒▒▒▒▒▒█░░░░░░░░░░░▒▒░░░░░░░░░░              
+                   ▒▒▓▒█▒▒▒▒░░░▓▓ ▒░░░░░▒░░▒                    
+         █░░░░░▒█  █░░░░░░░░░█▓█▓  ░░░░░░░░▓                    
+         █░░░▒▒▒▒▒▒█░░░░░░░░▒▓█▓░  ▒░░░░░░░                     
+           ░▒▒▒▒▒▒▒▒▓░░░░░░░█▒▓   ░░░░░░░██                     
+             █▒▒▒▒█▒██░░░▓░░░█ ░░░░░░░░▒█▓                      
+                ▒▒▒▒▒▒▒░░▓█░░░░░░░░░░░▒█▓                       
+               ▒▒░▒▒▒▒▒▒▒░▒▓░░░░░░▒▓▓▓▒█                        
+              █░░░░▒▒▒▒▒▒▒▒▒█░░█░░█▓▓▓▓▓▓▓█                     
+            ░░░░░░░░▒▒▒▒░▒▒▒█▓▓▓▓▓▓██▓▓▓▓█▓▓▓▓▓▓▓▓█▒▒▒░░░░░░░▓█ 
+     ███▓█░░░░░░░░░░▒▒▒█░░▒▒▒▓███████████▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒░▒▒▒▒▒▒
+▓▓▓▓▓▓▓█░░░░░░▒███▓▓▓▓░░░░░░░███████████▓▓▓▓▓▓▓▓▓▓▓▓▓█▒▒▒▒▒▒▒▒▒ 
+▓▓▓▓▓▓▒░░░░███████▓░░░░░░░░░░░███████▓▓████▓▓▓▓▓▓█▓▓▓▓▒▒▒▒▒▒▒▒▒█
+█▓▓▓███░████████▓▓░░░░░░░░░░░░░░███▓▓▓▓▓▓▓▓▓▓▓▓█████▓▓▒▒▒▒▒▒▒▒▒█
+ ▓████████████▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒█
+ █████████████▒▓▒▒▒▒▒▒▓░░░░░░░░░▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒░░ 
+ ▓▓██████▓▓▓▓█░░░░░░▓▒░░░░░░░▒░▒░░▒▒▓███████████████▓░░█▒████   
+            █▒▒▒▒▒▒░░░░░▒▒░▒▒▒▒▒▒▒▒▒▒                           
+            ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                            
+            ▒▒▒▒▒▒▒▒▒██      █▒▒▒▒▒                             
+            █▒▒▒▒▒           █▒▒▒▒▒▓▒                           
+            █▒▒▒▒▒█                                             
+          █▒██                                                  
+```
+### Key Features
+
+1. **Portability**:
+  - Based on Java, adhering to the "write once, run anywhere" principle.
+  - Ensures cross-platform compatibility and ease of deployment.
+
+2. **Source-to-Source Compilation**:
+  - Converts identified elements in the DSL to their internal API counterparts.
+  - Allows for efficient execution while maintaining a user-friendly syntax.
+
+3. **Action-based Paradigm**:
+  - Focuses on performing actions on tables and returning modified versions.
+  - Supports both atomic actions and complex pipelines based on sequences of effects.
+
+4. **Declarative Approach**:
+  - Provides a more intuitive way to define and alter tables.
+  - Reduces the complexity of data manipulation tasks.
+
+### Syntax and Structure
+
+1. **Config**:
+  - Represents an execution scope.
+  - Defines the overall structure of the data processing task.
+
+2. **Entities**:
+  - Sources: Define where the data comes from.
+  - Targets: Specify where the processed data should be saved.
+  - Tables: Determine where to apply the actions.
+
+3. **Table Definition**:
+  - Simple syntax for defining tables.
+  - Example: `Table ass3 (["test", "t", "total.results.static."]:Column)`
+
+### Subconfig Feature
+
+Introduced to handle actions and definitions that must be applied to multiple directories or files:
+
+1. **Purpose**:
+  - Allows for sub-execution of a configuration.
+  - Enables application of a group of related actions to multiple tables.
+
+2. **Scope**:
+  - Returns a single table associated with the global config/scope.
+  - Local sources and targets can be defined within the subconfig.
+
+3. **Usage**:
+  - Defined using the `subconfig` keyword followed by a block of code.
+
+### New Actions
+
+1. **sort**:
+  - Parameters: `Table table, String column, Boolean reverse`
+  - Sorts the table based on a specified column.
+
+2. **sum**:
+  - Parameters: `Table table, String column`
+  - Calculates the sum of values in a specified column.
+
+3. **compute**:
+  - Parameters: `Table table, List<String> types`
+  - Applies one or more "computable" actions (sum, max, min, average) to the table.
+
+4. **rename**:
+  - Parameters: `Table table, List<String> columns, String name, String type`
+  - Renames specified columns by appending a suffix/prefix or replacing the name.
+
+5. **topX**:
+  - Parameters: `Table table, String column, List<String> keep, Integer amount, Boolean reverse`
+  - Retrieves top (or bottom) results based on a column, keeping specified columns.
+
+### Assignment 3 Specific Features
+
+1. **subConfig**:
+  - An option that takes in a config and runs on the subfolders of the provided source.
+  - Allows for hierarchical processing of data.
+
+2. **sourceBasis**:
+  - Specifies the file path of the parent folder for the subconfig.
+  - Enables relative path resolution within subconfigs.
+
+#### Restrictions for subConfig:
+- Only one source allowed per subconfig.
+- The final action must return a table named "final".
+- Nested subConfigs are not allowed (no recursiveness).
+- Source paths in the subConfig are relative to the subfolder.
+
+### Future Work
+
+- Implementation of user-defined actions to further extend the DSL's capabilities.
+
+___
+
 ## Assignment 2
 
 ## Semantic Model Enhancements
