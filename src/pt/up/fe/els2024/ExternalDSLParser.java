@@ -47,7 +47,6 @@ public class ExternalDSLParser {
     private IParser parser;
     ParsedObject parsedObject = new ParsedObject();
     int currentId = 1;
-    String rootConf;
 
     public ExternalDSLParser() {
         var injector = new TimburrStandaloneSetup().createInjectorAndDoEMFRegistration();
@@ -70,7 +69,8 @@ public class ExternalDSLParser {
 
     public static void main(String[] args) {
 
-        var timburr_file = "example.tbr";
+        // var timburr_file = "example.tbr";
+        var timburr_file = "assignement.tbr";
         var code = new ExternalDSLParser().parse(timburr_file);
         try {
             executeJavaCode(code);

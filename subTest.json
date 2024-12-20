@@ -27,7 +27,7 @@
         "id" : "a2"
       }, {
         "columns" : [ {
-          "name" : "test",
+          "name" : "test1",
           "default_" : "",
           "id" : "t",
           "value" : "functions"
@@ -52,71 +52,71 @@
         "type" : "at",
         "params" : {
           "table" : "a1",
-          "y" : 0,
-          "x" : 0
+          "x" : 0,
+          "y" : 0
         }
       }, {
         "result_id" : "final",
         "type" : "rename",
         "params" : {
           "columns" : [ "nodes", "functions" ],
-          "table_id" : "a1",
+          "type" : "suffix",
           "name" : "(Static)",
-          "type" : "suffix"
+          "table_id" : "a1"
         }
       }, {
         "result_id" : "a2",
         "type" : "at",
         "params" : {
           "table" : "a2",
-          "y" : 0,
-          "x" : 0
+          "x" : 0,
+          "y" : 0
         }
       }, {
         "result_id" : "a2",
         "type" : "drop",
         "params" : {
-          "column" : "File",
-          "table_id" : "a2",
           "options" : {
             "saveTable" : false
-          }
+          },
+          "table_id" : "a2",
+          "column" : "File"
         }
       }, {
         "result_id" : "final",
         "type" : "rename",
         "params" : {
-          "columns" : [ "calls", "interaction" ],
-          "table_id" : "a2",
+          "columns" : [ "calls", "iterations" ],
+          "type" : "suffix",
           "name" : "(Dynamic)",
-          "type" : "suffix"
+          "table_id" : "a2"
         }
       }, {
         "result_id" : "p1",
         "type" : "at",
         "params" : {
           "table" : "p1",
-          "y" : 0,
-          "x" : 0
+          "x" : 0,
+          "y" : 0
         }
       }, {
         "result_id" : "p1",
         "type" : "topx",
         "params" : {
-          "column" : "time%",
           "table_id" : "p1",
-          "amount" : 3,
+          "column" : "time%",
+          "reverse" : false,
           "keep" : [ "time%", "name" ],
-          "reverse" : false
+          "amount" : 3
         }
       }, {
         "result_id" : "final",
         "type" : "join",
         "params" : {
+          "tableList" : [ "a1", "a2", "p1" ],
           "options" : {
             "saveTable" : false
-          },
-          "tableList" : [ "a1", "a2", "p1" ]
+          }
         }
       } ],
       "targets" : [ {
@@ -130,8 +130,8 @@
     "result_id" : "ass3",
     "type" : "compute",
     "params" : {
-      "types" : [ "average", "sum" ],
-      "table_id" : "ass3"
+      "table_id" : "ass3",
+      "types" : [ "average", "sum" ]
     }
   } ],
   "targets" : [ {
